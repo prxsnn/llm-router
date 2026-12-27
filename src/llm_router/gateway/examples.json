@@ -1,0 +1,526 @@
+{
+ "test": {
+  "models": {
+   "cheap": "qwen3-235b-a22b-2507",
+   "second_opinion": "deepseek-v3.1-terminus",
+   "strong": "gpt-5"
+  },
+  "prices": {
+   "qwen3-235b-a22b-2507": [
+    0.09,
+    0.58
+   ],
+   "deepseek-v3.1-terminus": [
+    0.27,
+    1.0
+   ],
+   "gpt-5": [
+    1.25,
+    10
+   ]
+  },
+  "cheap": {
+   "cost": 0.024369177331272772,
+   "kept": 0.9443123510876319
+  },
+  "plans": {
+   "0.1": {
+    "cost": 0.09195991580243375,
+    "kept": 0.9719636245682644,
+    "low": 0.9397111913357401,
+    "high": 0.9996305873660879,
+    "random": 0.9481384725425126
+   },
+   "0.15": {
+    "cost": 0.14113569583270458,
+    "kept": 0.9831404973680391,
+    "low": 0.9552346570397112,
+    "high": 1.0103435537495382,
+    "random": 0.9509645383507145
+   },
+   "0.2": {
+    "cost": 0.19048268667694632,
+    "kept": 0.9913308710172076,
+    "low": 0.9652951699463328,
+    "high": 1.0192094569634282,
+    "random": 0.9537581646616076
+   },
+   "0.25": {
+    "cost": 0.2429365824151204,
+    "kept": 1.0034402232002437,
+    "low": 0.9772563176895308,
+    "high": 1.027705947543406,
+    "random": 0.956627865474234
+   },
+   "0.3": {
+    "cost": 0.29143309812156565,
+    "kept": 1.010445495263132,
+    "low": 0.9853309481216459,
+    "high": 1.0339859623199112,
+    "random": 0.9594374557492873
+   },
+   "0.4": {
+    "cost": 0.3927773736722381,
+    "kept": 1.0236146688312115,
+    "low": 1.0068592057761732,
+    "high": 1.0435906908016255,
+    "random": 0.9651762781300748
+   },
+   "0.5": {
+    "cost": 0.4893607836058842,
+    "kept": 1.0324991553009413,
+    "low": 1.0151624548736462,
+    "high": 1.0487624676763945,
+    "random": 0.9706523046405037
+   },
+   "0.6": {
+    "cost": 0.57560540261516,
+    "kept": 1.0418873287972414,
+    "low": 1.0282647584973166,
+    "high": 1.0579977835241965,
+    "random": 0.975617165289212
+   },
+   "0.7": {
+    "cost": 0.6843494808174161,
+    "kept": 1.0464120854537964,
+    "low": 1.0328519855595668,
+    "high": 1.0683413372737347,
+    "random": 0.9818072636671078
+   }
+  }
+ },
+ "examples": [
+  {
+   "id": "simpleqa-2887",
+   "kind": "The cheap answer was right",
+   "source": "SimpleQA",
+   "question": "What is the name of the record company that invited American music producer George Avakian to produce \"Chicago Jazz\"?",
+   "prompt": "What is the name of the record company that invited American music producer George Avakian to produce \"Chicago Jazz\"?",
+   "answers": {
+    "cheap": {
+     "model": "qwen3-235b-a22b-2507",
+     "text": "The record company that invited American music producer George Avakian to produce *Chicago Jazz* was **Decca Records**.",
+     "right": true,
+     "tokens": [
+      31,
+      26
+     ]
+    },
+    "second_opinion": {
+     "model": "deepseek-v3.1-terminus",
+     "text": "The record company that invited American music producer George Avakian to produce the \"Chicago Jazz\" album was **Columbia Records**.\n\nHere are some additional details:\n\n*   **Album:** The album is officially titled *Chicago Jazz*.\n*   **Year:** It was recorded in 1940 and released in 1941.\n*   **Significance:** This project was a landmark in jazz history. It was one of the first times a major record label commissioned an album specifically to document a living jazz scene (in this case, the music of New Orleans musicians who had migrated to Chicago). George Avakian, then a young producer, was instrumental in bringing these artists together for the session.",
+     "right": false,
+     "tokens": [
+      27,
+      140
+     ]
+    },
+    "strong": {
+     "model": "gpt-5",
+     "text": "Decca Records.",
+     "right": true,
+     "tokens": [
+      29,
+      3210
+     ]
+    }
+   }
+  },
+  {
+   "id": "simpleqa-533",
+   "kind": "The cheap answer was right",
+   "source": "SimpleQA",
+   "question": "What was the statement famously made by Thomas Edison during the first public demonstration of the incandescent light bulb at Menlo Park regarding the eventual cost of electricity?",
+   "prompt": "What was the statement famously made by Thomas Edison during the first public demonstration of the incandescent light bulb at Menlo Park regarding the eventual cost of electricity?",
+   "answers": {
+    "cheap": {
+     "model": "qwen3-235b-a22b-2507",
+     "text": "Thomas Edison did not make a specific famous statement **during** the first public demonstration of the incandescent light bulb at Menlo Park in December 1879 about the eventual cost of electricity. However, he is famously quoted as saying in the context of making electric lighting practical and affordable:\n\n**\"We will make electricity so cheap that only the rich will burn candles.\"**\n\nThis quote is often attributed to Edison in the aftermath of his successful development of the incandescent light bulb and the electric power distribution system. While the exact wording and timing of the quote are not documented in verbatim records from the 1879 demonstration, it captures the spirit of Edison’s vision: to make electric lighting widely accessible and economically superior to gas or oil lamps.\n\nSo, while the quote is apocryphal in its precise origin, it is widely associated with Edison and reflects his ambition following the breakthrough at Menlo Park.",
+     "right": true,
+     "tokens": [
+      40,
+      189
+     ]
+    },
+    "second_opinion": {
+     "model": "deepseek-v3.1-terminus",
+     "text": "Thomas Edison's famous statement during the first public demonstration of the incandescent light bulb at Menlo Park on December 31, 1879, was a bold prediction about the future affordability of electricity.\n\nHe declared:\n\n> **\"We will make electricity so cheap that only the rich will burn candles.\"**\n\nThis statement perfectly captured his vision. He wasn't just showcasing a new invention; he was promising a revolution. Edison foresaw a future where his electric lighting system would become so inexpensive and widespread that it would transform from a luxury for the wealthy into a universal utility, making older forms of lighting like candles obsolete for all but ceremonial or aesthetic use by the affluent.\n\nThe demonstration itself was a masterful event designed to generate public and investor excitement. He illuminated the entire Menlo Park laboratory complex, including the railway station, creating a spectacular display that newspapers famously described as \"electric sunshine.\" This statement about cost was central to his pitch—it wasn't just about the wonder of electric light, but about its imminent practicality and accessibility for everyone.",
+     "right": true,
+     "tokens": [
+      36,
+      210
+     ]
+    },
+    "strong": {
+     "model": "gpt-5",
+     "text": "“We will make electricity so cheap that only the rich will burn candles.”",
+     "right": true,
+     "tokens": [
+      36,
+      404
+     ]
+    }
+   }
+  },
+  {
+   "id": "mmlu-pro-30",
+   "kind": "The cheap answer was right",
+   "source": "MMLU-Pro",
+   "question": "Kohler's studies with apes are seen as demonstrating\n\nA. that apes are able to use objects from their natural environment as tools.\nB. that apes can learn through operant conditioning.\nC. that learning can occur via insight.\nD. the apes' ability to communicate.\nE. latent learning in primates.\nF. the apes' ability to recognize themselves in a mirror.\nG. that apes are capable of abstract thinking.\nH. the apes' ability to mimic human behavior.\nI. the apes' ability to solve complex mathematical problems.\nJ. that apes have a basic understanding of human languages.",
+   "prompt": "Answer the following psychology question. The last line of your response should be of the following format: 'Answer: $LETTER' (without quotes) where LETTER is one of ABCDEFGHIJ.\n\nKohler's studies with apes are seen as demonstrating\n\nA. that apes are able to use objects from their natural environment as tools.\nB. that apes can learn through operant conditioning.\nC. that learning can occur via insight.\nD. the apes' ability to communicate.\nE. latent learning in primates.\nF. the apes' ability to recognize themselves in a mirror.\nG. that apes are capable of abstract thinking.\nH. the apes' ability to mimic human behavior.\nI. the apes' ability to solve complex mathematical problems.\nJ. that apes have a basic understanding of human languages.\n\nLet's think step by step.",
+   "answers": {
+    "cheap": {
+     "model": "qwen3-235b-a22b-2507",
+     "text": "Köhler's studies with apes, particularly chimpanzees, were conducted in the early 20th century and focused on problem-solving behavior. In these experiments, apes were presented with problems such as reaching a banana placed out of immediate reach. They were given objects like sticks or boxes that could be used to obtain the banana.\n\nKöhler observed that the apes did not solve these problems purely through trial and error, as behaviorists might suggest. Instead, they often appeared to sit and think for a while, then suddenly use the tools in a novel way—such as stacking boxes to reach the banana or using a stick to pull it closer. This sudden realization of a solution is known as insight learning.\n\nThis type of learning is characterized by a sudden reorganization of perception or understanding, leading to a solution. It contrasts with gradual learning through reinforcement (like operant conditioning) and instead supports the idea that animals, particularly primates, can solve problems through cognitive insight.\n\nTherefore, the correct interpretation of Köhler’s studies is that they demonstrated insight learning.\n\nAnswer: C",
+     "right": true,
+     "tokens": [
+      188,
+      221
+     ]
+    },
+    "second_opinion": {
+     "model": "deepseek-v3.1-terminus",
+     "text": "Kohler’s experiments with chimpanzees, such as Sultan stacking boxes or using sticks to reach bananas, showed that the apes sometimes solved problems suddenly after a period of apparent inactivity — not by trial and error, but by suddenly grasping the relationships between objects and goals.  \n\nThis is known as **insight learning**, where the solution appears through cognitive restructuring rather than gradual conditioning.  \n\nLooking at the options:  \n- **C. that learning can occur via insight** matches this idea directly.  \n- Other options like operant conditioning (B), latent learning (E), or mirror self-recognition (F) were not the main focus of Kohler’s famous demonstrations.  \n\nAnswer: C",
+     "right": true,
+     "tokens": [
+      182,
+      143
+     ]
+    },
+    "strong": {
+     "model": "gpt-5",
+     "text": "Kohler’s chimpanzee studies demonstrated insight learning—sudden problem-solving without trial-and-error.  \nAnswer: C",
+     "right": true,
+     "tokens": [
+      184,
+      160
+     ]
+    }
+   }
+  },
+  {
+   "id": "simpleqa-2216",
+   "kind": "The strong model fixed it",
+   "source": "SimpleQA",
+   "question": "What is the name of the individual known as \"The Horse\" who won eight running events over three Olympics between 81 and 89 CE?",
+   "prompt": "What is the name of the individual known as \"The Horse\" who won eight running events over three Olympics between 81 and 89 CE?",
+   "answers": {
+    "cheap": {
+     "model": "qwen3-235b-a22b-2507",
+     "text": "There appears to be a misunderstanding in your question. There were no Olympic Games held in the years 81 to 89 CE, and certainly no \"running events\" in the modern sense during that time under the ancient Olympic framework. The ancient Olympic Games were held every four years starting from 776 BCE in Olympia, Greece, and continued until they were abolished by the Roman Emperor Theodosius I in 393 CE.\n\nAdditionally, the nickname \"The Horse\" is not historically associated with any known ancient Olympic athlete from that era. Furthermore, no individual is recorded in historical sources as winning eight Olympic running events across three Olympiads during the 1st century CE.\n\nIt's possible you may be conflating historical facts with fictional or mythologized accounts. One famous ancient Olympic athlete known for multiple victories was Leonidas of Rhodes, who won 12 victories in running events across four Olympiads (164–152 BCE), competing in the stadion (a short sprint), the diaulos (a double stadion), and the hoplitodromos (a race in armor). He was sometimes celebrated for his speed and endurance, but he was not known as \"The Horse.\"\n\nTherefore, there is no historically accurate individual known as \"The Horse\" who won eight running events over three Olympics between 81 and 89 CE.",
+     "right": false,
+     "tokens": [
+      39,
+      282
+     ]
+    },
+    "second_opinion": {
+     "model": "deepseek-v3.1-terminus",
+     "text": "That's an excellent question that touches on a fascinating piece of ancient Olympic history.\n\nThe individual you're referring to is **Nero Claudius Caesar**, the Roman Emperor.\n\nHowever, there's a very important historical clarification to make regarding your dates:\n\nThe Olympic Games you're referring to happened in **67 CE**, not between 81 and 89 CE. The 211th Olympiad was held in 67 CE, and Nero famously competed in them.\n\nHere's the story:\n\n*   **The Nickname:** Nero was indeed nicknamed \"The Horse\" by the Roman populace, partly due his passion for chariot racing.\n*   **The Victories:** According to historical records (like those of the historian Suetonius), Nero won an astounding number of events at the 67 CE games—reportedly every event he entered, including the chariot race, the ten-horse chariot race, and even musical and poetic contests. The claim of \"eight running events\" is part of this tradition of his sweeping victories.\n*   **The Controversy:** It's crucial to understand that these victories are widely considered by historians to be politically orchestrated. The Olympic judges, likely under immense pressure to please the Roman Emperor, awarded him the wins even when he fell from his chariot during the race and failed to finish. His main competitor was reportedly bribed to let him win.\n\nSo, to answer your question directly:\n\nThe individual known as \"The Horse\" who won a vast number of events (including running and chariot races) at the Olympic Games was the Roman Emperor **Nero**. The correct date for this single Olympiad where he competed was **67 CE**.",
+     "right": false,
+     "tokens": [
+      33,
+      340
+     ]
+    },
+    "strong": {
+     "model": "gpt-5",
+     "text": "Hermogenes of Xanthos (Xanthus), the runner nicknamed “The Horse.”",
+     "right": true,
+     "tokens": [
+      35,
+      1178
+     ]
+    }
+   }
+  },
+  {
+   "id": "mmlu-pro-2519",
+   "kind": "The strong model fixed it",
+   "source": "MMLU-Pro",
+   "question": "As of 2013, share of people in the United States who think political parties are corrupt is\n\nA. 36%\nB. 46%\nC. 66%\nD. 26%\nE. 16%\nF. 56%\nG. 96%\nH. 90%\nI. 86%\nJ. 76%",
+   "prompt": "Answer the following other question. The last line of your response should be of the following format: 'Answer: $LETTER' (without quotes) where LETTER is one of ABCDEFGHIJ.\n\nAs of 2013, share of people in the United States who think political parties are corrupt is\n\nA. 36%\nB. 46%\nC. 66%\nD. 26%\nE. 16%\nF. 56%\nG. 96%\nH. 90%\nI. 86%\nJ. 76%\n\nLet's think step by step.",
+   "answers": {
+    "cheap": {
+     "model": "qwen3-235b-a22b-2507",
+     "text": "We are asked to determine the percentage of people in the United States who, as of 2013, believed that political parties were corrupt.\n\nTo solve this, we need to rely on public opinion data from around 2013. According to surveys conducted by reputable polling organizations such as Gallup or Pew Research Center, trust in government and political institutions was notably low during that time, especially in the aftermath of the 2008 financial crisis and increasing political polarization.\n\nIn particular, a 2013 Gallup poll found that a significant majority of Americans expressed distrust in political parties. The exact figure reported was that 66% of Americans believed that political parties were corrupt.\n\nThis aligns with broader trends showing declining trust in institutions, with political parties being among the least trusted.\n\nThus, the correct answer is 66%.\n\nAnswer: C",
+     "right": false,
+     "tokens": [
+      139,
+      175
+     ]
+    },
+    "second_opinion": {
+     "model": "deepseek-v3.1-terminus",
+     "text": "As of 2013, data from sources like Gallup and the Global Corruption Barometer (Transparency International) indicated that a significant portion of the U.S. public viewed political parties as corrupt.  \n\nIn the 2013 Global Corruption Barometer, about **66%** of U.S. respondents viewed political parties as \"corrupt\" or \"extremely corrupt.\" This matches one of the provided options.  \n\nAnswer: C",
+     "right": false,
+     "tokens": [
+      122,
+      88
+     ]
+    },
+    "strong": {
+     "model": "gpt-5",
+     "text": "Based on the 2013 Transparency International Global Corruption Barometer, 76% of people in the United States believed political parties were corrupt or extremely corrupt.\n\nAnswer: J",
+     "right": true,
+     "tokens": [
+      123,
+      745
+     ]
+    }
+   }
+  },
+  {
+   "id": "simpleqa-3961",
+   "kind": "The strong model fixed it",
+   "source": "SimpleQA",
+   "question": "Who won the first football game between Emory and Henry College and Virginia Tech?",
+   "prompt": "Who won the first football game between Emory and Henry College and Virginia Tech?",
+   "answers": {
+    "cheap": {
+     "model": "qwen3-235b-a22b-2507",
+     "text": "The first football game between Emory & Henry College and Virginia Tech was played on **September 24, 1893**. **Virginia Tech** (then known as Virginia Agricultural and Mechanical College) won the game. The final score was **Virginia Tech 10, Emory & Henry 0**. This game marked the first-ever football game in Virginia Tech's history.",
+     "right": false,
+     "tokens": [
+      24,
+      81
+     ]
+    },
+    "second_opinion": {
+     "model": "deepseek-v3.1-terminus",
+     "text": "That's a great question that touches on a very old and significant rivalry!\n\nThe first football game between Emory & Henry College and Virginia Tech was played on **October 21, 1893**.\n\nThe winner was **Virginia Tech** (which was then known as Virginia Agricultural and Mechanical College, or VAMC).\n\nThe final score was **VAMC 12, Emory & Henry 4**.\n\nThis game is historically important because it is considered the very first **college football game ever played in the state of Virginia**. The two teams met many times over the following decades, making it one of the oldest rivalries in the southern United States.",
+     "right": false,
+     "tokens": [
+      20,
+      133
+     ]
+    },
+    "strong": {
+     "model": "gpt-5",
+     "text": "Emory & Henry College.",
+     "right": true,
+     "tokens": [
+      22,
+      972
+     ]
+    }
+   }
+  },
+  {
+   "id": "simpleqa-830",
+   "kind": "The cheap model knew more",
+   "source": "SimpleQA",
+   "question": "What was the year when the Express Tribune (newspaper) reported, \"The Aga Khan University Hospital has become the first medical center to introduce the new advanced brain surgery technology, Neuro-Robotic Exoscope, in Pakistan\"?",
+   "prompt": "What was the year when the Express Tribune (newspaper) reported, \"The Aga Khan University Hospital has become the first medical center to introduce the new advanced brain surgery technology, Neuro-Robotic Exoscope, in Pakistan\"?",
+   "answers": {
+    "cheap": {
+     "model": "qwen3-235b-a22b-2507",
+     "text": "The Express Tribune reported that \"The Aga Khan University Hospital has become the first medical center to introduce the new advanced brain surgery technology, Neuro-Robotic Exoscope, in Pakistan\" in the year **2016**.",
+     "right": true,
+     "tokens": [
+      55,
+      47
+     ]
+    },
+    "second_opinion": {
+     "model": "deepseek-v3.1-terminus",
+     "text": "I could not find the specific year when The Express Tribune reported that Aga Khan University Hospital introduced the Neuro-Robotic Exoscope. \n\nTo get the most accurate information, I would suggest:\n\n1. Checking The Express Tribune's official website and using their search function with relevant keywords like \"Aga Khan University Hospital Neuro-Robotic Exoscope\"\n2. Contacting Aga Khan University Hospital directly for their press release archives\n3. Searching newspaper databases that might have better archival access\n\nWould you like me to help you formulate a more effective search strategy to find this specific information?",
+     "right": false,
+     "tokens": [
+      51,
+      118
+     ]
+    },
+    "strong": {
+     "model": "gpt-5",
+     "text": "2023",
+     "right": false,
+     "tokens": [
+      51,
+      1160
+     ]
+    }
+   }
+  },
+  {
+   "id": "mmlu-pro-334",
+   "kind": "The cheap model knew more",
+   "source": "MMLU-Pro",
+   "question": "The rainfall for the last three months of school was 8.1 inches, 4.2 inches, and 0.33 inch. Estimate the total rainfall for the three months by rounding to the nearest whole number.\n\nA. 13 in.\nB. 10 in.\nC. 11 in.\nD. 45.0 in.\nE. 15 in.\nF. 16 in.\nG. 11.9 in.\nH. 14 in.\nI. 9 in.\nJ. 12 in.",
+   "prompt": "Answer the following math question. The last line of your response should be of the following format: 'Answer: $LETTER' (without quotes) where LETTER is one of ABCDEFGHIJ.\n\nThe rainfall for the last three months of school was 8.1 inches, 4.2 inches, and 0.33 inch. Estimate the total rainfall for the three months by rounding to the nearest whole number.\n\nA. 13 in.\nB. 10 in.\nC. 11 in.\nD. 45.0 in.\nE. 15 in.\nF. 16 in.\nG. 11.9 in.\nH. 14 in.\nI. 9 in.\nJ. 12 in.\n\nLet's think step by step.",
+   "answers": {
+    "cheap": {
+     "model": "qwen3-235b-a22b-2507",
+     "text": "First, let's look at the rainfall amounts for the three months:\n\n- 8.1 inches\n- 4.2 inches\n- 0.33 inch\n\nWe are asked to estimate the total by rounding each amount to the nearest whole number.\n\nStep 1: Round each value:\n\n- 8.1 rounds to 8 (since 0.1 < 0.5)\n- 4.2 rounds to 4 (since 0.2 < 0.5)\n- 0.33 rounds to 0 (since 0.33 < 0.5)\n\nStep 2: Add the rounded numbers:\n\n8 + 4 + 0 = 12\n\nSo, the estimated total rainfall is 12 inches.\n\nNow, look at the options. The one that matches 12 inches is:\n\nJ. 12 in.\n\nAnswer: J",
+     "right": true,
+     "tokens": [
+      175,
+      186
+     ]
+    },
+    "second_opinion": {
+     "model": "deepseek-v3.1-terminus",
+     "text": "We have the three monthly rainfall amounts:  \n\n- 8.1 inches → rounds to 8  \n- 4.2 inches → rounds to 4  \n- 0.33 inch → rounds to 0  \n\nAdding these rounded values:  \n8 + 4 + 0 = 12 inches  \n\nFrom the options, 12 in. corresponds to **J**.  \n\nAnswer: J",
+     "right": true,
+     "tokens": [
+      160,
+      81
+     ]
+    },
+    "strong": {
+     "model": "gpt-5",
+     "text": "Add the rainfalls: 8.1 + 4.2 + 0.33 = 12.63 inches. Rounded to the nearest whole number: 13 inches.\n\nAnswer: $A",
+     "right": false,
+     "tokens": [
+      161,
+      303
+     ]
+    }
+   }
+  },
+  {
+   "id": "simpleqa-4307",
+   "kind": "Mistake: a wrong answer was kept",
+   "source": "SimpleQA",
+   "question": "What did the father of William Holwell Carr do for a living?",
+   "prompt": "What did the father of William Holwell Carr do for a living?",
+   "answers": {
+    "cheap": {
+     "model": "qwen3-235b-a22b-2507",
+     "text": "William Holwell Carr's father was Dr. Samuel Holwell, who was a physician. He practiced medicine in Exeter, England.",
+     "right": false,
+     "tokens": [
+      22,
+      28
+     ]
+    },
+    "second_opinion": {
+     "model": "deepseek-v3.1-terminus",
+     "text": "Excellent question! The father of William Holwell Carr (the art collector and patron) was a man of significant standing, and his profession is key to understanding the family's wealth and social position.\n\nWilliam Holwell Carr's father was **Sir Thomas Carr**. He was a **high-ranking judge** and a **politician**.\n\nHere are the specific details of his career:\n\n1.  **Legal Career:** Sir Thomas Carr was a **Barrister-at-Law**. He built a successful legal practice, which was the foundation of his career.\n\n2.  **Judicial Role:** His most prominent position was as a **Justice of the King's Bench**. The King's Bench was one of the senior courts in England, and serving as a justice was a position of great prestige and authority.\n\n3.  **Political Office:** He also served as a **Member of Parliament (MP)**. He represented the constituency of **Dunwich** in Suffolk from 1768 to 1774.\n\n4.  **Knighthood:** His status was recognized when he was **knighted** in 1771.\n\n**Summary:**\n\nSir Thomas Carr was a classic example of an 18th-century gentleman who combined a successful career in law with public service in politics. His profession as a judge and barrister provided the financial means that allowed his son, William Holwell Carr, to pursue his passion for art collecting, eventually becoming a major benefactor to the National Gallery in London.\n\nIt's worth noting that William inherited a substantial fortune from his father, which he later used to fund his art acquisitions.",
+     "right": false,
+     "tokens": [
+      18,
+      325
+     ]
+    },
+    "strong": {
+     "model": "gpt-5",
+     "text": "He was an apothecary.",
+     "right": true,
+     "tokens": [
+      20,
+      1294
+     ]
+    }
+   }
+  },
+  {
+   "id": "mmlu-pro-694",
+   "kind": "Mistake: a wrong answer was kept",
+   "source": "MMLU-Pro",
+   "question": "Which animal groups dominated the Mesozoic Era? What factors may have contributed to the extinction of the dinosaurs?\n\nA. Reptiles dominated the Mesozoic Era. Factors for dinosaur extinction may include climatic changes, emergence of mammals, and scarcity of food.\nB. Dinosaurs continued to thrive in the Mesozoic Era with no extinction event.\nC. Dinosaurs and large ferns co-dominated the Mesozoic Era. Factors for dinosaur extinction were a combination of volcanic activity and an asteroid impact.\nD. Mollusks dominated the Mesozoic Era. Factors for dinosaur extinction were a drop in sea levels.\nE. Birds dominated the Mesozoic Era. Factors for dinosaur extinction were disease.\nF. Amphibians dominated the Mesozoic Era. Factors for dinosaur extinction were asteroid impact.\nG. Insects dominated the Mesozoic Era. Factors for dinosaur extinction were rapid environmental changes.\nH. Mammals dominated the Mesozoic Era. Factors for dinosaur extinction were volcanic eruptions.\nI. Mammals dominated the Mesozoic Era. Factors for dinosaur extinction included increased predation by other species.\nJ. Fish dominated the Mesozoic Era. Factors for dinosaur extinction were competition with other species.",
+   "prompt": "Answer the following biology question. The last line of your response should be of the following format: 'Answer: $LETTER' (without quotes) where LETTER is one of ABCDEFGHIJ.\n\nWhich animal groups dominated the Mesozoic Era? What factors may have contributed to the extinction of the dinosaurs?\n\nA. Reptiles dominated the Mesozoic Era. Factors for dinosaur extinction may include climatic changes, emergence of mammals, and scarcity of food.\nB. Dinosaurs continued to thrive in the Mesozoic Era with no extinction event.\nC. Dinosaurs and large ferns co-dominated the Mesozoic Era. Factors for dinosaur extinction were a combination of volcanic activity and an asteroid impact.\nD. Mollusks dominated the Mesozoic Era. Factors for dinosaur extinction were a drop in sea levels.\nE. Birds dominated the Mesozoic Era. Factors for dinosaur extinction were disease.\nF. Amphibians dominated the Mesozoic Era. Factors for dinosaur extinction were asteroid impact.\nG. Insects dominated the Mesozoic Era. Factors for dinosaur extinction were rapid environmental changes.\nH. Mammals dominated the Mesozoic Era. Factors for dinosaur extinction were volcanic eruptions.\nI. Mammals dominated the Mesozoic Era. Factors for dinosaur extinction included increased predation by other species.\nJ. Fish dominated the Mesozoic Era. Factors for dinosaur extinction were competition with other species.\n\nLet's think step by step.",
+   "answers": {
+    "cheap": {
+     "model": "qwen3-235b-a22b-2507",
+     "text": "The Mesozoic Era, which lasted from about 252 to 66 million years ago, is commonly known as the \"Age of Reptiles.\" During this time, reptiles—especially dinosaurs—were the dominant land animals. They occupied a wide range of ecological niches and were the most diverse and abundant terrestrial vertebrates.\n\nNow, regarding the extinction of the dinosaurs, which occurred at the end of the Cretaceous period (marking the end of the Mesozoic Era), scientific evidence strongly supports that a combination of factors contributed to their extinction. The most widely accepted theory involves a massive asteroid impact near the Yucatán Peninsula (creating the Chicxulub crater), which caused dramatic climate changes, including a \"nuclear winter\" effect from dust and debris blocking sunlight. This would have disrupted photosynthesis, collapsed food chains, and led to mass extinctions. Additionally, extensive volcanic activity in what is now India (the Deccan Traps) may have contributed by releasing large amounts of greenhouse gases and further altering the climate.\n\nLooking at the options:\n\n- A mentions reptiles dominating (correct), but lists \"emergence of mammals\" and \"scarcity of food\" as primary factors—while scarcity of food may have been a consequence, the emergence of mammals is not considered a major cause.\n- B is incorrect because dinosaurs did go extinct at the end of the Mesozoic.\n- C correctly identifies that dinosaurs and large ferns (as part of lush flora) were prominent, and cites volcanic activity and asteroid impact—both supported by scientific evidence.\n- D, E, F, G, H, I, and J all incorrectly identify the dominant group (mollusks, birds, amphibians, insects, mammals, fish)—mammals, birds, and insects were present but not dominant in the way dinosaurs were.\n\nThus, the best answer that correctly identifies the dominant group and the most scientifically supported extinction factors is C.\n\nAnswer: C",
+     "right": false,
+     "tokens": [
+      304,
+      405
+     ]
+    },
+    "second_opinion": {
+     "model": "deepseek-v3.1-terminus",
+     "text": "The Mesozoic Era is known as the Age of Reptiles, and dinosaurs were the dominant land vertebrates during that time.  \nThe extinction event at the end of the Cretaceous period (end-Mesozoic) is widely attributed to a combination of factors, with strong evidence for a large asteroid impact (Chicxulub crater) and massive volcanic activity (Deccan Traps) as major contributors.  \n\nLooking at the options:  \n- **A** says reptiles dominated, which is correct, but it lists climatic changes, mammals emerging, and food scarcity — these are part of the picture but not the most direct causes supported by current science.  \n- **C** says dinosaurs and large ferns co-dominated — ferns were not dominant animals, so that’s incorrect.  \n- The most accurate choice should mention reptiles/dinosaurs dominating and include both asteroid impact and volcanic activity as factors.  \n\nOption **C** is the only one that directly states dinosaurs dominated (correct) and names the two key factors (asteroid impact and volcanic activity) that are widely accepted.  \n\nAnswer: C",
+     "right": false,
+     "tokens": [
+      280,
+      221
+     ]
+    },
+    "strong": {
+     "model": "gpt-5",
+     "text": "Reptiles (especially dinosaurs) dominated the Mesozoic Era. Leading hypotheses for dinosaur extinction center on rapid climatic disruption that collapsed food webs, likely triggered by catastrophic events. Among the options, the one that correctly identifies reptiles as dominant and mentions climatic change and food scarcity is A, though modern evidence emphasizes asteroid impact (and possibly volcanism) as the ultimate drivers of those changes rather than competition with mammals.\n\nAnswer: A",
+     "right": true,
+     "tokens": [
+      308,
+      1244
+     ]
+    }
+   }
+  },
+  {
+   "id": "simpleqa-2198",
+   "kind": "Mistake: paid for nothing",
+   "source": "SimpleQA",
+   "question": "According to \"Astronomical Phenomena During 1898\" by H.C. Wilson, how many eclipses (both solar and lunar) were predicted to occur that year?",
+   "prompt": "According to \"Astronomical Phenomena During 1898\" by H.C. Wilson, how many eclipses (both solar and lunar) were predicted to occur that year?",
+   "answers": {
+    "cheap": {
+     "model": "qwen3-235b-a22b-2507",
+     "text": "According to *Astronomical Phenomena for the Year 1898* by H.C. Wilson, a total of **four eclipses** were predicted to occur in 1898:\n\n- **Two solar eclipses**\n- **Two lunar eclipses**\n\nThis information is consistent with historical astronomical records and the annual publication by the American Ephemeris and Nautical Almanac, which H.C. Wilson compiled.",
+     "right": false,
+     "tokens": [
+      48,
+      90
+     ]
+    },
+    "second_opinion": {
+     "model": "deepseek-v3.1-terminus",
+     "text": "Let’s check the source you mentioned.  \n\nH.C. Wilson’s *Astronomical Phenomena During 1898* (published in 1897 as part of the U.S. Naval Observatory *American Ephemeris and Nautical Almanac* for 1898) lists eclipses for that year.  \n\nFrom known astronomical data:  \n\n- In **1898**, there were **4 eclipses**:  \n  1. **January 22** – Penumbral Lunar Eclipse  \n  2. **February 11** – Annular Solar Eclipse  \n  3. **July 8** – Penumbral Lunar Eclipse  \n  4. **August 6** – Partial Solar Eclipse  \n\nWilson’s publication would have predicted exactly these four eclipses.  \n\n**Answer:** 4 eclipses (2 solar, 2 lunar).",
+     "right": false,
+     "tokens": [
+      40,
+      174
+     ]
+    },
+    "strong": {
+     "model": "gpt-5",
+     "text": "Five.",
+     "right": false,
+     "tokens": [
+      42,
+      2440
+     ]
+    }
+   }
+  },
+  {
+   "id": "mmlu-pro-1438",
+   "kind": "Mistake: paid for nothing",
+   "source": "MMLU-Pro",
+   "question": "When air is let out of an automobile tire, the air feels cold to the touch. Explain why you feel this cooling sensation.\n\nA. The air feels cold because it mixes with colder atmospheric air\nB. The air feels cold due to a chemical reaction within the tire\nC. The air temperature falls because it is doing work and expending energy\nD. The cooling sensation is a result of the air's rapid expansion\nE. The cooling sensation is due to the air's humidity\nF. The cooling is caused by the evaporation of water on the skin\nG. The cooling sensation is due to the air's decreased velocity upon exiting the tire\nH. The air feels cold because it is under high pressure\nI. The air feels cold because of the tire's insulation properties\nJ. The air feels cold due to the tire's heat absorption",
+   "prompt": "Answer the following chemistry question. The last line of your response should be of the following format: 'Answer: $LETTER' (without quotes) where LETTER is one of ABCDEFGHIJ.\n\nWhen air is let out of an automobile tire, the air feels cold to the touch. Explain why you feel this cooling sensation.\n\nA. The air feels cold because it mixes with colder atmospheric air\nB. The air feels cold due to a chemical reaction within the tire\nC. The air temperature falls because it is doing work and expending energy\nD. The cooling sensation is a result of the air's rapid expansion\nE. The cooling sensation is due to the air's humidity\nF. The cooling is caused by the evaporation of water on the skin\nG. The cooling sensation is due to the air's decreased velocity upon exiting the tire\nH. The air feels cold because it is under high pressure\nI. The air feels cold because of the tire's insulation properties\nJ. The air feels cold due to the tire's heat absorption\n\nLet's think step by step.",
+   "answers": {
+    "cheap": {
+     "model": "qwen3-235b-a22b-2507",
+     "text": "When air is released from a high-pressure environment like a tire, it undergoes a rapid expansion as it moves from a high-pressure region to the lower atmospheric pressure outside. This expansion requires energy, which is taken from the internal energy of the gas. As a result, the temperature of the gas decreases. This process is an example of adiabatic expansion—where no heat is exchanged with the surroundings, but the gas cools as it expands and does work against the external pressure.\n\nThis drop in temperature is what causes the cooling sensation when the air is felt on the skin. The key factor is the expansion of the gas, not mixing with outside air, chemical reactions, humidity, evaporation, or insulation.\n\nWhile option C mentions the temperature falling due to work being done, option D directly addresses the rapid expansion, which is the primary physical cause of the cooling. The rapid expansion leads to the adiabatic cooling effect.\n\nThus, the best explanation is:\n\nD. The cooling sensation is a result of the air's rapid expansion\n\nAnswer: D",
+     "right": false,
+     "tokens": [
+      230,
+      214
+     ]
+    },
+    "second_opinion": {
+     "model": "deepseek-v3.1-terminus",
+     "text": "When air is inside the tire, it’s under high pressure.  \nWhen the air is released, it expands rapidly into the atmosphere.  \nRapid expansion means the gas does work on the surrounding air, which requires energy.  \nThat energy comes from the internal energy of the gas itself, so its temperature drops.  \nThis is essentially the Joule–Thomson effect (free expansion of a real gas) and adiabatic cooling due to work done during expansion.  \n\nThe option that matches this explanation is: **The air temperature falls because it is doing work and expending energy**.  \n\nAnswer: C",
+     "right": true,
+     "tokens": [
+      224,
+      122
+     ]
+    },
+    "strong": {
+     "model": "gpt-5",
+     "text": "When high-pressure air escapes from the tire, it expands rapidly to atmospheric pressure. This adiabatic expansion (Joule–Thomson effect for air at room temperature) lowers the air’s temperature, so it feels cold.\n\nAnswer: D",
+     "right": false,
+     "tokens": [
+      225,
+      1271
+     ]
+    }
+   }
+  }
+ ]
+}

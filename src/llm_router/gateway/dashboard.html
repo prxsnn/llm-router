@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM cost router</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --ink:#1c2430; --quiet:#5b6675; --line:#dde2e8; --page:#f6f7f9; --card:#fff; --accent:#1f6feb;
+    --good:#1a7f37; --bad:#b42318; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e8ecf1; --quiet:#9aa6b5; --line:#2c3540; --page:#11161c; --card:#1a2129; --accent:#6ea8ff;
+      --good:#57c97a; --bad:#ff8a7a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--page); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:1040px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:19px; margin:40px 0 4px; } h3 { font-size:15px; margin:0; }
+  p { margin:0 0 16px; color:var(--quiet); max-width:75ch; }
+  .card, form { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  textarea, input, select, button { font:inherit; color:inherit; background:var(--page);
+    border:1px solid var(--line); border-radius:8px; padding:8px 12px; }
+  textarea { width:100%; min-height:88px; } label { font-size:14px; color:var(--quiet); }
+  input[type=range] { width:100%; max-width:420px; padding:0; accent-color:var(--accent); min-height:32px; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:end; margin-top:12px; }
+  .main { background:var(--accent); color:#fff; border:0; cursor:pointer; min-height:44px; padding:8px 20px; }
+  @media (prefers-color-scheme: dark) { .main { color:#0c1118; } }
+  button:disabled { opacity:.6; } :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  #answer { white-space:pre-wrap; margin-top:16px; overflow-wrap:anywhere; } #answer:empty { display:none; }
+  .scroll { overflow-x:auto; } table { width:100%; border-collapse:collapse; background:var(--card); font-size:14px; }
+  th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .try { display:grid; grid-template-columns:minmax(240px, 1fr) 2fr; gap:16px; margin-top:16px; }
+  .list { display:flex; flex-direction:column; gap:8px; }
+  .pick { text-align:left; cursor:pointer; background:var(--card); line-height:1.35; font-size:14px; }
+  .pick small { display:block; color:var(--quiet); } .pick[aria-pressed=true] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  .steps { display:flex; flex-direction:column; gap:12px; }
+  .step header { display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; }
+  .step header span { font-size:14px; color:var(--quiet); }
+  .text { white-space:pre-wrap; overflow-wrap:anywhere; margin:8px 0 0; font-size:15px; color:var(--ink); max-width:none; }
+  details { margin-top:4px; font-size:14px; color:var(--quiet); } summary { cursor:pointer; }
+  .right { color:var(--good); } .wrong { color:var(--bad); } .mark { font-weight:600; white-space:nowrap; }
+  .decision { border-color:var(--accent); } .decision b { font-size:18px; }
+  .skipped { border-style:dashed; }
+  svg text { fill:var(--quiet); font-size:13px; } svg .strongest { fill:var(--ink); font-weight:600; }
+  svg { width:100%; height:auto; display:block; } .dot { cursor:pointer; }
+  @media (max-width: 720px) { .try { grid-template-columns:1fr; } .list { max-height:264px; overflow-y:auto; padding:2px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>LLM cost router</h1>
+  <p>Companies overpay by sending every request to the most expensive language model. This gateway asks two cheap
+    models first, checks their answers, and pays for the strong model only when it is likely to be worth its price.</p>
+
+  <h2>See it decide</h2>
+  <p>These are recorded answers of real models to questions of public benchmarks, with the benchmark's own grades. The
+    decision is made live, by the same code that handles real requests. The questions were picked to show every kind of
+    outcome, mistakes included. The label under each one describes the 25% setting.</p>
+  <label for="spend">How much may it spend? <b id="spendText"></b></label><br>
+  <input id="spend" type="range" min="0" max="8" value="3" step="1">
+  <div class="try">
+    <div class="list" id="list" role="group" aria-label="Recorded questions"></div>
+    <div class="steps" id="steps" aria-live="polite"></div>
+  </div>
+
+  <h2 id="testTitle">What this setting does on questions it has never seen</h2>
+  <p id="testText"></p>
+  <div class="card"><svg id="chart" viewBox="0 0 760 360" role="img" aria-labelledby="testText"></svg></div>
+
+  <h2>Ask your own question</h2>
+  <p id="models">Loading…</p>
+  <form id="form">
+    <label for="prompt">Question</label>
+    <textarea id="prompt" required maxlength="4000">A shop sells pens at 3 for $4. How much do 18 pens cost?</textarea>
+    <div class="row">
+      <div><label for="plan">Target cost, as a share of the strong model</label><br><select id="plan"></select></div>
+      <div><label for="key">Access key<span id="optional"></span></label><br><input id="key" type="password" autocomplete="off"></div>
+      <button class="main" id="send">Send</button>
+    </div>
+    <div id="answer" role="status"></div>
+  </form>
+
+  <h2>Live requests, last 24 hours</h2>
+  <p id="totals"></p>
+  <div class="scroll" id="tables" hidden>
+    <table><thead><tr><th>Time</th><th>Outcome</th><th>Model</th><th>Why</th>
+      <th class="n">Cost</th><th class="n">Time</th></tr></thead><tbody id="recent"></tbody></table></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const money = v => v == null ? "–" : "$" + (v < 0.01 ? v.toFixed(6) : v.toFixed(2));
+const cents = v => (v * 100).toFixed(v < 0.0001 ? 4 : 3) + " cents";
+const wait = v => v == null ? "–" : v < 1000 ? Math.round(v) + " ms" : (v / 1000).toFixed(1) + " s";
+const share = v => v == null ? "–" : Math.round(v * 100) + "%";
+const LABELS = { direct: "Straight to strong", kept: "Cheap answer kept", escalated: "Escalated after check",
+  cached: "From cache", budget: "Budget limit", fallback: "Backup model" };
+const NAMES = { "qwen3-235b-a22b-2507": "Qwen3 235B", "deepseek-v3.1-terminus": "DeepSeek V3.1", "gpt-5": "GPT-5" };
+
+function make(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children); return node;
+}
+function drawn(tag, props, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(props)) node.setAttribute(k, v);
+  if (text) node.textContent = text;
+  $("chart").append(node); return node;
+}
+
+let data, plans, chosen;
+const plan = () => plans[+$("spend").value];
+const mark = right => make("span", { className: "mark " + (right ? "right" : "wrong"), textContent: right ? "✓ right" : "✗ wrong" });
+
+// The models write Markdown. Show it as plain text.
+const plain = text => text.trim().replace(/^#+ */gm, "").replace(/\*\*(.+?)\*\*/gs, "$1").replace(/(^|[^\w*])\*([^*\n]+)\*(?!\w)/g, "$1$2");
+
+function answerCard(title, answer) {
+  const text = plain(answer.text), long = text.length > 320, final = /^[^\w\n]*(?:final )?answer(?: is)?: .+$/gim;
+  const lines = long ? text.match(final) : null;
+  const shown = !long ? text : lines ? "… " + lines.at(-1) : text.slice(0, 260).replace(/\s+\S*$/, "") + " …";
+  const card = make("section", { className: "card step" },
+    make("header", {}, make("h3", { textContent: title }), make("span", {}, mark(answer.right), ` · ${cents(answer.cost_usd)}`)),
+    make("p", { className: "text", textContent: shown }));
+  if (long) card.append(make("details", {}, make("summary", { textContent: "Whole answer" }), make("p", { className: "text", textContent: text })));
+  return card;
+}
+async function replay() {
+  const mine = `${chosen}@${plan()}`; replay.latest = mine;
+  const r = await (await fetch(`/v1/examples/${chosen}?plan=${plan()}`)).json();
+  if (replay.latest !== mine) return;
+  const { cheap, second_opinion: second, strong } = r.answers, sent = r.router.action !== "kept", asked = r.router.action !== "direct";
+  const cards = [make("p", { className: "text", textContent: plain(r.question) })];
+  if (asked) cards.push(answerCard(`1. Cheap model, ${NAMES[cheap.model]}`, cheap), answerCard(`2. Second opinion, ${NAMES[second.model]}`, second));
+  const less = 1 - r.router.cost_usd / r.router.strong_only_cost_usd;
+  cards.push(make("section", { className: "card step decision" },
+    make("header", {}, make("b", { textContent: sent ? "Ask GPT-5" : "Keep the cheap answer" }), make("span", {}, "Returned answer: ", mark(r.router.right))),
+    make("p", { className: "text", textContent: `The router says: ${r.router.reason}.` }),
+    make("p", { className: "text", textContent: `Paid ${cents(r.router.cost_usd)}. GPT-5 alone: ${cents(r.router.strong_only_cost_usd)}, so ${share(Math.abs(less))} ${less >= 0 ? "less" : "more"}.` })));
+  const last = answerCard(sent ? "3. Strong model, GPT-5" : "What GPT-5 would have said", strong);
+  if (!sent) last.classList.add("skipped");
+  cards.push(last);
+  $("steps").replaceChildren(...cards);
+}
+function choose(id) {
+  chosen = id;
+  for (const b of $("list").children) b.setAttribute("aria-pressed", b.dataset.id === id);
+  replay();
+}
+function chart() {
+  const wide = Math.max(320, Math.min(760, $("chart").parentElement.clientWidth - 32)); // 1 unit = 1 pixel
+  $("chart").setAttribute("viewBox", `0 0 ${wide} 360`);
+  const t = data.test, now = t.plans[plan()], box = { l: 48, r: wide - 16, t: 16, b: 312 }, low = 0.93, high = 1.1;
+  const x = v => box.l + v * (box.r - box.l), y = v => box.b - (v - low) / (high - low) * (box.b - box.t);
+  $("chart").replaceChildren();
+  for (const v of [0.95, 1, 1.05]) {
+    drawn("line", { x1: box.l, x2: box.r, y1: y(v), y2: y(v), stroke: "var(--line)", "stroke-width": 1 });
+    drawn("text", { x: box.l - 8, y: y(v) + 4, "text-anchor": "end" }, share(v));
+  }
+  for (const v of [0, 0.25, 0.5, 0.75, 1]) drawn("text", { x: x(v), y: box.b + 20, "text-anchor": "middle" }, share(v));
+  drawn("text", { x: (box.l + box.r) / 2, y: box.b + 40, "text-anchor": "middle" }, "Cost, as a share of always asking GPT-5");
+  drawn("text", { x: box.l, y: box.t - 2 }, "Quality, as a share of GPT-5's");
+  drawn("line", { x1: x(t.cheap.cost), y1: y(t.cheap.kept), x2: x(1), y2: y(1), stroke: "var(--quiet)", "stroke-width": 2, "stroke-dasharray": "2 5" });
+  drawn("text", { x: x(0.62), y: y(0.958), "text-anchor": "middle" }, "Choosing at random");
+  drawn("path", { d: plans.map((p, i) => `${i ? "L" : "M"}${x(t.plans[p].cost)},${y(t.plans[p].kept)}`).join(""), fill: "none", stroke: "var(--accent)", "stroke-width": 2 });
+  drawn("line", { x1: x(now.cost), x2: x(now.cost), y1: y(now.low), y2: y(now.high), stroke: "var(--accent)", "stroke-width": 2 });
+  for (const [i, p] of plans.entries()) {
+    const at = t.plans[p], dot = drawn("circle", { cx: x(at.cost), cy: y(at.kept), r: p === plan() ? 8 : 5, fill: "var(--accent)", stroke: "var(--card)", "stroke-width": 2, class: "dot" });
+    dot.append(document.createElementNS("http://www.w3.org/2000/svg", "title"));
+    dot.firstChild.textContent = `${share(at.kept)} of the quality at ${share(at.cost)} of the cost`;
+    dot.addEventListener("click", () => { $("spend").value = i; update(); });
+  }
+  for (const [cost, kept, name, anchor, dx, dy] of [[t.cheap.cost, t.cheap.kept, "Qwen3 alone", "start", 12, 20], [1, 1, "GPT-5 alone", "end", 4, -12]]) {
+    drawn("circle", { cx: x(cost), cy: y(kept), r: 5, fill: "var(--quiet)", stroke: "var(--card)", "stroke-width": 2 });
+    drawn("text", { x: x(cost) + dx, y: y(kept) + dy, "text-anchor": anchor }, name);
+  }
+  // On a phone the label goes to the free corner, because it would cover the line.
+  const at = wide < 560 ? { x: box.l + 4, y: box.t + 16 } : { x: Math.max(x(now.cost), box.l + 100), y: y(now.high) - 8, "text-anchor": "middle" };
+  drawn("text", { ...at, class: "strongest" }, `${share(now.kept)} at ${share(now.cost)} of the cost`);
+}
+function update() {
+  const now = data.test.plans[plan()];
+  $("spendText").textContent = `About ${share(+plan())} of what GPT-5 alone would cost`;
+  $("testText").textContent = `Average of ten random test sets of about 2,250 questions: at ${share(now.cost)} of GPT-5's cost the router keeps ${share(now.kept)} of GPT-5's quality ` +
+    `(lowest ${share(now.low)}, highest ${share(now.high)}). Choosing at random for the same money keeps ${share(now.random)}. ` +
+    "Above 100% is possible because the cheap model knows some facts that GPT-5 does not. Code and expert questions stay weaker than with GPT-5.";
+  chart(); replay();
+}
+async function demo() {
+  data = await (await fetch("/v1/examples")).json();
+  plans = Object.keys(data.test.plans).sort((a, b) => a - b);
+  $("spend").max = plans.length - 1; $("spend").value = plans.indexOf("0.25");
+  $("list").replaceChildren(...data.examples.map(e => {
+    const text = plain(e.question).split("\n")[0];
+    const b = make("button", { type: "button", className: "pick" }, text.length > 110 ? text.slice(0, 107) + "…" : text, make("small", { textContent: `${e.kind} · ${e.source}` }));
+    b.dataset.id = e.id; b.addEventListener("click", () => choose(e.id)); return b;
+  }));
+  chosen = data.examples[0].id; choose(chosen); update();
+  $("spend").addEventListener("input", update);
+  addEventListener("resize", chart);
+}
+
+async function refresh() {
+  const s = await (await fetch("/v1/stats")).json();
+  const gap = s.price_gap ? ` The strong model costs ${s.price_gap.toFixed(1)} times the cheap one here` + (s.price_gap < 3 ? ", too little for a second opinion to pay off. So the router decides from the question alone." : ".") : "";
+  $("models").textContent = `Live models: ${s.models.cheap} is the cheap one, ${s.models.strong} the strong one.${gap}`;
+  $("optional").textContent = s.needs_key ? "" : " (not needed for a few tries)";
+  $("totals").textContent = s.requests ? `${s.requests} requests, ${money(s.cost)} spent, about ${share(s.saved_share)} less than with the strong model alone. Typical time ${wait(s.latency_ms.p50)}. The text of a request is never stored.`
+    : "None yet. The text of a request is never stored.";
+  $("tables").hidden = !s.requests;
+  $("recent").replaceChildren(...s.recent.map(r => make("tr", {},
+    ...[[new Date(r.created * 1000).toLocaleTimeString()], [LABELS[r.action] || r.action], [r.model], [r.reason || ""], [money(r.cost), 1], [wait(r.latency_ms), 1]]
+      .map(([text, n]) => make("td", { textContent: text, className: n ? "n" : "" })))));
+  if (!$("plan").options.length)
+    for (const name of Object.keys(s.offline_results).sort((a, b) => a - b))
+      $("plan").add(new Option(share(+name), name, name === s.default_plan, name === s.default_plan));
+}
+$("form").addEventListener("submit", async event => {
+  event.preventDefault();
+  $("send").disabled = true; $("answer").textContent = "Working…";
+  const headers = { "Content-Type": "application/json" };
+  if ($("key").value) headers.Authorization = "Bearer " + $("key").value;
+  try {
+    const response = await fetch("/v1/chat/completions", { method: "POST", headers,
+      body: JSON.stringify({ model: "auto-" + $("plan").value, messages: [{ role: "user", content: $("prompt").value }] }) });
+    const reply = await response.json();
+    $("answer").textContent = response.ok
+      ? `${reply.choices[0].message.content}\n\n${LABELS[reply.router.action]}: ${reply.router.reason}. ${reply.model}, ${money(reply.router.cost_usd)}, ${wait(reply.router.latency_ms)}.`
+      : `The request failed: ${typeof reply.detail === "string" ? reply.detail : "check the question and try again"}.`;
+    refresh();
+  } catch { $("answer").textContent = "The gateway did not respond. Try again in a moment."; }
+  $("send").disabled = false;
+});
+demo().catch(() => { $("steps").textContent = "The recorded questions could not be loaded."; });
+refresh().catch(() => { $("models").textContent = "The gateway is not answering yet."; });
+setInterval(() => refresh().catch(() => {}), 30000);
+</script>
+</body>
+</html>
