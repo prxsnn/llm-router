@@ -1,5 +1,8 @@
 .venv/
 data/
-models/
 __pycache__/
-.ipynb_checkpoints/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.env
+traces.db*
