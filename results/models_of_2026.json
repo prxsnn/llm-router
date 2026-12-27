@@ -1,0 +1,2233 @@
+{
+  "prices per million tokens": {
+    "openai/gpt-oss-20b": [
+      0.17,
+      0.36
+    ],
+    "openai/gpt-oss-120b": [
+      0.33,
+      0.71
+    ],
+    "qwen/qwen3.8-27b": [
+      0.8,
+      4.0
+    ]
+  },
+  "routerbench": {
+    "questions": 189,
+    "quality": {
+      "openai/gpt-oss-20b": 0.6931216931216931,
+      "openai/gpt-oss-20b_again": 0.6296296296296297,
+      "openai/gpt-oss-120b": 0.7513227513227513,
+      "qwen/qwen3.8-27b": 0.7566137566137566
+    },
+    "dollars per 1,000 questions": {
+      "openai/gpt-oss-20b": 0.05642559259259259,
+      "openai/gpt-oss-20b_again": 0.05234387830687831,
+      "openai/gpt-oss-120b": 0.11138530158730157,
+      "qwen/qwen3.8-27b": 0.18086518518518524
+    },
+    "output tokens per question": {
+      "openai/gpt-oss-20b": 63.605291005291,
+      "openai/gpt-oss-20b_again": 52.267195767195766,
+      "openai/gpt-oss-120b": 65.21428571428571,
+      "qwen/qwen3.8-27b": 4.344444444444445
+    },
+    "cheap quality when the two agree": 0.7971014492753623,
+    "cheap quality when they differ": 0.4117647058823529,
+    "price gap at which the check starts to pay": 2.7391304347826084,
+    "openai/gpt-oss-120b as the strong model": {
+      "price gap for each question": 1.9740209445655688,
+      "strong right, cheap wrong": 24,
+      "cheap right, strong wrong": 13,
+      "cheap alone": {
+        "sent to the strong model": 0.0,
+        "checked": 0.0,
+        "cost share": 0.506580238043054,
+        "cost share, interval": [
+          0.4932818625433723,
+          0.5204504660271118
+        ],
+        "quality": 0.6931216931216931,
+        "kept": 0.9225352112676057,
+        "kept, interval": [
+          0.8391608391608391,
+          1.0
+        ],
+        "random mix keeps": 0.9225352112676057,
+        "better than random by": 0.0,
+        "better, interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "send on when the two differ": {
+        "sent to the strong model": 0.2698412698412698,
+        "checked": 1.0,
+        "cost share": 1.268551624652726,
+        "cost share, interval": [
+          1.1935529220847398,
+          1.3402629012901675
+        ],
+        "quality": 0.746031746031746,
+        "kept": 0.9929577464788734,
+        "kept, interval": [
+          0.9403836578200467,
+          1.044793080054274
+        ],
+        "random mix keeps": 1.0,
+        "better than random by": -0.00704225352112664,
+        "better, interval": [
+          -0.05961634217995327,
+          0.0447930800542739
+        ]
+      },
+      "router trained on models of 2023": {
+        "after the cheap answers": {
+          "sent to the strong model": 0.2698412698412698,
+          "checked": 1.0,
+          "cost share": 1.2303369751083777,
+          "cost share, interval": [
+            1.1685238534328057,
+            1.2986091518631209
+          ],
+          "quality": 0.6984126984126984,
+          "kept": 0.9295774647887324,
+          "kept, interval": [
+            0.86162718633797,
+            0.9927033555637241
+          ],
+          "random mix keeps": 1.0,
+          "better than random by": -0.07042253521126762,
+          "better, interval": [
+            -0.13837281366203,
+            -0.007296644436275913
+          ]
+        },
+        "from the question alone": {
+          "sent to the strong model": 0.2698412698412698,
+          "checked": 0.0,
+          "cost share": 0.6302285854402532,
+          "cost share, interval": [
+            0.5990775305817676,
+            0.6643078698790746
+          ],
+          "quality": 0.6931216931216931,
+          "kept": 0.9225352112676057,
+          "kept, interval": [
+            0.8541628649635037,
+            0.9854014598540146
+          ],
+          "random mix keeps": 0.9419474720782489,
+          "better than random by": -0.019412260810643178,
+          "better, interval": [
+            -0.05858176470977709,
+            0.019512489815045053
+          ]
+        },
+        "plans for a gap of": "2",
+        "plan 0.5": {
+          "sent to the strong model": 0.0,
+          "checked": 0.0,
+          "cost share": 0.506580238043054,
+          "cost share, interval": [
+            0.4932818625433723,
+            0.5204504660271118
+          ],
+          "quality": 0.6931216931216931,
+          "kept": 0.9225352112676057,
+          "kept, interval": [
+            0.8391608391608391,
+            1.0
+          ],
+          "random mix keeps": 0.9225352112676057,
+          "better than random by": 0.0,
+          "better, interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "plan 0.6": {
+          "sent to the strong model": 0.6243386243386243,
+          "checked": 0.0,
+          "cost share": 0.8035285021885517,
+          "cost share, interval": [
+            0.7673453492038422,
+            0.8414542538585233
+          ],
+          "quality": 0.7248677248677249,
+          "kept": 0.9647887323943662,
+          "kept, interval": [
+            0.9225352112676057,
+            1.0069942381562098
+          ],
+          "random mix keeps": 0.9691548165611801,
+          "better than random by": -0.004366084166813833,
+          "better, interval": [
+            -0.04302678170171994,
+            0.03200268520472409
+          ]
+        },
+        "plan 0.7": {
+          "sent to the strong model": 0.6666666666666666,
+          "checked": 0.042328042328042326,
+          "cost share": 0.8435399558290015,
+          "cost share, interval": [
+            0.8074022028687354,
+            0.8805228332048948
+          ],
+          "quality": 0.7354497354497355,
+          "kept": 0.9788732394366197,
+          "kept, interval": [
+            0.9470186132851696,
+            1.007354302832244
+          ],
+          "random mix keeps": 0.9754364433668041,
+          "better than random by": 0.0034367960698156175,
+          "better, interval": [
+            -0.02847364077827791,
+            0.03615822514225478
+          ]
+        },
+        "plan 0.8": {
+          "sent to the strong model": 0.7619047619047619,
+          "checked": 0.0,
+          "cost share": 0.8734826372748165,
+          "cost share, interval": [
+            0.8387573698483077,
+            0.9073442771493856
+          ],
+          "quality": 0.7354497354497355,
+          "kept": 0.9788732394366197,
+          "kept, interval": [
+            0.9470186132851696,
+            1.007354302832244
+          ],
+          "random mix keeps": 0.9801373160742167,
+          "better than random by": -0.001264076637596978,
+          "better, interval": [
+            -0.031075441231676652,
+            0.02964501605989974
+          ]
+        },
+        "plan 0.9": {
+          "sent to the strong model": 0.8624338624338624,
+          "checked": 0.0,
+          "cost share": 0.9310333803886429,
+          "cost share, interval": [
+            0.9041212443403155,
+            0.9569848662162569
+          ],
+          "quality": 0.7354497354497355,
+          "kept": 0.9788732394366197,
+          "kept, interval": [
+            0.9470186132851696,
+            1.007354302832244
+          ],
+          "random mix keeps": 0.9891725361858382,
+          "better than random by": -0.010299296749218478,
+          "better, interval": [
+            -0.038227273094418465,
+            0.01764353711170911
+          ]
+        }
+      },
+      "router trained on models of 2025": {
+        "after the cheap answers": {
+          "sent to the strong model": 0.2698412698412698,
+          "checked": 1.0,
+          "cost share": 1.2399412744417087,
+          "cost share, interval": [
+            1.172232567198906,
+            1.3093390464160222
+          ],
+          "quality": 0.6931216931216931,
+          "kept": 0.9225352112676057,
+          "kept, interval": [
+            0.8486842105263158,
+            0.9928057553956834
+          ],
+          "random mix keeps": 1.0,
+          "better than random by": -0.07746478873239426,
+          "better, interval": [
+            -0.15131578947368418,
+            -0.007194244604316613
+          ]
+        },
+        "from the question alone": {
+          "sent to the strong model": 0.2698412698412698,
+          "checked": 0.0,
+          "cost share": 0.6266058586282935,
+          "cost share, interval": [
+            0.5949616645096575,
+            0.6642808713488852
+          ],
+          "quality": 0.708994708994709,
+          "kept": 0.9436619718309859,
+          "kept, interval": [
+            0.8757758732632125,
+            1.013525326025326
+          ],
+          "random mix keeps": 0.941378719489154,
+          "better than random by": 0.0022832523418319095,
+          "better, interval": [
+            -0.036386406307242776,
+            0.041264077556477714
+          ]
+        },
+        "plans for a gap of": "2",
+        "plan 0.6": {
+          "sent to the strong model": 0.2962962962962963,
+          "checked": 0.0,
+          "cost share": 0.6384275907330017,
+          "cost share, interval": [
+            0.6060049842891587,
+            0.6766529923748785
+          ],
+          "quality": 0.7142857142857143,
+          "kept": 0.9507042253521127,
+          "kept, interval": [
+            0.8815765107212475,
+            1.0151515151515151
+          ],
+          "random mix keeps": 0.9432346807832662,
+          "better than random by": 0.00746954456884652,
+          "better, interval": [
+            -0.03189195177865208,
+            0.046523227939235294
+          ]
+        },
+        "plan 0.7": {
+          "sent to the strong model": 0.6984126984126984,
+          "checked": 0.0,
+          "cost share": 0.8528668919963318,
+          "cost share, interval": [
+            0.8187848493077753,
+            0.8844450406601236
+          ],
+          "quality": 0.7407407407407407,
+          "kept": 0.9859154929577465,
+          "kept, interval": [
+            0.9492661059980959,
+            1.0204152005629838
+          ],
+          "random mix keeps": 0.9769007323868815,
+          "better than random by": 0.009014760570865032,
+          "better, interval": [
+            -0.02472472974366416,
+            0.040755807871622945
+          ]
+        },
+        "plan 0.8": {
+          "sent to the strong model": 0.8783068783068783,
+          "checked": 0.0,
+          "cost share": 0.93904024079246,
+          "cost share, interval": [
+            0.9125195092580093,
+            0.9625687828167238
+          ],
+          "quality": 0.7513227513227513,
+          "kept": 1.0,
+          "kept, interval": [
+            1.0,
+            1.0
+          ],
+          "random mix keeps": 0.9904295789664749,
+          "better than random by": 0.009570421033525123,
+          "better, interval": [
+            0.0,
+            0.020811604956735313
+          ]
+        },
+        "plan 0.9": {
+          "sent to the strong model": 1.0,
+          "checked": 0.0,
+          "cost share": 1.0,
+          "cost share, interval": [
+            1.0,
+            1.0
+          ],
+          "quality": 0.7513227513227513,
+          "kept": 1.0,
+          "kept, interval": [
+            1.0,
+            1.0
+          ],
+          "random mix keeps": 1.0,
+          "better than random by": 0.0,
+          "better, interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "qwen/qwen3.8-27b as the strong model": {
+      "price gap for each question": 3.205375023547892,
+      "strong right, cheap wrong": 36,
+      "cheap right, strong wrong": 24,
+      "cheap alone": {
+        "sent to the strong model": 0.0,
+        "checked": 0.0,
+        "cost share": 0.31197597555781253,
+        "cost share, interval": [
+          0.30262117121419274,
+          0.3222070175359917
+        ],
+        "quality": 0.6931216931216931,
+        "kept": 0.916083916083916,
+        "kept, interval": [
+          0.8181664619164619,
+          1.022058823529412
+        ],
+        "random mix keeps": 0.916083916083916,
+        "better than random by": 0.0,
+        "better, interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "send on when the two differ": {
+        "sent to the strong model": 0.2698412698412698,
+        "checked": 1.0,
+        "cost share": 0.8972484401840417,
+        "cost share, interval": [
+          0.8277656076891481,
+          0.9675898223315278
+        ],
+        "quality": 0.783068783068783,
+        "kept": 1.0349650349650348,
+        "kept, interval": [
+          0.9573888434260776,
+          1.117668845315904
+        ],
+        "random mix keeps": 0.9874677217514095,
+        "better than random by": 0.04749731321362527,
+        "better, interval": [
+          -0.02274863405566428,
+          0.11842656195990618
+        ]
+      },
+      "router trained on models of 2023": {
+        "after the cheap answers": {
+          "sent to the strong model": 0.2698412698412698,
+          "checked": 1.0,
+          "cost share": 0.8643905016218338,
+          "cost share, interval": [
+            0.8022512070931552,
+            0.9305487758727984
+          ],
+          "quality": 0.7354497354497355,
+          "kept": 0.972027972027972,
+          "kept, interval": [
+            0.8811107766405779,
+            1.065241368286445
+          ],
+          "random mix keeps": 0.983460144353322,
+          "better than random by": -0.011432172325349987,
+          "better, interval": [
+            -0.08497364306765957,
+            0.06660014465338467
+          ]
+        },
+        "from the question alone": {
+          "sent to the strong model": 0.2698412698412698,
+          "checked": 0.0,
+          "cost share": 0.4889424787148893,
+          "cost share, interval": [
+            0.44850312657979285,
+            0.5343781188229466
+          ],
+          "quality": 0.7248677248677249,
+          "kept": 0.958041958041958,
+          "kept, interval": [
+            0.8661971830985916,
+            1.0522789896670492
+          ],
+          "random mix keeps": 0.9376679529804547,
+          "better than random by": 0.02037400506150333,
+          "better, interval": [
+            -0.023139832857311856,
+            0.0632085271085973
+          ]
+        },
+        "plans for a gap of": "3",
+        "plan 0.4": {
+          "sent to the strong model": 0.41798941798941797,
+          "checked": 0.0,
+          "cost share": 0.5850523293095617,
+          "cost share, interval": [
+            0.5388963261186721,
+            0.6351460267794751
+          ],
+          "quality": 0.7566137566137566,
+          "kept": 1.0,
+          "kept, interval": [
+            0.9142857142857143,
+            1.0884632957660674
+          ],
+          "random mix keeps": 0.9493901632538585,
+          "better than random by": 0.0506098367461415,
+          "better, interval": [
+            0.0004047989950869802,
+            0.09918996038157207
+          ]
+        },
+        "plan 0.5": {
+          "sent to the strong model": 0.5925925925925926,
+          "checked": 0.05291005291005291,
+          "cost share": 0.732701459650732,
+          "cost share, interval": [
+            0.6810390259389809,
+            0.789519837724699
+          ],
+          "quality": 0.7936507936507936,
+          "kept": 1.048951048951049,
+          "kept, interval": [
+            0.9779244652406418,
+            1.1300901378579002
+          ],
+          "random mix keeps": 0.9673984542025528,
+          "better than random by": 0.08155259474849619,
+          "better, interval": [
+            0.024524186754960688,
+            0.1369043410254429
+          ]
+        },
+        "plan 0.6": {
+          "sent to the strong model": 0.671957671957672,
+          "checked": 0.042328042328042326,
+          "cost share": 0.7741935587674995,
+          "cost share, interval": [
+            0.7270002095300593,
+            0.8236341452591334
+          ],
+          "quality": 0.8095238095238095,
+          "kept": 1.06993006993007,
+          "kept, interval": [
+            1.0066225165562914,
+            1.1395348837209303
+          ],
+          "random mix keeps": 0.9724591124755834,
+          "better than random by": 0.09747095745448664,
+          "better, interval": [
+            0.04774856905399743,
+            0.14836309556660937
+          ]
+        },
+        "plan 0.7": {
+          "sent to the strong model": 0.7619047619047619,
+          "checked": 0.0,
+          "cost share": 0.8253464242418566,
+          "cost share, interval": [
+            0.7782296117755938,
+            0.8716554045920635
+          ],
+          "quality": 0.7777777777777778,
+          "kept": 1.027972027972028,
+          "kept, interval": [
+            0.9794520547945206,
+            1.0833333333333333
+          ],
+          "random mix keeps": 0.9786980634412483,
+          "better than random by": 0.04927396453077959,
+          "better, interval": [
+            0.004718474432079511,
+            0.09547125479881377
+          ]
+        },
+        "plan 0.8": {
+          "sent to the strong model": 0.7777777777777778,
+          "checked": 0.10052910052910052,
+          "cost share": 0.877547748154666,
+          "cost share, interval": [
+            0.8370332701323062,
+            0.9165466669329787
+          ],
+          "quality": 0.7777777777777778,
+          "kept": 1.027972027972028,
+          "kept, interval": [
+            0.9799966442953021,
+            1.079136690647482
+          ],
+          "random mix keeps": 0.9850648915204706,
+          "better than random by": 0.042907136451557304,
+          "better, interval": [
+            0.0005133810509140086,
+            0.08762081011696288
+          ]
+        },
+        "plan 0.9": {
+          "sent to the strong model": 0.8783068783068783,
+          "checked": 0.05291005291005291,
+          "cost share": 0.9351817191441956,
+          "cost share, interval": [
+            0.9006314734302939,
+            0.9684736396238266
+          ],
+          "quality": 0.7513227513227513,
+          "kept": 0.9930069930069929,
+          "kept, interval": [
+            0.9618308455292458,
+            1.0217391304347827
+          ],
+          "random mix keeps": 0.9920943221423091,
+          "better than random by": 0.0009126708646838289,
+          "better, interval": [
+            -0.03007111993632994,
+            0.029281013472729944
+          ]
+        }
+      },
+      "router trained on models of 2025": {
+        "after the cheap answers": {
+          "sent to the strong model": 0.2698412698412698,
+          "checked": 1.0,
+          "cost share": 0.8616827640921704,
+          "cost share, interval": [
+            0.7984473855200875,
+            0.9305398431554299
+          ],
+          "quality": 0.6984126984126984,
+          "kept": 0.923076923076923,
+          "kept, interval": [
+            0.839729020979021,
+            1.014708605664488
+          ],
+          "random mix keeps": 0.983129890289961,
+          "better than random by": -0.06005296721303799,
+          "better, interval": [
+            -0.1263228215339019,
+            0.014029875911548166
+          ]
+        },
+        "from the question alone": {
+          "sent to the strong model": 0.2698412698412698,
+          "checked": 0.0,
+          "cost share": 0.4857333007250277,
+          "cost share, interval": [
+            0.4452850202784271,
+            0.5352711854480524
+          ],
+          "quality": 0.7354497354497355,
+          "kept": 0.972027972027972,
+          "kept, interval": [
+            0.8866666666666667,
+            1.0666791044776118
+          ],
+          "random mix keeps": 0.9372765398321752,
+          "better than random by": 0.034751432195796794,
+          "better, interval": [
+            -0.006322583330028083,
+            0.08049029570719106
+          ]
+        },
+        "plans for a gap of": "3",
+        "plan 0.4": {
+          "sent to the strong model": 0.19576719576719576,
+          "checked": 0.0,
+          "cost share": 0.43972466849522807,
+          "cost share, interval": [
+            0.4028351107921011,
+            0.4818213385744578
+          ],
+          "quality": 0.7301587301587301,
+          "kept": 0.965034965034965,
+          "kept, interval": [
+            0.8757965686274509,
+            1.0652292922881625
+          ],
+          "random mix keeps": 0.9316650144988988,
+          "better than random by": 0.03336995053606617,
+          "better, interval": [
+            -0.0013983174088511602,
+            0.07186714237860055
+          ]
+        },
+        "plan 0.5": {
+          "sent to the strong model": 0.2328042328042328,
+          "checked": 0.10052910052910052,
+          "cost share": 0.5004592271363509,
+          "cost share, interval": [
+            0.45344732499401047,
+            0.5528347958297826
+          ],
+          "quality": 0.7354497354497355,
+          "kept": 0.972027972027972,
+          "kept, interval": [
+            0.8843228200371057,
+            1.0699548678272082
+          ],
+          "random mix keeps": 0.9390726138536841,
+          "better than random by": 0.03295535817428785,
+          "better, interval": [
+            -0.004819587939571643,
+            0.0743964433136647
+          ]
+        },
+        "plan 0.6": {
+          "sent to the strong model": 0.6137566137566137,
+          "checked": 0.08465608465608465,
+          "cost share": 0.7550938580930224,
+          "cost share, interval": [
+            0.708316017174025,
+            0.799398372905079
+          ],
+          "quality": 0.8148148148148148,
+          "kept": 1.0769230769230769,
+          "kept, interval": [
+            1.0062101910828025,
+            1.156727078891258
+          ],
+          "random mix keeps": 0.9701295832329513,
+          "better than random by": 0.10679349369012558,
+          "better, interval": [
+            0.05200253960101876,
+            0.16349775808967357
+          ]
+        },
+        "plan 0.7": {
+          "sent to the strong model": 0.783068783068783,
+          "checked": 0.09523809523809523,
+          "cost share": 0.8724563181322459,
+          "cost share, interval": [
+            0.8339263051244926,
+            0.9053301700056391
+          ],
+          "quality": 0.7936507936507936,
+          "kept": 1.048951048951049,
+          "kept, interval": [
+            1.0,
+            1.1023622047244093
+          ],
+          "random mix keeps": 0.9844439061277575,
+          "better than random by": 0.06450714282329151,
+          "better, interval": [
+            0.020986466830556893,
+            0.11003364099498845
+          ]
+        },
+        "plan 0.8": {
+          "sent to the strong model": 0.9312169312169312,
+          "checked": 0.0582010582010582,
+          "cost share": 0.9698165665794509,
+          "cost share, interval": [
+            0.9523259052715454,
+            0.9849184713949385
+          ],
+          "quality": 0.7566137566137566,
+          "kept": 1.0,
+          "kept, interval": [
+            0.971830985915493,
+            1.0287769784172662
+          ],
+          "random mix keeps": 0.9963186234174776,
+          "better than random by": 0.003681376582522433,
+          "better, interval": [
+            -0.02329302009718134,
+            0.031912361041408585
+          ]
+        },
+        "plan 0.9": {
+          "sent to the strong model": 0.9894179894179894,
+          "checked": 0.010582010582010581,
+          "cost share": 0.9958436111904214,
+          "cost share, interval": [
+            0.9894774878840192,
+            1.0
+          ],
+          "quality": 0.7513227513227513,
+          "kept": 0.9930069930069929,
+          "kept, interval": [
+            0.977937091503268,
+            1.0
+          ],
+          "random mix keeps": 0.999493058585541,
+          "better than random by": -0.006486065578548139,
+          "better, interval": [
+            -0.021633515222036583,
+            0.0008245062108465305
+          ]
+        }
+      }
+    }
+  },
+  "mmlu-pro": {
+    "questions": 191,
+    "quality": {
+      "openai/gpt-oss-20b": 0.5863874345549738,
+      "openai/gpt-oss-20b_again": 0.46596858638743455,
+      "openai/gpt-oss-120b": 0.7120418848167539,
+      "qwen/qwen3.8-27b": 0.6073298429319371
+    },
+    "dollars per 1,000 questions": {
+      "openai/gpt-oss-20b": 0.058509910994764394,
+      "openai/gpt-oss-20b_again": 0.052755376963350795,
+      "openai/gpt-oss-120b": 0.12121302617801048,
+      "qwen/qwen3.8-27b": 0.18567371727748697
+    },
+    "output tokens per question": {
+      "openai/gpt-oss-20b": 66.8565445026178,
+      "openai/gpt-oss-20b_again": 50.8717277486911,
+      "openai/gpt-oss-120b": 76.55759162303661,
+      "qwen/qwen3.8-27b": 4.287434554973823
+    },
+    "cheap quality when the two agree": 0.6923076923076923,
+    "cheap quality when they differ": 0.45977011494252873,
+    "price gap at which the check starts to pay": 3.673076923076923,
+    "openai/gpt-oss-120b as the strong model": {
+      "price gap for each question": 2.071666562419774,
+      "strong right, cheap wrong": 37,
+      "cheap right, strong wrong": 13,
+      "cheap alone": {
+        "sent to the strong model": 0.0,
+        "checked": 0.0,
+        "cost share": 0.4827031618601632,
+        "cost share, interval": [
+          0.47066119628536485,
+          0.49671345881568835
+        ],
+        "quality": 0.5863874345549738,
+        "kept": 0.8235294117647058,
+        "kept, interval": [
+          0.7328754052075708,
+          0.920863309352518
+        ],
+        "random mix keeps": 0.8235294117647058,
+        "better than random by": 0.0,
+        "better, interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "send on when the two differ": {
+        "sent to the strong model": 0.45549738219895286,
+        "checked": 1.0,
+        "cost share": 1.37493516671441,
+        "cost share, interval": [
+          1.296504256503356,
+          1.457984399285682
+        ],
+        "quality": 0.6596858638743456,
+        "kept": 0.9264705882352942,
+        "kept, interval": [
+          0.8711944081098758,
+          0.9789666258420081
+        ],
+        "random mix keeps": 1.0,
+        "better than random by": -0.07352941176470584,
+        "better, interval": [
+          -0.12880559189012417,
+          -0.02103337415799191
+        ]
+      },
+      "router trained on models of 2023": {
+        "after the cheap answers": {
+          "sent to the strong model": 0.45549738219895286,
+          "checked": 1.0,
+          "cost share": 1.3879402227604312,
+          "cost share, interval": [
+            1.312850241797922,
+            1.4662977110236095
+          ],
+          "quality": 0.6492146596858639,
+          "kept": 0.911764705882353,
+          "kept, interval": [
+            0.8444326241134751,
+            0.9850801141352062
+          ],
+          "random mix keeps": 1.0,
+          "better than random by": -0.08823529411764697,
+          "better, interval": [
+            -0.15556737588652492,
+            -0.014919885864793751
+          ]
+        },
+        "from the question alone": {
+          "sent to the strong model": 0.45549738219895286,
+          "checked": 0.0,
+          "cost share": 0.7122113946939851,
+          "cost share, interval": [
+            0.6730112598558363,
+            0.7513876279884417
+          ],
+          "quality": 0.643979057591623,
+          "kept": 0.9044117647058824,
+          "kept, interval": [
+            0.8321678321678323,
+            0.9849624060150376
+          ],
+          "random mix keeps": 0.901823825855207,
+          "better than random by": 0.00258793885067532,
+          "better, interval": [
+            -0.044492706997243905,
+            0.052578536234303114
+          ]
+        },
+        "plans for a gap of": "2",
+        "plan 0.5": {
+          "sent to the strong model": 0.0,
+          "checked": 0.0,
+          "cost share": 0.4827031618601632,
+          "cost share, interval": [
+            0.47066119628536485,
+            0.49671345881568835
+          ],
+          "quality": 0.5863874345549738,
+          "kept": 0.8235294117647058,
+          "kept, interval": [
+            0.7328754052075708,
+            0.920863309352518
+          ],
+          "random mix keeps": 0.8235294117647058,
+          "better than random by": 0.0,
+          "better, interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "plan 0.6": {
+          "sent to the strong model": 0.031413612565445025,
+          "checked": 0.0,
+          "cost share": 0.4985511639583255,
+          "cost share, interval": [
+            0.4815308045335482,
+            0.5181491486969326
+          ],
+          "quality": 0.5916230366492147,
+          "kept": 0.8308823529411765,
+          "kept, interval": [
+            0.7441624764299183,
+            0.927032116788321
+          ],
+          "random mix keeps": 0.8289357975115696,
+          "better than random by": 0.0019465554296068666,
+          "better, interval": [
+            -0.007720442508382116,
+            0.016243323529777146
+          ]
+        },
+        "plan 0.7": {
+          "sent to the strong model": 0.031413612565445025,
+          "checked": 0.0,
+          "cost share": 0.4985511639583255,
+          "cost share, interval": [
+            0.4815308045335482,
+            0.5181491486969326
+          ],
+          "quality": 0.5916230366492147,
+          "kept": 0.8308823529411765,
+          "kept, interval": [
+            0.7441624764299183,
+            0.927032116788321
+          ],
+          "random mix keeps": 0.8289357975115696,
+          "better than random by": 0.0019465554296068666,
+          "better, interval": [
+            -0.007720442508382116,
+            0.016243323529777146
+          ]
+        },
+        "plan 0.8": {
+          "sent to the strong model": 0.03664921465968586,
+          "checked": 0.0,
+          "cost share": 0.5005021232145146,
+          "cost share, interval": [
+            0.48306028031678505,
+            0.520184755192145
+          ],
+          "quality": 0.5916230366492147,
+          "kept": 0.8308823529411765,
+          "kept, interval": [
+            0.7441624764299183,
+            0.927032116788321
+          ],
+          "random mix keeps": 0.8296013475443144,
+          "better than random by": 0.001281005396862156,
+          "better, interval": [
+            -0.008804329854035819,
+            0.015419351781954225
+          ]
+        },
+        "plan 0.9": {
+          "sent to the strong model": 0.05235602094240838,
+          "checked": 0.0,
+          "cost share": 0.5048633602871634,
+          "cost share, interval": [
+            0.4861784391627542,
+            0.5253813170063264
+          ],
+          "quality": 0.5968586387434555,
+          "kept": 0.8382352941176471,
+          "kept, interval": [
+            0.7483432445826013,
+            0.9333333333333332
+          ],
+          "random mix keeps": 0.8310891394945057,
+          "better than random by": 0.0071461546231413875,
+          "better, interval": [
+            -0.008176586955793175,
+            0.028220931503667647
+          ]
+        }
+      },
+      "router trained on models of 2025": {
+        "after the cheap answers": {
+          "sent to the strong model": 0.45549738219895286,
+          "checked": 1.0,
+          "cost share": 1.3661042771481717,
+          "cost share, interval": [
+            1.2938750862302468,
+            1.4471456975430166
+          ],
+          "quality": 0.6335078534031413,
+          "kept": 0.8897058823529411,
+          "kept, interval": [
+            0.812009043587991,
+            0.9712281603288797
+          ],
+          "random mix keeps": 1.0,
+          "better than random by": -0.11029411764705888,
+          "better, interval": [
+            -0.18799095641200897,
+            -0.028771839671120316
+          ]
+        },
+        "from the question alone": {
+          "sent to the strong model": 0.45549738219895286,
+          "checked": 0.0,
+          "cost share": 0.7120352952233979,
+          "cost share, interval": [
+            0.6734207112763525,
+            0.7520550515091777
+          ],
+          "quality": 0.6596858638743456,
+          "kept": 0.9264705882352942,
+          "kept, interval": [
+            0.8571428571428572,
+            1.0
+          ],
+          "random mix keeps": 0.9017637513005777,
+          "better than random by": 0.024706836934716425,
+          "better, interval": [
+            -0.023945875608815663,
+            0.07302503249698344
+          ]
+        },
+        "plans for a gap of": "2",
+        "plan 0.6": {
+          "sent to the strong model": 0.5026178010471204,
+          "checked": 0.0,
+          "cost share": 0.7347609815750799,
+          "cost share, interval": [
+            0.6968949348689931,
+            0.7762946189038564
+          ],
+          "quality": 0.6649214659685864,
+          "kept": 0.9338235294117647,
+          "kept, interval": [
+            0.8732394366197184,
+            0.9927549264935878
+          ],
+          "random mix keeps": 0.9095163895207402,
+          "better than random by": 0.02430713989102451,
+          "better, interval": [
+            -0.0228434664374441,
+            0.07445505004006409
+          ]
+        },
+        "plan 0.7": {
+          "sent to the strong model": 0.9057591623036649,
+          "checked": 0.0,
+          "cost share": 0.9486377839922512,
+          "cost share, interval": [
+            0.9230690048222904,
+            0.9717305724304625
+          ],
+          "quality": 0.6910994764397905,
+          "kept": 0.9705882352941176,
+          "kept, interval": [
+            0.9402985074626866,
+            0.9930555555555555
+          ],
+          "random mix keeps": 0.9824782991047291,
+          "better than random by": -0.011890063810611418,
+          "better, interval": [
+            -0.03837491769330824,
+            0.011208811925660554
+          ]
+        },
+        "plan 0.8": {
+          "sent to the strong model": 0.9476439790575916,
+          "checked": 0.0,
+          "cost share": 0.9750898077064617,
+          "cost share, interval": [
+            0.9568821603671974,
+            0.9898165011960416
+          ],
+          "quality": 0.7120418848167539,
+          "kept": 1.0,
+          "kept, interval": [
+            1.0,
+            1.0
+          ],
+          "random mix keeps": 0.9915021396556328,
+          "better than random by": 0.00849786034436717,
+          "better, interval": [
+            0.002644781708546673,
+            0.016608566523106296
+          ]
+        },
+        "plan 0.9": {
+          "sent to the strong model": 1.0,
+          "checked": 0.0,
+          "cost share": 1.0,
+          "cost share, interval": [
+            1.0,
+            1.0
+          ],
+          "quality": 0.7120418848167539,
+          "kept": 1.0,
+          "kept, interval": [
+            1.0,
+            1.0
+          ],
+          "random mix keeps": 1.0,
+          "better than random by": 0.0,
+          "better, interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "qwen/qwen3.8-27b as the strong model": {
+      "price gap for each question": 3.1733720684364313,
+      "strong right, cheap wrong": 38,
+      "cheap right, strong wrong": 34,
+      "cheap alone": {
+        "sent to the strong model": 0.0,
+        "checked": 0.0,
+        "cost share": 0.31512220389987716,
+        "cost share, interval": [
+          0.3061629675869233,
+          0.3248694833548273
+        ],
+        "quality": 0.5863874345549738,
+        "kept": 0.9655172413793103,
+        "kept, interval": [
+          0.8360655737704918,
+          1.117159486218892
+        ],
+        "random mix keeps": 0.9655172413793103,
+        "better than random by": 0.0,
+        "better, interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "send on when the two differ": {
+        "sent to the strong model": 0.45549738219895286,
+        "checked": 1.0,
+        "cost share": 1.0701582576878652,
+        "cost share, interval": [
+          0.9990310277785324,
+          1.1440116762917127
+        ],
+        "quality": 0.6492146596858639,
+        "kept": 1.0689655172413794,
+        "kept, interval": [
+          0.9754047554531907,
+          1.1826923076923075
+        ],
+        "random mix keeps": 1.0,
+        "better than random by": 0.06896551724137945,
+        "better, interval": [
+          -0.02459524454680929,
+          0.18187618654568585
+        ]
+      },
+      "router trained on models of 2023": {
+        "after the cheap answers": {
+          "sent to the strong model": 0.45549738219895286,
+          "checked": 1.0,
+          "cost share": 1.0572684504259002,
+          "cost share, interval": [
+            0.9844464904543536,
+            1.1353526672131742
+          ],
+          "quality": 0.5968586387434555,
+          "kept": 0.9827586206896551,
+          "kept, interval": [
+            0.8846074380165289,
+            1.0892857142857144
+          ],
+          "random mix keeps": 1.0,
+          "better than random by": -0.017241379310344862,
+          "better, interval": [
+            -0.1153925619834711,
+            0.08851532869785063
+          ]
+        },
+        "from the question alone": {
+          "sent to the strong model": 0.45549738219895286,
+          "checked": 0.0,
+          "cost share": 0.6214033907366632,
+          "cost share, interval": [
+            0.5715856531551906,
+            0.6711215451131527
+          ],
+          "quality": 0.581151832460733,
+          "kept": 0.956896551724138,
+          "kept, interval": [
+            0.855830427201395,
+            1.0720720720720722
+          ],
+          "random mix keeps": 0.9809381241935742,
+          "better than random by": -0.024041572469436168,
+          "better, interval": [
+            -0.09694061162965983,
+            0.04415024016931171
+          ]
+        },
+        "plans for a gap of": "3",
+        "plan 0.4": {
+          "sent to the strong model": 0.005235602094240838,
+          "checked": 0.0,
+          "cost share": 0.317878009275969,
+          "cost share, interval": [
+            0.3073398295007138,
+            0.3305072870572184
+          ],
+          "quality": 0.5863874345549738,
+          "kept": 0.9655172413793103,
+          "kept, interval": [
+            0.8360655737704918,
+            1.117159486218892
+          ],
+          "random mix keeps": 0.9656559928063977,
+          "better than random by": -0.0001387514270874135,
+          "better, interval": [
+            -0.0012772789621673497,
+            0.0006059221500544165
+          ]
+        },
+        "plan 0.5": {
+          "sent to the strong model": 0.031413612565445025,
+          "checked": 0.005235602094240838,
+          "cost share": 0.33753736216884417,
+          "cost share, interval": [
+            0.31813030959247357,
+            0.3605862915895551
+          ],
+          "quality": 0.5863874345549738,
+          "kept": 0.9655172413793103,
+          "kept, interval": [
+            0.8360655737704918,
+            1.117159486218892
+          ],
+          "random mix keeps": 0.9666458171579889,
+          "better than random by": -0.0011285757786786421,
+          "better, interval": [
+            -0.006726965233919796,
+            0.003852047472002754
+          ]
+        },
+        "plan 0.6": {
+          "sent to the strong model": 0.031413612565445025,
+          "checked": 0.0,
+          "cost share": 0.3346132437468417,
+          "cost share, interval": [
+            0.3173093812650352,
+            0.354277101834079
+          ],
+          "quality": 0.5863874345549738,
+          "kept": 0.9655172413793103,
+          "kept, interval": [
+            0.8360655737704918,
+            1.117159486218892
+          ],
+          "random mix keeps": 0.9664985913750851,
+          "better than random by": -0.0009813499957748162,
+          "better, interval": [
+            -0.005779660703624734,
+            0.0033116316176316422
+          ]
+        },
+        "plan 0.7": {
+          "sent to the strong model": 0.03664921465968586,
+          "checked": 0.0,
+          "cost share": 0.3379719476376957,
+          "cost share, interval": [
+            0.31952012425410425,
+            0.35834725940505213
+          ],
+          "quality": 0.5863874345549738,
+          "kept": 0.9655172413793103,
+          "kept, interval": [
+            0.8360655737704918,
+            1.117159486218892
+          ],
+          "random mix keeps": 0.9666676980043353,
+          "better than random by": -0.0011504566250249981,
+          "better, interval": [
+            -0.006294612530860338,
+            0.00385908700770903
+          ]
+        },
+        "plan 0.8": {
+          "sent to the strong model": 0.041884816753926704,
+          "checked": 0.015706806282722512,
+          "cost share": 0.3453110619089727,
+          "cost share, interval": [
+            0.3241912313559461,
+            0.36879781571100817
+          ],
+          "quality": 0.5863874345549738,
+          "kept": 0.9655172413793103,
+          "kept, interval": [
+            0.8360655737704918,
+            1.117159486218892
+          ],
+          "random mix keeps": 0.9670372134235051,
+          "better than random by": -0.0015199720441948505,
+          "better, interval": [
+            -0.008393885608375071,
+            0.0050553347873408955
+          ]
+        },
+        "plan 0.9": {
+          "sent to the strong model": 0.05759162303664921,
+          "checked": 0.02617801047120419,
+          "cost share": 0.3595096165992924,
+          "cost share, interval": [
+            0.3352533772190429,
+            0.3863497400867399
+          ],
+          "quality": 0.5863874345549738,
+          "kept": 0.9655172413793103,
+          "kept, interval": [
+            0.8376016260162601,
+            1.1171171171171173
+          ],
+          "random mix keeps": 0.9677520932705915,
+          "better than random by": -0.002234851891281253,
+          "better, interval": [
+            -0.027842393473511078,
+            0.02309480579383129
+          ]
+        }
+      },
+      "router trained on models of 2025": {
+        "after the cheap answers": {
+          "sent to the strong model": 0.45549738219895286,
+          "checked": 1.0,
+          "cost share": 1.0468126827221538,
+          "cost share, interval": [
+            0.974600768718785,
+            1.1216204530988425
+          ],
+          "quality": 0.5287958115183246,
+          "kept": 0.8706896551724137,
+          "kept, interval": [
+            0.7886178861788619,
+            0.9553571428571429
+          ],
+          "random mix keeps": 1.0,
+          "better than random by": -0.1293103448275863,
+          "better, interval": [
+            -0.21094861534552856,
+            -0.044642857142857095
+          ]
+        },
+        "from the question alone": {
+          "sent to the strong model": 0.45549738219895286,
+          "checked": 0.0,
+          "cost share": 0.6283680091857358,
+          "cost share, interval": [
+            0.5795605081439791,
+            0.6793160205715824
+          ],
+          "quality": 0.6335078534031413,
+          "kept": 1.043103448275862,
+          "kept, interval": [
+            0.9448709536307961,
+            1.1559633027522938
+          ],
+          "random mix keeps": 0.9812887842065459,
+          "better than random by": 0.06181466406931624,
+          "better, interval": [
+            -0.007181704327561517,
+            0.13531868118086002
+          ]
+        },
+        "plans for a gap of": "3",
+        "plan 0.4": {
+          "sent to the strong model": 0.2617801047120419,
+          "checked": 0.0,
+          "cost share": 0.4892435020843857,
+          "cost share, interval": [
+            0.4469573358411588,
+            0.532341275898413
+          ],
+          "quality": 0.612565445026178,
+          "kept": 1.0086206896551726,
+          "kept, interval": [
+            0.8897419072615924,
+            1.144144144144144
+          ],
+          "random mix keeps": 0.9742840355872798,
+          "better than random by": 0.03433665406789277,
+          "better, interval": [
+            -0.021474575996096094,
+            0.09519624970084535
+          ]
+        },
+        "plan 0.5": {
+          "sent to the strong model": 0.4083769633507853,
+          "checked": 0.24083769633507854,
+          "cost share": 0.7055750841424238,
+          "cost share, interval": [
+            0.6408249708913851,
+            0.7764919961972364
+          ],
+          "quality": 0.612565445026178,
+          "kept": 1.0086206896551726,
+          "kept, interval": [
+            0.9051308227465215,
+            1.1260809778456833
+          ],
+          "random mix keeps": 0.9851760659153426,
+          "better than random by": 0.02344462373983003,
+          "better, interval": [
+            -0.049610814716245184,
+            0.10018901852857573
+          ]
+        },
+        "plan 0.6": {
+          "sent to the strong model": 0.8795811518324608,
+          "checked": 0.02617801047120419,
+          "cost share": 0.9244673423626653,
+          "cost share, interval": [
+            0.8938747563981835,
+            0.9542831279763049
+          ],
+          "quality": 0.5863874345549738,
+          "kept": 0.9655172413793103,
+          "kept, interval": [
+            0.9137931034482759,
+            1.0176991150442478
+          ],
+          "random mix keeps": 0.9961970231534465,
+          "better than random by": -0.030679781774136217,
+          "better, interval": [
+            -0.08035722143215152,
+            0.0180202646058135
+          ]
+        },
+        "plan 0.7": {
+          "sent to the strong model": 0.93717277486911,
+          "checked": 0.010471204188481676,
+          "cost share": 0.9610046955081932,
+          "cost share, interval": [
+            0.9376834989640981,
+            0.9818193445016435
+          ],
+          "quality": 0.612565445026178,
+          "kept": 1.0086206896551726,
+          "kept, interval": [
+            0.9819819819819819,
+            1.0413309228650138
+          ],
+          "random mix keeps": 0.9980366341560667,
+          "better than random by": 0.010584055499105904,
+          "better, interval": [
+            -0.017546961156867873,
+            0.042367716475492784
+          ]
+        },
+        "plan 0.8": {
+          "sent to the strong model": 0.9738219895287958,
+          "checked": 0.020942408376963352,
+          "cost share": 0.9876455291723814,
+          "cost share, interval": [
+            0.9755560720024524,
+            0.9977228211875183
+          ],
+          "quality": 0.612565445026178,
+          "kept": 1.0086206896551726,
+          "kept, interval": [
+            1.0,
+            1.0283018867924527
+          ],
+          "random mix keeps": 0.999377967517912,
+          "better than random by": 0.009242722137260628,
+          "better, interval": [
+            -0.0010406708343991377,
+            0.02910268205022076
+          ]
+        },
+        "plan 0.9": {
+          "sent to the strong model": 0.9947643979057592,
+          "checked": 0.005235602094240838,
+          "cost share": 0.997883073612214,
+          "cost share, interval": [
+            0.99354951457679,
+            1.0
+          ],
+          "quality": 0.6073298429319371,
+          "kept": 1.0,
+          "kept, interval": [
+            1.0,
+            1.0
+          ],
+          "random mix keeps": 0.9998934153478716,
+          "better than random by": 0.00010658465212842749,
+          "better, interval": [
+            -0.00048637648487328546,
+            0.0009307693807427065
+          ]
+        }
+      }
+    }
+  },
+  "all": {
+    "questions": 380,
+    "quality": {
+      "openai/gpt-oss-20b": 0.6394736842105263,
+      "openai/gpt-oss-20b_again": 0.5473684210526316,
+      "openai/gpt-oss-120b": 0.7315789473684211,
+      "qwen/qwen3.8-27b": 0.6815789473684211
+    },
+    "dollars per 1,000 questions": {
+      "openai/gpt-oss-20b": 0.05747323684210528,
+      "openai/gpt-oss-20b_again": 0.05255071052631579,
+      "openai/gpt-oss-120b": 0.11632502631578948,
+      "qwen/qwen3.8-27b": 0.1832821052631579
+    },
+    "output tokens per question": {
+      "openai/gpt-oss-20b": 65.23947368421052,
+      "openai/gpt-oss-20b_again": 51.56578947368421,
+      "openai/gpt-oss-120b": 70.91578947368421,
+      "qwen/qwen3.8-27b": 4.315789473684211
+    },
+    "cheap quality when the two agree": 0.7520661157024794,
+    "cheap quality when they differ": 0.4420289855072464,
+    "price gap at which the check starts to pay": 3.1404958677685952,
+    "openai/gpt-oss-120b as the strong model": {
+      "price gap for each question": 2.02398599256496,
+      "strong right, cheap wrong": 61,
+      "cheap right, strong wrong": 26,
+      "cheap alone": {
+        "sent to the strong model": 0.0,
+        "checked": 0.0,
+        "cost share": 0.4940745655718291,
+        "cost share, interval": [
+          0.4847338567706907,
+          0.5038860165119263
+        ],
+        "quality": 0.6394736842105263,
+        "kept": 0.8741007194244603,
+        "kept, interval": [
+          0.8161667956656348,
+          0.9350266296962292
+        ],
+        "random mix keeps": 0.8741007194244603,
+        "better than random by": 0.0,
+        "better, interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "send on when the two differ": {
+        "sent to the strong model": 0.3631578947368421,
+        "checked": 1.0,
+        "cost share": 1.3242702446027477,
+        "cost share, interval": [
+          1.2725058788422594,
+          1.3793995129526153
+        ],
+        "quality": 0.7026315789473684,
+        "kept": 0.9604316546762589,
+        "kept, interval": [
+          0.924731182795699,
+          1.0
+        ],
+        "random mix keeps": 1.0,
+        "better than random by": -0.039568345323741094,
+        "better, interval": [
+          -0.07526881720430101,
+          0.0
+        ]
+      },
+      "router trained on models of 2023": {
+        "after the cheap answers": {
+          "sent to the strong model": 0.3631578947368421,
+          "checked": 1.0,
+          "cost share": 1.2947593980659,
+          "cost share, interval": [
+            1.2399815381030062,
+            1.3471145845722263
+          ],
+          "quality": 0.6605263157894737,
+          "kept": 0.9028776978417267,
+          "kept, interval": [
+            0.8542993330348094,
+            0.9563675889328064
+          ],
+          "random mix keeps": 1.0,
+          "better than random by": -0.09712230215827333,
+          "better, interval": [
+            -0.14570066696519063,
+            -0.04363241106719365
+          ]
+        },
+        "from the question alone": {
+          "sent to the strong model": 0.3631578947368421,
+          "checked": 0.0,
+          "cost share": 0.6633190667437947,
+          "cost share, interval": [
+            0.6360160261567241,
+            0.6890312916938064
+          ],
+          "quality": 0.6631578947368421,
+          "kept": 0.9064748201438848,
+          "kept, interval": [
+            0.8597738588687257,
+            0.9565334268349696
+          ],
+          "random mix keeps": 0.9162171252995671,
+          "better than random by": -0.009742305155682307,
+          "better, interval": [
+            -0.04139002570190631,
+            0.023399293688659235
+          ]
+        },
+        "plans for a gap of": "2",
+        "plan 0.5": {
+          "sent to the strong model": 0.0,
+          "checked": 0.0,
+          "cost share": 0.4940745655718291,
+          "cost share, interval": [
+            0.4847338567706907,
+            0.5038860165119263
+          ],
+          "quality": 0.6394736842105263,
+          "kept": 0.8741007194244603,
+          "kept, interval": [
+            0.8161667956656348,
+            0.9350266296962292
+          ],
+          "random mix keeps": 0.8741007194244603,
+          "better than random by": 0.0,
+          "better, interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "plan 0.6": {
+          "sent to the strong model": 0.3263157894736842,
+          "checked": 0.0,
+          "cost share": 0.6437959338523116,
+          "cost share, interval": [
+            0.6181211759061531,
+            0.6681535935647953
+          ],
+          "quality": 0.6578947368421053,
+          "kept": 0.8992805755395683,
+          "kept, interval": [
+            0.8501742160278746,
+            0.9537438131468073
+          ],
+          "random mix keeps": 0.9113588038585893,
+          "better than random by": -0.012078228319020945,
+          "better, interval": [
+            -0.04207986891543364,
+            0.019357369111412163
+          ]
+        },
+        "plan 0.7": {
+          "sent to the strong model": 0.3473684210526316,
+          "checked": 0.021052631578947368,
+          "cost share": 0.6628512984602354,
+          "cost share, interval": [
+            0.6354465995698727,
+            0.6886635648327993
+          ],
+          "quality": 0.6631578947368421,
+          "kept": 0.9064748201438848,
+          "kept, interval": [
+            0.8597738588687257,
+            0.9565334268349696
+          ],
+          "random mix keeps": 0.9161007214060907,
+          "better than random by": -0.00962590126220586,
+          "better, interval": [
+            -0.041178067187704816,
+            0.023248323326775046
+          ]
+        },
+        "plan 0.8": {
+          "sent to the strong model": 0.3973684210526316,
+          "checked": 0.0,
+          "cost share": 0.6781332523141261,
+          "cost share, interval": [
+            0.6518533906533466,
+            0.704557996805509
+          ],
+          "quality": 0.6631578947368421,
+          "kept": 0.9064748201438848,
+          "kept, interval": [
+            0.8597738588687257,
+            0.9565334268349696
+          ],
+          "random mix keeps": 0.9199036276548506,
+          "better than random by": -0.013428807510965757,
+          "better, interval": [
+            -0.045169112644224414,
+            0.019561983965249833
+          ]
+        },
+        "plan 0.9": {
+          "sent to the strong model": 0.45526315789473687,
+          "checked": 0.0,
+          "cost share": 0.7078258717463839,
+          "cost share, interval": [
+            0.6804843899730668,
+            0.7335106198403404
+          ],
+          "quality": 0.6657894736842105,
+          "kept": 0.9100719424460431,
+          "kept, interval": [
+            0.8626760563380282,
+            0.9597106360792492
+          ],
+          "random mix keeps": 0.9272926205192829,
+          "better than random by": -0.017220678073239792,
+          "better, interval": [
+            -0.048522423599754866,
+            0.014970318937897594
+          ]
+        }
+      },
+      "router trained on models of 2025": {
+        "after the cheap answers": {
+          "sent to the strong model": 0.3631578947368421,
+          "checked": 1.0,
+          "cost share": 1.3105225806728922,
+          "cost share, interval": [
+            1.257505794699173,
+            1.3600994931546815
+          ],
+          "quality": 0.6631578947368421,
+          "kept": 0.9064748201438848,
+          "kept, interval": [
+            0.8551711953210674,
+            0.9604352002269151
+          ],
+          "random mix keeps": 1.0,
+          "better than random by": -0.09352517985611519,
+          "better, interval": [
+            -0.14482880467893258,
+            -0.03956479977308486
+          ]
+        },
+        "from the question alone": {
+          "sent to the strong model": 0.3631578947368421,
+          "checked": 0.0,
+          "cost share": 0.6713497186083185,
+          "cost share, interval": [
+            0.6464454348866931,
+            0.6978391005985531
+          ],
+          "quality": 0.6842105263157895,
+          "kept": 0.935251798561151,
+          "kept, interval": [
+            0.8880791960062432,
+            0.9818198287220026
+          ],
+          "random mix keeps": 0.9182155488289927,
+          "better than random by": 0.017036249732158337,
+          "better, interval": [
+            -0.016866324842112354,
+            0.048928437939741484
+          ]
+        },
+        "plans for a gap of": "2",
+        "plan 0.6": {
+          "sent to the strong model": 0.4,
+          "checked": 0.0,
+          "cost share": 0.6888824213280799,
+          "cost share, interval": [
+            0.662558448615105,
+            0.7161759688741678
+          ],
+          "quality": 0.6894736842105263,
+          "kept": 0.9424460431654677,
+          "kept, interval": [
+            0.8967786578910445,
+            0.985187908496732
+          ],
+          "random mix keeps": 0.922578552759518,
+          "better than random by": 0.019867490405949706,
+          "better, interval": [
+            -0.014932038567838129,
+            0.05165682258547297
+          ]
+        },
+        "plan 0.7": {
+          "sent to the strong model": 0.8026315789473685,
+          "checked": 0.0,
+          "cost share": 0.9030271125528265,
+          "cost share, interval": [
+            0.881791155562034,
+            0.9234813936272996
+          ],
+          "quality": 0.7157894736842105,
+          "kept": 0.9784172661870503,
+          "kept, interval": [
+            0.9563596549435966,
+            1.0
+          ],
+          "random mix keeps": 0.9758683475189756,
+          "better than random by": 0.002548918668074718,
+          "better, interval": [
+            -0.018312548636088354,
+            0.023595122830106313
+          ]
+        },
+        "plan 0.8": {
+          "sent to the strong model": 0.9131578947368421,
+          "checked": 0.0,
+          "cost share": 0.9579212827216661,
+          "cost share, interval": [
+            0.9428842740237002,
+            0.9718861425514701
+          ],
+          "quality": 0.7315789473684211,
+          "kept": 1.0,
+          "kept, interval": [
+            1.0,
+            1.0
+          ],
+          "random mix keeps": 0.9895287331444967,
+          "better than random by": 0.010471266855503258,
+          "better, interval": [
+            0.00492143110433208,
+            0.01708914385270152
+          ]
+        },
+        "plan 0.9": {
+          "sent to the strong model": 1.0,
+          "checked": 0.0,
+          "cost share": 1.0,
+          "cost share, interval": [
+            1.0,
+            1.0
+          ],
+          "quality": 0.7315789473684211,
+          "kept": 1.0,
+          "kept, interval": [
+            1.0,
+            1.0
+          ],
+          "random mix keeps": 1.0,
+          "better than random by": 0.0,
+          "better, interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "qwen/qwen3.8-27b as the strong model": {
+      "price gap for each question": 3.1889991817701873,
+      "strong right, cheap wrong": 74,
+      "cheap right, strong wrong": 58,
+      "cheap alone": {
+        "sent to the strong model": 0.0,
+        "checked": 0.0,
+        "cost share": 0.3135780045716124,
+        "cost share, interval": [
+          0.30680576334617465,
+          0.32086113207604255
+        ],
+        "quality": 0.6394736842105263,
+        "kept": 0.9382239382239382,
+        "kept, interval": [
+          0.8538369963369964,
+          1.0196909213539542
+        ],
+        "random mix keeps": 0.9382239382239382,
+        "better than random by": 0.0,
+        "better, interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "send on when the two differ": {
+        "sent to the strong model": 0.3631578947368421,
+        "checked": 1.0,
+        "cost share": 0.9852924453531511,
+        "cost share, interval": [
+          0.935351685378594,
+          1.0360320456222005
+        ],
+        "quality": 0.7157894736842105,
+        "kept": 1.05019305019305,
+        "kept, interval": [
+          0.9885046419098144,
+          1.1155378486055776
+        ],
+        "random mix keeps": 0.9986763611736079,
+        "better than random by": 0.051516689019442174,
+        "better, interval": [
+          -0.01080512950069829,
+          0.11539706544076878
+        ]
+      },
+      "router trained on models of 2023": {
+        "after the cheap answers": {
+          "sent to the strong model": 0.3631578947368421,
+          "checked": 1.0,
+          "cost share": 0.957986825026706,
+          "cost share, interval": [
+            0.9058259258952467,
+            1.0072403327146164
+          ],
+          "quality": 0.6526315789473685,
+          "kept": 0.9575289575289576,
+          "kept, interval": [
+            0.8876393606828675,
+            1.0276707290294247
+          ],
+          "random mix keeps": 0.9962189316341197,
+          "better than random by": -0.03868997410516206,
+          "better, interval": [
+            -0.10394341242382792,
+            0.02721105577786009
+          ]
+        },
+        "from the question alone": {
+          "sent to the strong model": 0.3631578947368421,
+          "checked": 0.0,
+          "cost share": 0.553226920823809,
+          "cost share, interval": [
+            0.5193224842184261,
+            0.5842763635542365
+          ],
+          "quality": 0.6947368421052632,
+          "kept": 1.0193050193050193,
+          "kept, interval": [
+            0.9503769266766108,
+            1.0897971141581633
+          ],
+          "random mix keeps": 0.9597916711252166,
+          "better than random by": 0.059513348179802694,
+          "better, interval": [
+            0.022117538806245476,
+            0.09743410448011619
+          ]
+        },
+        "plans for a gap of": "3",
+        "plan 0.4": {
+          "sent to the strong model": 0.21052631578947367,
+          "checked": 0.0,
+          "cost share": 0.44900975200725946,
+          "cost share, interval": [
+            0.42182797697043284,
+            0.4775006813687789
+          ],
+          "quality": 0.6710526315789473,
+          "kept": 0.9845559845559845,
+          "kept, interval": [
+            0.905289502164502,
+            1.062992125984252
+          ],
+          "random mix keeps": 0.9504124171068201,
+          "better than random by": 0.03414356744916436,
+          "better, interval": [
+            0.0025559251282277844,
+            0.06623257840122383
+          ]
+        },
+        "plan 0.5": {
+          "sent to the strong model": 0.3105263157894737,
+          "checked": 0.02894736842105263,
+          "cost share": 0.5314877267140673,
+          "cost share, interval": [
+            0.4965327233759935,
+            0.5653659529324997
+          ],
+          "quality": 0.6894736842105263,
+          "kept": 1.0115830115830116,
+          "kept, interval": [
+            0.940349567949725,
+            1.0871410459066062
+          ],
+          "random mix keeps": 0.9578352043930467,
+          "better than random by": 0.05374780718996486,
+          "better, interval": [
+            0.018672207205864925,
+            0.09031656272330332
+          ]
+        },
+        "plan 0.6": {
+          "sent to the strong model": 0.35,
+          "checked": 0.021052631578947368,
+          "cost share": 0.5503635178442204,
+          "cost share, interval": [
+            0.5163442746925065,
+            0.5821385974724516
+          ],
+          "quality": 0.6973684210526315,
+          "kept": 1.0231660231660231,
+          "kept, interval": [
+            0.9522014733014977,
+            1.0964078102292436
+          ],
+          "random mix keeps": 0.9595339728571907,
+          "better than random by": 0.06363205030883246,
+          "better, interval": [
+            0.025453156415064165,
+            0.10301429662447151
+          ]
+        },
+        "plan 0.7": {
+          "sent to the strong model": 0.3973684210526316,
+          "checked": 0.0,
+          "cost share": 0.5771800589255561,
+          "cost share, interval": [
+            0.5419773990223755,
+            0.6104535059945835
+          ],
+          "quality": 0.6815789473684211,
+          "kept": 1.0,
+          "kept, interval": [
+            0.9350079838933629,
+            1.0681137479541734
+          ],
+          "random mix keeps": 0.9619473866310704,
+          "better than random by": 0.03805261336892962,
+          "better, interval": [
+            -0.0009585754391286334,
+            0.07853736130477483
+          ]
+        },
+        "plan 0.8": {
+          "sent to the strong model": 0.40789473684210525,
+          "checked": 0.05789473684210526,
+          "cost share": 0.606537979990581,
+          "cost share, interval": [
+            0.5705932604886149,
+            0.6407438660733754
+          ],
+          "quality": 0.6815789473684211,
+          "kept": 1.0,
+          "kept, interval": [
+            0.9343065693430657,
+            1.069108818011257
+          ],
+          "random mix keeps": 0.9645895175030536,
+          "better than random by": 0.03541048249694645,
+          "better, interval": [
+            -0.005876659420706351,
+            0.07795945750241605
+          ]
+        },
+        "plan 0.9": {
+          "sent to the strong model": 0.46578947368421053,
+          "checked": 0.039473684210526314,
+          "cost share": 0.6420550574897482,
+          "cost share, interval": [
+            0.6044527587957566,
+            0.6762194734307915
+          ],
+          "quality": 0.6684210526315789,
+          "kept": 0.9806949806949806,
+          "kept, interval": [
+            0.9182785004936408,
+            1.0440044176706826
+          ],
+          "random mix keeps": 0.9677859552458803,
+          "better than random by": 0.012909025449100331,
+          "better, interval": [
+            -0.027946328599131185,
+            0.05468582174086577
+          ]
+        }
+      },
+      "router trained on models of 2025": {
+        "after the cheap answers": {
+          "sent to the strong model": 0.3631578947368421,
+          "checked": 1.0,
+          "cost share": 0.955475884170505,
+          "cost share, interval": [
+            0.9048074809014394,
+            1.0052042449359375
+          ],
+          "quality": 0.6105263157894737,
+          "kept": 0.8957528957528957,
+          "kept, interval": [
+            0.8321161074191088,
+            0.9540545276142416
+          ],
+          "random mix keeps": 0.9959929539724455,
+          "better than random by": -0.10024005821954973,
+          "better, interval": [
+            -0.1590078883359791,
+            -0.04443301438537405
+          ]
+        },
+        "from the question alone": {
+          "sent to the strong model": 0.3631578947368421,
+          "checked": 0.0,
+          "cost share": 0.5583615134563914,
+          "cost share, interval": [
+            0.5260621751946938,
+            0.5941013295733406
+          ],
+          "quality": 0.6842105263157895,
+          "kept": 1.0038610038610039,
+          "kept, interval": [
+            0.93559993950916,
+            1.0714353099730458
+          ],
+          "random mix keeps": 0.9602537701164753,
+          "better than random by": 0.04360723374452857,
+          "better, interval": [
+            0.0011546185056982717,
+            0.08493523544563508
+          ]
+        },
+        "plans for a gap of": "3",
+        "plan 0.4": {
+          "sent to the strong model": 0.22894736842105262,
+          "checked": 0.0,
+          "cost share": 0.46493917917733946,
+          "cost share, interval": [
+            0.43679235003205313,
+            0.4933742286542928
+          ],
+          "quality": 0.6710526315789473,
+          "kept": 0.9845559845559845,
+          "kept, interval": [
+            0.9045710128396361,
+            1.059265873015873
+          ],
+          "random mix keeps": 0.9518460210464812,
+          "better than random by": 0.03270996350950328,
+          "better, interval": [
+            -1.1875669229158134e-05,
+            0.06957903902332606
+          ]
+        },
+        "plan 0.5": {
+          "sent to the strong model": 0.32105263157894737,
+          "checked": 0.17105263157894737,
+          "cost share": 0.6049022358400623,
+          "cost share, interval": [
+            0.5629974985436219,
+            0.6497802059323334
+          ],
+          "quality": 0.6736842105263158,
+          "kept": 0.9884169884169883,
+          "kept, interval": [
+            0.915129151291513,
+            1.057858447049779
+          ],
+          "random mix keeps": 0.9644423050996556,
+          "better than random by": 0.023974683317332768,
+          "better, interval": [
+            -0.01865271372958114,
+            0.06557004365834843
+          ]
+        },
+        "plan 0.6": {
+          "sent to the strong model": 0.7473684210526316,
+          "checked": 0.05526315789473684,
+          "cost share": 0.8413371966137905,
+          "cost share, interval": [
+            0.8126669434309552,
+            0.8710155949940429
+          ],
+          "quality": 0.7,
+          "kept": 1.027027027027027,
+          "kept, interval": [
+            0.9807673745173745,
+            1.0751137741524022
+          ],
+          "random mix keeps": 0.9857207909874266,
+          "better than random by": 0.041306236039600375,
+          "better, interval": [
+            0.0004656046610895305,
+            0.08227490918016797
+          ]
+        },
+        "plan 0.7": {
+          "sent to the strong model": 0.8605263157894737,
+          "checked": 0.05263157894736842,
+          "cost share": 0.917544294673727,
+          "cost share, interval": [
+            0.8955225010681421,
+            0.9386931871743895
+          ],
+          "quality": 0.7026315789473684,
+          "kept": 1.0308880308880308,
+          "kept, interval": [
+            1.0,
+            1.0625061274509804
+          ],
+          "random mix keeps": 0.9925792168958024,
+          "better than random by": 0.03830881399222841,
+          "better, interval": [
+            0.008675987022274335,
+            0.06790560647752666
+          ]
+        },
+        "plan 0.8": {
+          "sent to the strong model": 0.9526315789473684,
+          "checked": 0.039473684210526314,
+          "cost share": 0.9788949017333072,
+          "cost share, interval": [
+            0.9684205602512803,
+            0.9885992167919762
+          ],
+          "quality": 0.6842105263157895,
+          "kept": 1.0038610038610039,
+          "kept, interval": [
+            0.988187809280757,
+            1.0207468879668051
+          ],
+          "random mix keeps": 0.9981006001220877,
+          "better than random by": 0.0057604037389161755,
+          "better, interval": [
+            -0.010179674581966872,
+            0.02341693104315453
+          ]
+        },
+        "plan 0.9": {
+          "sent to the strong model": 0.9921052631578947,
+          "checked": 0.007894736842105263,
+          "cost share": 0.9968820857119882,
+          "cost share, interval": [
+            0.9927902331207787,
+            1.0
+          ],
+          "quality": 0.6789473684210526,
+          "kept": 0.9961389961389961,
+          "kept, interval": [
+            0.9880466135458168,
+            1.0
+          ],
+          "random mix keeps": 0.9997193964253017,
+          "better than random by": -0.003580400286305574,
+          "better, interval": [
+            -0.011673497614598186,
+            0.0005134162946118151
+          ]
+        }
+      }
+    }
+  }
+}

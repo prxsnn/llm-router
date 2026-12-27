@@ -1,0 +1,439 @@
+{
+  "reference": {
+    "cheap": [
+      0.0001858106648389308,
+      0.6797395476353667
+    ],
+    "strong": [
+      0.0032939136394790954,
+      0.8420904729266622
+    ],
+    "perfect_max_quality": 0.8895202193283072,
+    "perfect_cost_at_max": 0.0009595738450993827
+  },
+  "cost_model_rank_correlation": 0.9507566368488282,
+  "valid": {
+    "task average (needs task name)": {
+      "gain_captured": -0.04788656190760838,
+      "quality_at_25pct_cost": 0.7038672142368241,
+      "quality_at_50pct_cost": 0.7324777549623545,
+      "quality_at_75pct_cost": 0.803141683778234,
+      "cost_share_for_95pct_quality": 0.7280409968863988,
+      "cost_share_for_98pct_quality": 0.867589874455791,
+      "cost_share_for_100pct_quality": 0.9648242014307957
+    },
+    "tf-idf + logistic regression": {
+      "gain_captured": 0.10276553891386657,
+      "quality_at_25pct_cost": 0.7207597535934291,
+      "quality_at_50pct_cost": 0.7640930869267625,
+      "quality_at_75pct_cost": 0.8136208076659821,
+      "cost_share_for_95pct_quality": 0.6815040303492964,
+      "cost_share_for_98pct_quality": 0.7937736437157892,
+      "cost_share_for_100pct_quality": 0.9039016381419729
+    },
+    "embedding + logistic regression": {
+      "gain_captured": 0.10005267473851492,
+      "quality_at_25pct_cost": 0.7179192334017795,
+      "quality_at_50pct_cost": 0.7659000684462697,
+      "quality_at_75pct_cost": 0.8096931455372987,
+      "cost_share_for_95pct_quality": 0.6768847466780477,
+      "cost_share_for_98pct_quality": 0.8066461426657016,
+      "cost_share_for_100pct_quality": 0.8994753711988419
+    },
+    "nearest neighbours, k=10": {
+      "gain_captured": 0.09971254410613803,
+      "quality_at_25pct_cost": 0.7172871854702677,
+      "quality_at_50pct_cost": 0.7684257357973989,
+      "quality_at_75pct_cost": 0.8111567419575633,
+      "cost_share_for_95pct_quality": 0.6547625127511056,
+      "cost_share_for_98pct_quality": 0.8252546220672475,
+      "cost_share_for_100pct_quality": 0.9673356190869874
+    },
+    "nearest neighbours, k=30": {
+      "gain_captured": 0.08858655434852966,
+      "quality_at_25pct_cost": 0.7170751929806745,
+      "quality_at_50pct_cost": 0.7648526918855074,
+      "quality_at_75pct_cost": 0.8098083504449007,
+      "cost_share_for_95pct_quality": 0.6829694073486356,
+      "cost_share_for_98pct_quality": 0.8013094301506124,
+      "cost_share_for_100pct_quality": 0.9166463926873663
+    },
+    "nearest neighbours, k=100": {
+      "gain_captured": 0.08323475350510483,
+      "quality_at_25pct_cost": 0.7116427104722792,
+      "quality_at_50pct_cost": 0.760198494182067,
+      "quality_at_75pct_cost": 0.8146587735085783,
+      "cost_share_for_95pct_quality": 0.6701567635861783,
+      "cost_share_for_98pct_quality": 0.784716475427871,
+      "cost_share_for_100pct_quality": 0.8757732336802541
+    },
+    "lightgbm, end": {
+      "gain_captured": 0.07748743892042505,
+      "quality_at_25pct_cost": 0.7132306639288158,
+      "quality_at_50pct_cost": 0.7575017111567419,
+      "quality_at_75pct_cost": 0.8123158653229406,
+      "cost_share_for_95pct_quality": 0.6912701100762072,
+      "cost_share_for_98pct_quality": 0.8034181462393436,
+      "cost_share_for_100pct_quality": 0.8795662957456347
+    },
+    "lightgbm, start": {
+      "gain_captured": 0.06643497896620924,
+      "quality_at_25pct_cost": 0.7115660903466701,
+      "quality_at_50pct_cost": 0.7576249144421628,
+      "quality_at_75pct_cost": 0.8106702387319915,
+      "cost_share_for_95pct_quality": 0.7085037203224285,
+      "cost_share_for_98pct_quality": 0.7872556788255003,
+      "cost_share_for_100pct_quality": 0.8735071706214562
+    },
+    "lightgbm, both": {
+      "gain_captured": 0.07056168253709878,
+      "quality_at_25pct_cost": 0.7134496919917864,
+      "quality_at_50pct_cost": 0.7552977412731006,
+      "quality_at_75pct_cost": 0.8113826146475016,
+      "cost_share_for_95pct_quality": 0.6955145779300871,
+      "cost_share_for_98pct_quality": 0.7951015254655412,
+      "cost_share_for_100pct_quality": 0.8687048210844958
+    },
+    "lightgbm, shape only": {
+      "gain_captured": 0.01829540902352967,
+      "quality_at_25pct_cost": 0.7083983572895277,
+      "quality_at_50pct_cost": 0.747015742642026,
+      "quality_at_75pct_cost": 0.8040957369965305,
+      "cost_share_for_95pct_quality": 0.7283033196210349,
+      "cost_share_for_98pct_quality": 0.8227736737183886,
+      "cost_share_for_100pct_quality": 0.9128294285504731
+    },
+    "target: cheap model is wrong": {
+      "gain_captured": 0.16986240410916106,
+      "quality_at_25pct_cost": 0.7287816563997261,
+      "quality_at_50pct_cost": 0.7790485968514715,
+      "quality_at_75pct_cost": 0.8194759505244227,
+      "cost_share_for_95pct_quality": 0.6261003286951542,
+      "cost_share_for_98pct_quality": 0.7655716495429624,
+      "cost_share_for_100pct_quality": 0.8813339822784678
+    },
+    "target: strong model is better": {
+      "gain_captured": 0.11562674232918181,
+      "quality_at_25pct_cost": 0.7197056810403832,
+      "quality_at_50pct_cost": 0.7677549623545517,
+      "quality_at_75pct_cost": 0.8151902093960343,
+      "cost_share_for_95pct_quality": 0.6639646436024459,
+      "cost_share_for_98pct_quality": 0.781994056151536,
+      "cost_share_for_100pct_quality": 0.8639041050224385
+    },
+    "per dollar: cheapest first, no quality model": {
+      "gain_captured": 0.20046765779013612,
+      "quality_at_25pct_cost": 0.7592539356605065,
+      "quality_at_50pct_cost": 0.7815605749486653,
+      "quality_at_75pct_cost": 0.8102258726899384,
+      "cost_share_for_95pct_quality": 0.6382498149839666,
+      "cost_share_for_98pct_quality": 0.8665266656443564,
+      "cost_share_for_100pct_quality": 0.9945847806809928
+    },
+    "per dollar: task average (needs task name)": {
+      "gain_captured": 0.2538844301352047,
+      "quality_at_25pct_cost": 0.7658247775496235,
+      "quality_at_50pct_cost": 0.7851540041067762,
+      "quality_at_75pct_cost": 0.814312114989733,
+      "cost_share_for_95pct_quality": 0.5997668297919161,
+      "cost_share_for_98pct_quality": 0.829358677752072,
+      "cost_share_for_100pct_quality": 0.9660464906958597
+    },
+    "per dollar: tf-idf + logistic regression": {
+      "gain_captured": 0.29490787301148697,
+      "quality_at_25pct_cost": 0.7702053388090349,
+      "quality_at_50pct_cost": 0.7948049281314168,
+      "quality_at_75pct_cost": 0.8211225188227241,
+      "cost_share_for_95pct_quality": 0.5267537019875057,
+      "cost_share_for_98pct_quality": 0.7752111016288077,
+      "cost_share_for_100pct_quality": 0.9961029955929512
+    },
+    "per dollar: embedding + logistic regression": {
+      "gain_captured": 0.29067104166785007,
+      "quality_at_25pct_cost": 0.769835728952772,
+      "quality_at_50pct_cost": 0.7943874058863791,
+      "quality_at_75pct_cost": 0.8200998917182767,
+      "cost_share_for_95pct_quality": 0.535255388800363,
+      "cost_share_for_98pct_quality": 0.7776450625720891,
+      "cost_share_for_100pct_quality": 0.9781205537813281
+    },
+    "per dollar: nearest neighbours, k=100": {
+      "gain_captured": 0.3344173477824954,
+      "quality_at_25pct_cost": 0.7692060232717316,
+      "quality_at_50pct_cost": 0.8013552361396303,
+      "quality_at_75pct_cost": 0.8288227241615331,
+      "cost_share_for_95pct_quality": 0.4711511164300905,
+      "cost_share_for_98pct_quality": 0.6899701140765533,
+      "cost_share_for_100pct_quality": 0.8640926213605181
+    },
+    "per dollar: lightgbm, end": {
+      "gain_captured": 0.33916006343240507,
+      "quality_at_25pct_cost": 0.7690077859321516,
+      "quality_at_50pct_cost": 0.8023819301848049,
+      "quality_at_75pct_cost": 0.8300617200911364,
+      "cost_share_for_95pct_quality": 0.46756348883570054,
+      "cost_share_for_98pct_quality": 0.6853362624760828,
+      "cost_share_for_100pct_quality": 0.8453001926833686
+    },
+    "per dollar: target: cheap model is wrong": {
+      "gain_captured": 0.25713990408134507,
+      "quality_at_25pct_cost": 0.7664681724845995,
+      "quality_at_50pct_cost": 0.7889185489390828,
+      "quality_at_75pct_cost": 0.8141409993155373,
+      "cost_share_for_95pct_quality": 0.5946816224072761,
+      "cost_share_for_98pct_quality": 0.8281978104769088,
+      "cost_share_for_100pct_quality": 0.9937962456746261
+    },
+    "per dollar: target: strong model is better": {
+      "gain_captured": 0.30143096046687706,
+      "quality_at_25pct_cost": 0.7715742642026009,
+      "quality_at_50pct_cost": 0.7977275838466803,
+      "quality_at_75pct_cost": 0.8203285420944558,
+      "cost_share_for_95pct_quality": 0.49755947182089205,
+      "cost_share_for_98pct_quality": 0.7789391080560334,
+      "cost_share_for_100pct_quality": 0.9910787768273261
+    },
+    "per dollar: lightgbm, end, trained on recorded labels": {
+      "gain_captured": 0.323264461289996,
+      "quality_at_25pct_cost": 0.7670841889117043,
+      "quality_at_50pct_cost": 0.7984325804243668,
+      "quality_at_75pct_cost": 0.8278986995208761,
+      "cost_share_for_95pct_quality": 0.4950129344543197,
+      "cost_share_for_98pct_quality": 0.6849201264109565,
+      "cost_share_for_100pct_quality": 0.873174425116846
+    }
+  },
+  "test": {
+    "task average (needs task name)": {
+      "gain_captured": -0.06740069284826339,
+      "quality_at_25pct_cost": 0.70815627141878,
+      "quality_at_50pct_cost": 0.7322823851953393,
+      "quality_at_75pct_cost": 0.8018917066483893,
+      "cost_share_for_95pct_quality": 0.7336896679442834,
+      "cost_share_for_98pct_quality": 0.8958077164771059,
+      "cost_share_for_100pct_quality": 0.9708140546254322,
+      "gain_low": -0.09860452690043658,
+      "gain_high": -0.038215889939239064
+    },
+    "tf-idf + logistic regression": {
+      "gain_captured": 0.07077948161557861,
+      "quality_at_25pct_cost": 0.7215901302261823,
+      "quality_at_50pct_cost": 0.7634459150028686,
+      "quality_at_75pct_cost": 0.8060932145305004,
+      "cost_share_for_95pct_quality": 0.7168771031790607,
+      "cost_share_for_98pct_quality": 0.8357034429088065,
+      "cost_share_for_100pct_quality": 0.9669540515458348,
+      "gain_low": 0.041650471686401326,
+      "gain_high": 0.09972398579771795
+    },
+    "embedding + logistic regression": {
+      "gain_captured": 0.060004104489806566,
+      "quality_at_25pct_cost": 0.71854694996573,
+      "quality_at_50pct_cost": 0.7630568882796436,
+      "quality_at_75pct_cost": 0.8059972583961618,
+      "cost_share_for_95pct_quality": 0.7080205084668159,
+      "cost_share_for_98pct_quality": 0.8489326857851488,
+      "cost_share_for_100pct_quality": 0.9543648825798698,
+      "gain_low": 0.03294515498465977,
+      "gain_high": 0.08753067517840997
+    },
+    "nearest neighbours, k=10": {
+      "gain_captured": 0.07526861896773411,
+      "quality_at_25pct_cost": 0.7199040438656614,
+      "quality_at_50pct_cost": 0.7676353666895134,
+      "quality_at_75pct_cost": 0.8126525017135025,
+      "cost_share_for_95pct_quality": 0.6784637626877411,
+      "cost_share_for_98pct_quality": 0.8337787932132277,
+      "cost_share_for_100pct_quality": 0.9898788552213794,
+      "gain_low": 0.04434282741552729,
+      "gain_high": 0.10196074010536585
+    },
+    "nearest neighbours, k=30": {
+      "gain_captured": 0.06139980443796394,
+      "quality_at_25pct_cost": 0.7192526446157396,
+      "quality_at_50pct_cost": 0.7631528444139822,
+      "quality_at_75pct_cost": 0.8084030157642221,
+      "cost_share_for_95pct_quality": 0.7084044096532964,
+      "cost_share_for_98pct_quality": 0.8291061088430295,
+      "cost_share_for_100pct_quality": 0.9687651888751578,
+      "gain_low": 0.032662947529976734,
+      "gain_high": 0.08939746593893527
+    },
+    "nearest neighbours, k=100": {
+      "gain_captured": 0.04171508885676483,
+      "quality_at_25pct_cost": 0.7127895819054146,
+      "quality_at_50pct_cost": 0.7577655928718301,
+      "quality_at_75pct_cost": 0.8075462645647704,
+      "cost_share_for_95pct_quality": 0.7151487654552185,
+      "cost_share_for_98pct_quality": 0.8155916284837951,
+      "cost_share_for_100pct_quality": 0.912814229413502,
+      "gain_low": 0.016057712266812862,
+      "gain_high": 0.06725542088058553
+    },
+    "lightgbm, end": {
+      "gain_captured": 0.04275184442675875,
+      "quality_at_25pct_cost": 0.7152109123820141,
+      "quality_at_50pct_cost": 0.7561480466072652,
+      "quality_at_75pct_cost": 0.8064555284426327,
+      "cost_share_for_95pct_quality": 0.7142220890503603,
+      "cost_share_for_98pct_quality": 0.8249500314202369,
+      "cost_share_for_100pct_quality": 0.9162666600080768,
+      "gain_low": 0.015325599328782257,
+      "gain_high": 0.06967863724825776
+    },
+    "lightgbm, start": {
+      "gain_captured": 0.022070039640024294,
+      "quality_at_25pct_cost": 0.7141466758053462,
+      "quality_at_50pct_cost": 0.7514246386506156,
+      "quality_at_75pct_cost": 0.8028444139821795,
+      "cost_share_for_95pct_quality": 0.7402688406973207,
+      "cost_share_for_98pct_quality": 0.8362927616931117,
+      "cost_share_for_100pct_quality": 0.9346541485115962,
+      "gain_low": -0.0062839757767472046,
+      "gain_high": 0.048251632782416336
+    },
+    "lightgbm, both": {
+      "gain_captured": 0.03161910864092023,
+      "quality_at_25pct_cost": 0.7146949965729952,
+      "quality_at_50pct_cost": 0.7547087045921864,
+      "quality_at_75pct_cost": 0.8075942426319397,
+      "cost_share_for_95pct_quality": 0.7189684174604957,
+      "cost_share_for_98pct_quality": 0.8211534181471654,
+      "cost_share_for_100pct_quality": 0.9171491400010829,
+      "gain_low": 0.006014990250847639,
+      "gain_high": 0.05756615037699335
+    },
+    "lightgbm, shape only": {
+      "gain_captured": -0.0027175855227158496,
+      "quality_at_25pct_cost": 0.7109252912954078,
+      "quality_at_50pct_cost": 0.7469362577107608,
+      "quality_at_75pct_cost": 0.8020013708019191,
+      "cost_share_for_95pct_quality": 0.740876404026784,
+      "cost_share_for_98pct_quality": 0.8236509066090685,
+      "cost_share_for_100pct_quality": 0.921329138419666,
+      "gain_low": -0.030117970443827937,
+      "gain_high": 0.026974956131293255
+    },
+    "target: cheap model is wrong": {
+      "gain_captured": 0.14363823043569704,
+      "quality_at_25pct_cost": 0.7326045236463331,
+      "quality_at_50pct_cost": 0.7763262508567512,
+      "quality_at_75pct_cost": 0.8188211103495545,
+      "cost_share_for_95pct_quality": 0.634164708624126,
+      "cost_share_for_98pct_quality": 0.7899189233054912,
+      "cost_share_for_100pct_quality": 0.9273817829215388,
+      "gain_low": 0.11495103884498968,
+      "gain_high": 0.17431745893434805
+    },
+    "target: strong model is better": {
+      "gain_captured": 0.07596354373547327,
+      "quality_at_25pct_cost": 0.7190815627141878,
+      "quality_at_50pct_cost": 0.765743660041124,
+      "quality_at_75pct_cost": 0.8124742974640164,
+      "cost_share_for_95pct_quality": 0.6905118710230507,
+      "cost_share_for_98pct_quality": 0.8194058537356786,
+      "cost_share_for_100pct_quality": 0.920466717438439,
+      "gain_low": 0.049203845866161146,
+      "gain_high": 0.10335181263577668
+    },
+    "per dollar: cheapest first, no quality model": {
+      "gain_captured": 0.22573173829863916,
+      "quality_at_25pct_cost": 0.7647498286497602,
+      "quality_at_50pct_cost": 0.7913022618231665,
+      "quality_at_75pct_cost": 0.8126867717614805,
+      "cost_share_for_95pct_quality": 0.6071196008173434,
+      "cost_share_for_98pct_quality": 0.853693912797399,
+      "cost_share_for_100pct_quality": 0.9956565164737748,
+      "gain_low": 0.19225202009038833,
+      "gain_high": 0.25736468987557215
+    },
+    "per dollar: task average (needs task name)": {
+      "gain_captured": 0.2712522981701647,
+      "quality_at_25pct_cost": 0.7695076177626555,
+      "quality_at_50pct_cost": 0.7939958875942427,
+      "quality_at_75pct_cost": 0.8159570838796789,
+      "cost_share_for_95pct_quality": 0.5615631380284748,
+      "cost_share_for_98pct_quality": 0.817387101472797,
+      "cost_share_for_100pct_quality": 0.9608043580491978,
+      "gain_low": 0.23897594263834632,
+      "gain_high": 0.3039855741030617
+    },
+    "per dollar: tf-idf + logistic regression": {
+      "gain_captured": 0.30192447077426665,
+      "quality_at_25pct_cost": 0.7739753255654558,
+      "quality_at_50pct_cost": 0.8002810143934201,
+      "quality_at_75pct_cost": 0.8235846470185059,
+      "cost_share_for_95pct_quality": 0.48877274637835016,
+      "cost_share_for_98pct_quality": 0.7822643711166879,
+      "cost_share_for_100pct_quality": 0.9775234361669825,
+      "gain_low": 0.2712795756903157,
+      "gain_high": 0.33585707679696764
+    },
+    "per dollar: embedding + logistic regression": {
+      "gain_captured": 0.3077778851054101,
+      "quality_at_25pct_cost": 0.7724674434544209,
+      "quality_at_50pct_cost": 0.8023254259171707,
+      "quality_at_75pct_cost": 0.8265318711446196,
+      "cost_share_for_95pct_quality": 0.4812819622873924,
+      "cost_share_for_98pct_quality": 0.7421156847322622,
+      "cost_share_for_100pct_quality": 0.9624363625770422,
+      "gain_low": 0.2739478393387517,
+      "gain_high": 0.34184051543788324
+    },
+    "per dollar: nearest neighbours, k=100": {
+      "gain_captured": 0.33332478706687224,
+      "quality_at_25pct_cost": 0.7728786840301577,
+      "quality_at_50pct_cost": 0.805373543522961,
+      "quality_at_75pct_cost": 0.831083434457815,
+      "cost_share_for_95pct_quality": 0.4570292520319117,
+      "cost_share_for_98pct_quality": 0.6754746869420827,
+      "cost_share_for_100pct_quality": 0.9050163510077367,
+      "gain_low": 0.3010254317786557,
+      "gain_high": 0.36607010342036694
+    },
+    "per dollar: lightgbm, end": {
+      "gain_captured": 0.3282922564390652,
+      "quality_at_25pct_cost": 0.7708224811514737,
+      "quality_at_50pct_cost": 0.8052087631886419,
+      "quality_at_75pct_cost": 0.8303358464701851,
+      "cost_share_for_95pct_quality": 0.4643006188329986,
+      "cost_share_for_98pct_quality": 0.6906642362801759,
+      "cost_share_for_100pct_quality": 0.9126898801869386,
+      "gain_low": 0.2953945051163018,
+      "gain_high": 0.35847974361556817
+    },
+    "per dollar: target: cheap model is wrong": {
+      "gain_captured": 0.2878117805271545,
+      "quality_at_25pct_cost": 0.768681564072548,
+      "quality_at_50pct_cost": 0.8000187267483994,
+      "quality_at_75pct_cost": 0.8235503769705278,
+      "cost_share_for_95pct_quality": 0.5001917175424812,
+      "cost_share_for_98pct_quality": 0.7642946094527071,
+      "cost_share_for_100pct_quality": 0.9831803271866206,
+      "gain_low": 0.25490615185173193,
+      "gain_high": 0.31947823067302245
+    },
+    "per dollar: target: strong model is better": {
+      "gain_captured": 0.32124250277155203,
+      "quality_at_25pct_cost": 0.773564084989719,
+      "quality_at_50pct_cost": 0.8038245373543523,
+      "quality_at_75pct_cost": 0.8271998148610784,
+      "cost_share_for_95pct_quality": 0.4520017478806953,
+      "cost_share_for_98pct_quality": 0.7267862882921132,
+      "cost_share_for_100pct_quality": 0.9826157783687286,
+      "gain_low": 0.28876012589073013,
+      "gain_high": 0.35474930681457534
+    },
+    "per dollar: lightgbm, end, trained on recorded labels": {
+      "gain_captured": 0.3112819768822245,
+      "quality_at_25pct_cost": 0.7706579849211789,
+      "quality_at_50pct_cost": 0.8016717771703675,
+      "quality_at_75pct_cost": 0.8264290610006854,
+      "cost_share_for_95pct_quality": 0.4841649000586788,
+      "cost_share_for_98pct_quality": 0.7411238539936987,
+      "cost_share_for_100pct_quality": 0.9482592190302588,
+      "gain_low": 0.27741582447681323,
+      "gain_high": 0.34361218612450906
+    }
+  }
+}

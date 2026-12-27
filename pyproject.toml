@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-router"
+version = "1.0.0"
+description = "Sends each prompt to a cheap or an expensive language model, and checks the cheap answer first"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "httpx>=0.27",
+  "lightgbm>=4.5",
+  "numpy>=2.0",
+  "prometheus-client>=0.21",
+  "pyyaml>=6.0",
+  "scikit-learn>=1.6",
+  "uvicorn>=0.32",
+]
+
+[project.optional-dependencies]
+experiments = [
+  "huggingface-hub>=0.26",
+  "matplotlib>=3.9",
+  "pandas>=2.2",
+  "pyarrow>=18",
+  "sentence-transformers>=3.3",
+]
+dev = ["huggingface-hub>=0.26", "pandas>=2.2", "pytest>=8.3", "ruff>=0.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"llm_router.gateway" = ["*.html", "*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

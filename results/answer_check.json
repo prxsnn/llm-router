@@ -1,0 +1,260 @@
+{
+  "valid": {
+    "question only": {
+      "gain_captured": 0.33910575389778363,
+      "quality_at_25pct_cost": 0.7690268122276199,
+      "quality_at_50pct_cost": 0.8023819301848049,
+      "quality_at_75pct_cost": 0.8303489886539883,
+      "cost_share_for_95pct_quality": 0.4656445725296203,
+      "cost_share_for_98pct_quality": 0.6848734056951615,
+      "cost_share_for_100pct_quality": 0.8447293932140814
+    },
+    "question only, no embedding": {
+      "gain_captured": 0.28358815702544565,
+      "quality_at_25pct_cost": 0.7647257127012939,
+      "quality_at_50pct_cost": 0.7939425051334702,
+      "quality_at_75pct_cost": 0.8210130047912388,
+      "cost_share_for_95pct_quality": 0.54192901718149,
+      "cost_share_for_98pct_quality": 0.777588907705337,
+      "cost_share_for_100pct_quality": 0.9121806389887138
+    },
+    "question + cheap reply": {
+      "gain_captured": 0.36423801070361556,
+      "quality_at_25pct_cost": 0.7673859673392849,
+      "quality_at_50pct_cost": 0.8122929500342231,
+      "quality_at_75pct_cost": 0.8326078028747433,
+      "cost_share_for_95pct_quality": 0.3933741757618988,
+      "cost_share_for_98pct_quality": 0.615533429563895,
+      "cost_share_for_100pct_quality": 0.8688016294745549
+    },
+    "+ agreement with mistralai/mistral-7b-chat": {
+      "gain_captured": 0.4035037809462163,
+      "quality_at_25pct_cost": 0.770409061005381,
+      "quality_at_50pct_cost": 0.8181998631074606,
+      "quality_at_75pct_cost": 0.841006160164271,
+      "cost_share_for_95pct_quality": 0.3584248884903349,
+      "cost_share_for_98pct_quality": 0.5406535983118527,
+      "cost_share_for_100pct_quality": 0.7354963180142267
+    },
+    "+ agreement with WizardLM/WizardLM-13B-V1.2": {
+      "gain_captured": 0.4027509632108979,
+      "quality_at_25pct_cost": 0.7684729934827259,
+      "quality_at_50pct_cost": 0.8172416153319644,
+      "quality_at_75pct_cost": 0.8450650239561943,
+      "cost_share_for_95pct_quality": 0.3631190953215941,
+      "cost_share_for_98pct_quality": 0.555650364698274,
+      "cost_share_for_100pct_quality": 0.6933977194690192
+    },
+    "+ agreement with mistralai/mixtral-8x7b-chat": {
+      "gain_captured": 0.37607743278320827,
+      "quality_at_25pct_cost": 0.7684474772318716,
+      "quality_at_50pct_cost": 0.8141306112673721,
+      "quality_at_75pct_cost": 0.840766598220397,
+      "cost_share_for_95pct_quality": 0.3913534673004992,
+      "cost_share_for_98pct_quality": 0.5722603959009777,
+      "cost_share_for_100pct_quality": 0.737565555681492
+    },
+    "+ agreement with claude-instant-v1": {
+      "gain_captured": 0.3436225943937237,
+      "quality_at_25pct_cost": 0.7555426705285618,
+      "quality_at_50pct_cost": 0.8134388746246719,
+      "quality_at_75pct_cost": 0.843511293634497,
+      "cost_share_for_95pct_quality": 0.4170897644462516,
+      "cost_share_for_98pct_quality": 0.5540045470607449,
+      "cost_share_for_100pct_quality": 0.718529639235399
+    },
+    "+ agreement with gpt-3.5-turbo-1106": {
+      "gain_captured": 0.3565507809967729,
+      "quality_at_25pct_cost": 0.7627738991558295,
+      "quality_at_50pct_cost": 0.8167824064958324,
+      "quality_at_75pct_cost": 0.8410266940451745,
+      "cost_share_for_95pct_quality": 0.3947301682812504,
+      "cost_share_for_98pct_quality": 0.5406486478828153,
+      "cost_share_for_100pct_quality": 0.7095857891017194
+    },
+    "answer check, no embedding": {
+      "gain_captured": 0.4022755428429899,
+      "quality_at_25pct_cost": 0.7659895114709055,
+      "quality_at_50pct_cost": 0.8212951642035358,
+      "quality_at_75pct_cost": 0.8417796030116358,
+      "cost_share_for_95pct_quality": 0.36984254468720623,
+      "cost_share_for_98pct_quality": 0.518628356124198,
+      "cost_share_for_100pct_quality": 0.7334086370818803
+    }
+  },
+  "test": {
+    "question only": {
+      "gain_captured": 0.32803864286691103,
+      "quality_at_25pct_cost": 0.7708224811514737,
+      "quality_at_50pct_cost": 0.804150886896506,
+      "quality_at_75pct_cost": 0.8301987662782728,
+      "cost_share_for_95pct_quality": 0.4612442580038374,
+      "cost_share_for_98pct_quality": 0.686991422899733,
+      "cost_share_for_100pct_quality": 0.9126595669417483,
+      "gain_low": 0.2952355064357803,
+      "gain_high": 0.358150837579311
+    },
+    "question only, no embedding": {
+      "gain_captured": 0.3082353127363494,
+      "quality_at_25pct_cost": 0.7685258290592979,
+      "quality_at_50pct_cost": 0.8025218708377442,
+      "quality_at_75pct_cost": 0.8269773817683346,
+      "cost_share_for_95pct_quality": 0.4688421122722045,
+      "cost_share_for_98pct_quality": 0.7290237586925856,
+      "cost_share_for_100pct_quality": 0.9170398724879423,
+      "gain_low": 0.2752846958550832,
+      "gain_high": 0.33797830000384904
+    },
+    "question + cheap reply": {
+      "gain_captured": 0.3555029769002845,
+      "quality_at_25pct_cost": 0.7689033584647018,
+      "quality_at_50pct_cost": 0.815665281404811,
+      "quality_at_75pct_cost": 0.8322892392049349,
+      "cost_share_for_95pct_quality": 0.3829926547394618,
+      "cost_share_for_98pct_quality": 0.6264745163156342,
+      "cost_share_for_100pct_quality": 0.9448484878751183,
+      "gain_low": 0.3221421554168439,
+      "gain_high": 0.38620820912982395
+    },
+    "+ agreement with mistralai/mistral-7b-chat": {
+      "gain_captured": 0.3838033388828769,
+      "quality_at_25pct_cost": 0.7684784098697739,
+      "quality_at_50pct_cost": 0.8178272789581905,
+      "quality_at_75pct_cost": 0.8413708019191227,
+      "cost_share_for_95pct_quality": 0.37463244149801694,
+      "cost_share_for_98pct_quality": 0.5575697966215966,
+      "cost_share_for_100pct_quality": 0.7586738745937228,
+      "gain_low": 0.354251770187102,
+      "gain_high": 0.4138274976336006
+    },
+    "+ agreement with WizardLM/WizardLM-13B-V1.2": {
+      "gain_captured": 0.3798250987914449,
+      "quality_at_25pct_cost": 0.7716853867396244,
+      "quality_at_50pct_cost": 0.8167306374228924,
+      "quality_at_75pct_cost": 0.842570253598355,
+      "cost_share_for_95pct_quality": 0.3802379989263022,
+      "cost_share_for_98pct_quality": 0.5751008943322897,
+      "cost_share_for_100pct_quality": 0.7331987839744317,
+      "gain_low": 0.348210743147233,
+      "gain_high": 0.4111308583643929
+    },
+    "+ agreement with mistralai/mixtral-8x7b-chat": {
+      "gain_captured": 0.35355140631768067,
+      "quality_at_25pct_cost": 0.7680613764902808,
+      "quality_at_50pct_cost": 0.8137834132967786,
+      "quality_at_75pct_cost": 0.8393488690884168,
+      "cost_share_for_95pct_quality": 0.3947251707304897,
+      "cost_share_for_98pct_quality": 0.5989617006046837,
+      "cost_share_for_100pct_quality": 0.8545472198292892,
+      "gain_low": 0.3236819180261978,
+      "gain_high": 0.38401094221660215
+    },
+    "+ agreement with claude-instant-v1": {
+      "gain_captured": 0.3182930868649984,
+      "quality_at_25pct_cost": 0.7600720430083521,
+      "quality_at_50pct_cost": 0.809876627827279,
+      "quality_at_75pct_cost": 0.8415078821110349,
+      "cost_share_for_95pct_quality": 0.4318205509153488,
+      "cost_share_for_98pct_quality": 0.6034025077926343,
+      "cost_share_for_100pct_quality": 0.7557902376701569,
+      "gain_low": 0.2899381448734849,
+      "gain_high": 0.34438207388906156
+    },
+    "+ agreement with gpt-3.5-turbo-1106": {
+      "gain_captured": 0.3265714979382204,
+      "quality_at_25pct_cost": 0.7622451125956877,
+      "quality_at_50pct_cost": 0.8136806031528444,
+      "quality_at_75pct_cost": 0.8395202193283071,
+      "cost_share_for_95pct_quality": 0.41518915814574825,
+      "cost_share_for_98pct_quality": 0.591115014711329,
+      "cost_share_for_100pct_quality": 0.9587917067222668,
+      "gain_low": 0.29602698625242996,
+      "gain_high": 0.35299645833284327
+    },
+    "answer check, no embedding": {
+      "gain_captured": 0.4173105974753608,
+      "quality_at_25pct_cost": 0.7726556325832292,
+      "quality_at_50pct_cost": 0.8246401644962302,
+      "quality_at_75pct_cost": 0.8445305003427004,
+      "cost_share_for_95pct_quality": 0.33626521176407015,
+      "cost_share_for_98pct_quality": 0.5198147412928505,
+      "cost_share_for_100pct_quality": 0.7091351902484915,
+      "gain_low": 0.3899435293805678,
+      "gain_high": 0.446202172094146
+    }
+  },
+  "agreement_rule_test": {
+    "mistralai/mistral-7b-chat": {
+      "gain_captured": 0.02160145665423315,
+      "quality_at_25pct_cost": 0.7158533241946539,
+      "quality_at_50pct_cost": 0.7621727210418094,
+      "quality_at_75pct_cost": 0.8038245373543523,
+      "cost_share_for_95pct_quality": 0.7086857352127208,
+      "cost_share_for_98pct_quality": 0.9322084639041814,
+      "cost_share_for_100pct_quality": 1.0674944296706907
+    },
+    "WizardLM/WizardLM-13B-V1.2": {
+      "gain_captured": 0.025597245080754803,
+      "quality_at_25pct_cost": 0.7143522960932145,
+      "quality_at_50pct_cost": 0.7626730637422893,
+      "quality_at_75pct_cost": 0.8037358649651329,
+      "cost_share_for_95pct_quality": 0.7203364628721017,
+      "cost_share_for_98pct_quality": 0.9137839910774882,
+      "cost_share_for_100pct_quality": 1.0785242435214004
+    },
+    "mistralai/mixtral-8x7b-chat": {
+      "gain_captured": 0.05788320568118218,
+      "quality_at_25pct_cost": 0.716435915010281,
+      "quality_at_50pct_cost": 0.7695887594242632,
+      "quality_at_75pct_cost": 0.8092597669636737,
+      "cost_share_for_95pct_quality": 0.6611317361033076,
+      "cost_share_for_98pct_quality": 0.9003541788914268,
+      "cost_share_for_100pct_quality": 1.0934666966303372
+    },
+    "claude-instant-v1": {
+      "gain_captured": 0.09648016430078146,
+      "quality_at_25pct_cost": 0.7153461274845785,
+      "quality_at_50pct_cost": 0.7840745255654558,
+      "quality_at_75pct_cost": 0.8154626456477039,
+      "cost_share_for_95pct_quality": 0.5809780308043161,
+      "cost_share_for_98pct_quality": 0.873918673608249,
+      "cost_share_for_100pct_quality": 1.1260712719161352
+    },
+    "gpt-3.5-turbo-1106": {
+      "gain_captured": 0.14895947708782958,
+      "quality_at_25pct_cost": 0.7188493369490715,
+      "quality_at_50pct_cost": 0.7941466758053461,
+      "quality_at_75pct_cost": 0.8227621658670322,
+      "cost_share_for_95pct_quality": 0.5198189611762402,
+      "cost_share_for_98pct_quality": 0.7858426574445155,
+      "cost_share_for_100pct_quality": 1.1240787961263632
+    }
+  },
+  "when_answers_agree": {
+    "mistralai/mistral-7b-chat": {
+      "share": 0.2856751199451679,
+      "cheap_quality_if_same": 0.7749520153550864,
+      "cheap_quality_if_different": 0.6416618691230089
+    },
+    "WizardLM/WizardLM-13B-V1.2": {
+      "share": 0.4327621658670322,
+      "cheap_quality_if_same": 0.7917326575863162,
+      "cheap_quality_if_different": 0.594296761720638
+    },
+    "mistralai/mixtral-8x7b-chat": {
+      "share": 0.5263879369431117,
+      "cheap_quality_if_same": 0.8231770833333333,
+      "cheap_quality_if_different": 0.5203183791606367
+    },
+    "claude-instant-v1": {
+      "share": 0.5919122686771762,
+      "cheap_quality_if_same": 0.8204261232051876,
+      "cheap_quality_if_different": 0.475680214981525
+    },
+    "gpt-3.5-turbo-1106": {
+      "share": 0.5824537354352296,
+      "cheap_quality_if_same": 0.8486702753589079,
+      "cheap_quality_if_different": 0.44409061063690086
+    }
+  }
+}

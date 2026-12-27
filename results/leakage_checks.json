@@ -1,0 +1,203 @@
+{
+ "as reported": {
+  "test_prompts": 7295,
+  "cost_share": 0.3883,
+  "quality_kept": 0.9629,
+  "random_mix_keeps": 0.875,
+  "gain_captured": 0.4173,
+  "gain_captured_question_only": 0.3082
+ },
+ "same router, without test prompts that have a near-twin": {
+  "test_prompts": 6936,
+  "cost_share": 0.387,
+  "quality_kept": 0.9622,
+  "random_mix_keeps": 0.8767,
+  "gain_captured": 0.4129,
+  "gain_captured_question_only": 0.2968
+ },
+ "split again, near-twins kept together": {
+  "test_prompts": 7302,
+  "cost_share": 0.3971,
+  "quality_kept": 0.9547,
+  "random_mix_keeps": 0.8719,
+  "gain_captured": 0.4106,
+  "gain_captured_question_only": 0.2894
+ },
+ "near_duplicates": {
+  "alike_from": 0.8,
+  "pairs": 2528,
+  "pairs_in_different_splits": 1431,
+  "exact_repeats_among_them": 16,
+  "prompts_with_a_near_twin": 2443,
+  "test_prompts_with_a_near_twin_in_training": 359,
+  "share_of_test_by_family": {
+   "arc-challenge": 0.0034,
+   "chinese": 0.4841,
+   "gsm8k": 0.0067,
+   "hellaswag": 0.0005,
+   "mbpp": 0.0235,
+   "mmlu": 0.0606,
+   "other": 0.2,
+   "winogrande": 0.2323
+  },
+  "largest_group": 32
+ },
+ "ten random splits": {
+  "cost_share": {
+   "mean": 0.3969,
+   "sd": 0.0084,
+   "low": 0.3866,
+   "high": 0.4135
+  },
+  "quality_kept": {
+   "mean": 0.9574,
+   "sd": 0.0028,
+   "low": 0.9516,
+   "high": 0.9598
+  },
+  "random_mix_keeps": {
+   "mean": 0.8746,
+   "sd": 0.0046,
+   "low": 0.8648,
+   "high": 0.8797
+  },
+  "gain_captured": {
+   "mean": 0.4014,
+   "sd": 0.0108,
+   "low": 0.3814,
+   "high": 0.4241
+  },
+  "gain_captured_question_only": {
+   "mean": 0.2919,
+   "sd": 0.0167,
+   "low": 0.2705,
+   "high": 0.3236
+  }
+ },
+ "leaks on purpose": {
+  "limits chosen on the test prompts": {
+   "test_prompts": 7295,
+   "cost_share": 0.3999,
+   "quality_kept": 0.9641,
+   "random_mix_keeps": 0.8774,
+   "gain_captured": 0.4173,
+   "gain_captured_question_only": 0.3082
+  },
+  "ranked by the true bill, known only afterwards": {
+   "test_prompts": 7295,
+   "cost_share": 0.3877,
+   "quality_kept": 0.9646,
+   "random_mix_keeps": 0.8749,
+   "gain_captured": 0.4366,
+   "gain_captured_question_only": 0.3321
+  },
+  "trained on the test prompts too": {
+   "test_prompts": 7295,
+   "cost_share": 0.3884,
+   "quality_kept": 0.9735,
+   "random_mix_keeps": 0.875,
+   "gain_captured": 0.5049,
+   "gain_captured_question_only": 0.4378
+  }
+ },
+ "learning curve": {
+  "250": {
+   "test_prompts": 7295,
+   "cost_share": 0.3972,
+   "quality_kept": 0.9355,
+   "random_mix_keeps": 0.8768,
+   "gain_captured": 0.2472,
+   "gain_captured_question_only": 0.2543
+  },
+  "500": {
+   "test_prompts": 7295,
+   "cost_share": 0.3961,
+   "quality_kept": 0.9399,
+   "random_mix_keeps": 0.8766,
+   "gain_captured": 0.2682,
+   "gain_captured_question_only": 0.1979
+  },
+  "1000": {
+   "test_prompts": 7295,
+   "cost_share": 0.4001,
+   "quality_kept": 0.9383,
+   "random_mix_keeps": 0.8774,
+   "gain_captured": 0.2595,
+   "gain_captured_question_only": 0.1774
+  },
+  "2500": {
+   "test_prompts": 7295,
+   "cost_share": 0.3999,
+   "quality_kept": 0.9425,
+   "random_mix_keeps": 0.8774,
+   "gain_captured": 0.2825,
+   "gain_captured_question_only": 0.1796
+  },
+  "5000": {
+   "test_prompts": 7295,
+   "cost_share": 0.396,
+   "quality_kept": 0.948,
+   "random_mix_keeps": 0.8766,
+   "gain_captured": 0.3383,
+   "gain_captured_question_only": 0.2216
+  },
+  "10000": {
+   "test_prompts": 7295,
+   "cost_share": 0.3858,
+   "quality_kept": 0.9535,
+   "random_mix_keeps": 0.8745,
+   "gain_captured": 0.3767,
+   "gain_captured_question_only": 0.2606
+  },
+  "21897": {
+   "test_prompts": 7295,
+   "cost_share": 0.3883,
+   "quality_kept": 0.9629,
+   "random_mix_keeps": 0.875,
+   "gain_captured": 0.4173,
+   "gain_captured_question_only": 0.3082
+  }
+ },
+ "calibration of the predicted gain, tenths of the test prompts": [
+  [
+   -0.073,
+   -0.078
+  ],
+  [
+   0.011,
+   0.012
+  ],
+  [
+   0.065,
+   0.069
+  ],
+  [
+   0.1,
+   0.102
+  ],
+  [
+   0.136,
+   0.144
+  ],
+  [
+   0.173,
+   0.169
+  ],
+  [
+   0.205,
+   0.199
+  ],
+  [
+   0.239,
+   0.251
+  ],
+  [
+   0.284,
+   0.274
+  ],
+  [
+   0.532,
+   0.482
+  ]
+ ]
+}

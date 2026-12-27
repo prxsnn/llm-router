@@ -1,0 +1,85 @@
+{
+  "overall": {
+    "useful": 0.15462645647703907,
+    "missed": 0.05675119945167923,
+    "wasted": 0.4068540095956134,
+    "harmful": 0.023166552433173407
+  },
+  "missed_where_answers_agree": 0.15458937198067632,
+  "mean_strong_cost_missed_usd": 0.006987922705314009,
+  "mean_strong_cost_useful_usd": 0.0027037056737588654,
+  "by_family": {
+    "arc-challenge": {
+      "prompts": 294,
+      "sent_to_strong": 0.8333,
+      "useful": 0.102,
+      "missed": 0.017,
+      "wasted": 0.7211,
+      "harmful": 0.0102,
+      "cost_share": 0.0281
+    },
+    "chinese": {
+      "prompts": 157,
+      "sent_to_strong": 0.7389,
+      "useful": 0.3694,
+      "missed": 0.0637,
+      "wasted": 0.3631,
+      "harmful": 0.0064,
+      "cost_share": 0.022
+    },
+    "gsm8k": {
+      "prompts": 1490,
+      "sent_to_strong": 0.1463,
+      "useful": 0.1054,
+      "missed": 0.1564,
+      "wasted": 0.0403,
+      "harmful": 0.0007,
+      "cost_share": 0.2396
+    },
+    "hellaswag": {
+      "prompts": 2009,
+      "sent_to_strong": 0.5525,
+      "useful": 0.1478,
+      "missed": 0.0234,
+      "wasted": 0.3803,
+      "harmful": 0.0244,
+      "cost_share": 0.2548
+    },
+    "mbpp": {
+      "prompts": 85,
+      "sent_to_strong": 0.6118,
+      "useful": 0.2824,
+      "missed": 0.1176,
+      "wasted": 0.3294,
+      "harmful": 0.0,
+      "cost_share": 0.0617
+    },
+    "mmlu": {
+      "prompts": 2806,
+      "sent_to_strong": 0.8004,
+      "useful": 0.1732,
+      "missed": 0.0274,
+      "wasted": 0.5955,
+      "harmful": 0.0317,
+      "cost_share": 0.3361
+    },
+    "other": {
+      "prompts": 200,
+      "sent_to_strong": 0.12,
+      "useful": 0.055,
+      "missed": 0.16,
+      "wasted": 0.065,
+      "harmful": 0.0,
+      "cost_share": 0.0403
+    },
+    "winogrande": {
+      "prompts": 254,
+      "sent_to_strong": 1.0,
+      "useful": 0.2559,
+      "missed": 0.0,
+      "wasted": 0.6417,
+      "harmful": 0.1024,
+      "cost_share": 0.0174
+    }
+  }
+}

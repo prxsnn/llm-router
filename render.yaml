@@ -1,0 +1,16 @@
+# Render reads this file and creates the service. Secrets are typed into Render, not stored here.
+services:
+  - type: web
+    name: llm-router
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PROVIDER_API_KEY
+        sync: false
+      - key: GATEWAY_KEY
+        generateValue: true
+      - key: OPEN_REQUESTS_PER_DAY
+        value: "30"
+      - key: MONTHLY_BUDGET_USD
+        value: "1"

@@ -1,0 +1,98 @@
+{
+  "prompts": 36497,
+  "tasks": 86,
+  "repeated_prompts": 16,
+  "missing_values": 0,
+  "split_sizes": {
+    "train": 21897,
+    "valid": 7305,
+    "test": 7295
+  },
+  "groups_in_more_than_one_split": 0,
+  "family_sizes": {
+    "mmlu": 14042,
+    "hellaswag": 10042,
+    "gsm8k": 7450,
+    "arc-challenge": 1470,
+    "winogrande": 1267,
+    "other": 1014,
+    "chinese": 785,
+    "mbpp": 427
+  },
+  "maths_regrade": {
+    "gpt-4-1106-preview": {
+      "recorded_mean": 0.6588,
+      "repaired_mean": 0.9562,
+      "correct_but_recorded_below_1": 7122
+    },
+    "zero-one-ai/Yi-34B-Chat": {
+      "recorded_mean": 0.5481,
+      "repaired_mean": 0.6824,
+      "correct_but_recorded_below_1": 5081
+    },
+    "mistralai/mixtral-8x7b-chat": {
+      "recorded_mean": 0.519,
+      "repaired_mean": 0.6295,
+      "correct_but_recorded_below_1": 4686
+    },
+    "mistralai/mistral-7b-chat": {
+      "recorded_mean": 0.4115,
+      "repaired_mean": 0.4056,
+      "correct_but_recorded_below_1": 3021
+    },
+    "WizardLM/WizardLM-13B-V1.2": {
+      "recorded_mean": 0.5063,
+      "repaired_mean": 0.5911,
+      "correct_but_recorded_below_1": 4401
+    },
+    "gpt-3.5-turbo-1106": {
+      "recorded_mean": 0.6048,
+      "repaired_mean": 0.8252,
+      "correct_but_recorded_below_1": 6144
+    },
+    "claude-instant-v1": {
+      "recorded_mean": 0.6272,
+      "repaired_mean": 0.8044,
+      "correct_but_recorded_below_1": 5989
+    }
+  },
+  "models": {
+    "gpt-4-1106-preview": {
+      "quality_recorded": 0.7814,
+      "quality_repaired": 0.8421,
+      "usd_per_1000_prompts": 3.2928
+    },
+    "zero-one-ai/Yi-34B-Chat": {
+      "quality_recorded": 0.6475,
+      "quality_repaired": 0.6749,
+      "usd_per_1000_prompts": 0.1855
+    },
+    "mistralai/mixtral-8x7b-chat": {
+      "quality_recorded": 0.5471,
+      "quality_repaired": 0.5697,
+      "usd_per_1000_prompts": 0.1346
+    },
+    "mistralai/mistral-7b-chat": {
+      "quality_recorded": 0.3061,
+      "quality_repaired": 0.3049,
+      "usd_per_1000_prompts": 0.0457
+    },
+    "WizardLM/WizardLM-13B-V1.2": {
+      "quality_recorded": 0.4311,
+      "quality_repaired": 0.4484,
+      "usd_per_1000_prompts": 0.0729
+    },
+    "gpt-3.5-turbo-1106": {
+      "quality_recorded": 0.6193,
+      "quality_repaired": 0.6643,
+      "usd_per_1000_prompts": 0.2433
+    },
+    "claude-instant-v1": {
+      "quality_recorded": 0.5984,
+      "quality_repaired": 0.6346,
+      "usd_per_1000_prompts": 0.2329
+    }
+  },
+  "strong_better_share": 0.2172,
+  "cheap_better_share": 0.0493
+}

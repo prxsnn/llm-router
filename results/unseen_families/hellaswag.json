@@ -1,0 +1,103 @@
+{
+  "prompts": 2009,
+  "gain_from_strong": 0.09308113489298159,
+  "question, seen": {
+    "gain_captured": 0.30301587747863484,
+    "quality_at_25pct_cost": 0.8168242906918864,
+    "quality_at_50pct_cost": 0.8442010950721752,
+    "quality_at_75pct_cost": 0.8476854156296665,
+    "cost_share_for_95pct_quality": 0.20162699923401875,
+    "cost_share_for_98pct_quality": 0.30578568119584826,
+    "cost_share_for_100pct_quality": 0.4890805931538703,
+    "gain_low": 0.2501584787562873,
+    "gain_high": 0.3585404970463507
+  },
+  "question, unseen": {
+    "gain_captured": 0.13610452025127026,
+    "quality_at_25pct_cost": 0.7917793390640621,
+    "quality_at_50pct_cost": 0.8153310104529616,
+    "quality_at_75pct_cost": 0.8317570930811349,
+    "cost_share_for_95pct_quality": 0.3468191596222381,
+    "cost_share_for_98pct_quality": 0.6532804638085321,
+    "cost_share_for_100pct_quality": 0.9982776888464869,
+    "gain_low": 0.07636936438730585,
+    "gain_high": 0.1905606062991854
+  },
+  "question, no embedding, seen": {
+    "gain_captured": 0.26187280109483957,
+    "quality_at_25pct_cost": 0.8088601294176206,
+    "quality_at_50pct_cost": 0.841064139529706,
+    "quality_at_75pct_cost": 0.8450408785920566,
+    "cost_share_for_95pct_quality": 0.22359240623609658,
+    "cost_share_for_98pct_quality": 0.3792576861861931,
+    "cost_share_for_100pct_quality": 0.654349810339371,
+    "gain_low": 0.20149186713898784,
+    "gain_high": 0.31751970791781525
+  },
+  "question, no embedding, unseen": {
+    "gain_captured": 0.14946927147900102,
+    "quality_at_25pct_cost": 0.7924340467894474,
+    "quality_at_50pct_cost": 0.8222996515679442,
+    "quality_at_75pct_cost": 0.8322548531607764,
+    "cost_share_for_95pct_quality": 0.3234326968503037,
+    "cost_share_for_98pct_quality": 0.6039758555368513,
+    "cost_share_for_100pct_quality": 0.9924713674370811,
+    "gain_low": 0.08281300363286599,
+    "gain_high": 0.2040004498866945
+  },
+  "answer check, seen": {
+    "gain_captured": 0.36756590483525486,
+    "quality_at_25pct_cost": 0.8088601294176206,
+    "quality_at_50pct_cost": 0.8556495769039323,
+    "quality_at_75pct_cost": 0.8641114982578397,
+    "cost_share_for_95pct_quality": 0.23547607799248682,
+    "cost_share_for_98pct_quality": 0.311200434820499,
+    "cost_share_for_100pct_quality": 0.37673311286527444,
+    "gain_low": 0.31406277905435226,
+    "gain_high": 0.4224389695019724
+  },
+  "answer check, unseen": {
+    "gain_captured": -0.029952122668968312,
+    "quality_at_25pct_cost": 0.786460925833748,
+    "quality_at_50pct_cost": 0.7914385266301642,
+    "quality_at_75pct_cost": 0.8008959681433548,
+    "cost_share_for_95pct_quality": 0.7584761559666273,
+    "cost_share_for_98pct_quality": 0.9879196499419783,
+    "cost_share_for_100pct_quality": 1.09857183482325,
+    "gain_low": -0.09542490660127988,
+    "gain_high": 0.029573168601110318
+  },
+  "answer check, no embedding, seen": {
+    "gain_captured": 0.39141952067010766,
+    "quality_at_25pct_cost": 0.8003623053688123,
+    "quality_at_50pct_cost": 0.8631159780985564,
+    "quality_at_75pct_cost": 0.8690890990542558,
+    "cost_share_for_95pct_quality": 0.2581826062626994,
+    "cost_share_for_98pct_quality": 0.33459955692341553,
+    "cost_share_for_100pct_quality": 0.4096657202746528,
+    "gain_low": 0.3445903997918652,
+    "gain_high": 0.43502519518078886
+  },
+  "answer check, no embedding, unseen": {
+    "gain_captured": -0.14366235151448598,
+    "quality_at_25pct_cost": 0.7695370831259333,
+    "quality_at_50pct_cost": 0.7770034843205574,
+    "quality_at_75pct_cost": 0.7799900447984072,
+    "cost_share_for_95pct_quality": 0.8924403153824628,
+    "cost_share_for_98pct_quality": 1.0187790625673672,
+    "cost_share_for_100pct_quality": 1.098149857123856,
+    "gain_low": -0.20184360302545268,
+    "gain_high": -0.08968765998556627
+  },
+  "agreement rule, no training": {
+    "gain_captured": -0.21808603295951526,
+    "quality_at_25pct_cost": 0.7555998008959681,
+    "quality_at_50pct_cost": 0.7670482827277252,
+    "quality_at_75pct_cost": 0.7740169238427078,
+    "cost_share_for_95pct_quality": 0.8923485810999856,
+    "cost_share_for_98pct_quality": 1.0082915407231423,
+    "cost_share_for_100pct_quality": 1.0935906632847299,
+    "gain_low": -0.28656637624198356,
+    "gain_high": -0.17816481263465467
+  }
+}

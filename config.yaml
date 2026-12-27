@@ -1,0 +1,72 @@
+# Every experiment reads this file, so a result can always be traced to its settings.
+seed: 42
+
+data:
+  repo: withmartian/routerbench
+  file: routerbench_0shot.pkl
+  gsm8k_repo: openai/gsm8k
+  dir: data
+
+models:
+  strong: gpt-4-1106-preview
+  cheap: zero-one-ai/Yi-34B-Chat
+  # A second cheap model whose only job is to agree or disagree with the first.
+  # Chosen on validation data from five candidates (scripts/04_answer_check.py).
+  second_opinion: mistralai/mistral-7b-chat
+
+# A second benchmark with models of 2025 (scripts/16 and 17). MIT licence for its own part.
+recent:
+  repo: NPULH/LLMRouterBench
+  revision: b95870f9e60c589e82f7972c91ffa8de9ca89f85
+  file: bench-release.tar.gz
+  # Questions whose texts are more alike than this (cosine of letter groups) share a split.
+  twins_above: 0.6
+  plans: [0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7]
+
+split:
+  train: 0.6
+  valid: 0.2
+  test: 0.2
+
+embedding:
+  name: sentence-transformers/all-MiniLM-L6-v2
+  # MiniLM reads at most 256 tokens. The question usually sits at the end of a
+  # prompt, so the last characters are kept. Used by the experiments only: the final
+  # router works without it. See DECISIONS.md, entries 3 and 7.
+  keep: tail
+  max_chars: 1000
+  batch_size: 64
+
+lightgbm:
+  n_estimators: 400
+  learning_rate: 0.03
+  num_leaves: 31
+  min_child_samples: 60
+  feature_fraction: 0.3
+  bagging_fraction: 0.8
+  bagging_freq: 1
+  reg_lambda: 5.0
+
+evaluation:
+  bootstrap_samples: 500
+
+# Shares of the strong model's cost that the gateway can be asked to aim for.
+plans: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7]
+# How many times the strong model may cost as much as the cheap one. The gateway takes the plans of
+# the nearest gap below its own prices, and the main plans above the largest one.
+gaps: [2, 3, 5, 10, 15]
+
+gateway:
+  # Chosen on validation: the smallest plan that reaches GPT-5's quality (scripts/17).
+  default_plan: 0.25
+  # US dollars per million tokens: [input, output]. Groq's prices in December 2026, from
+  # https://www.morphllm.com/groq-pricing. A model that is not listed counts as free.
+  prices:
+    openai/gpt-oss-20b: [0.17, 0.36]
+    openai/gpt-oss-120b: [0.33, 0.71]
+    qwen/qwen3.8-27b: [0.80, 4.00]
+  timeout_seconds: 30
+  retries: 2
+  cache_entries: 2000
+  cache_seconds: 3600
+  requests_per_minute: 30

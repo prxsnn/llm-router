@@ -1,0 +1,296 @@
+{
+  "with embedding": {
+    "operating_points": [
+      {
+        "planned_cost_share": 0.2,
+        "actual_cost_share": 0.20588590500684587,
+        "cost_low": 0.19702918970740524,
+        "cost_high": 0.21486797013864958,
+        "quality": 0.7567032213845098,
+        "share_of_strong_quality": 0.8986008578800431,
+        "quality_low": 0.8886067389077841,
+        "quality_high": 0.9086015333911522,
+        "random_mix_quality": 0.7054578258643834,
+        "question_only_quality": 0.7573267987765321,
+        "always_check_quality": 0.7539976343998229,
+        "thresholds": {
+          "direct": 168.46327935426015,
+          "skip": 67.61347737354805,
+          "escalate": 91.58683340531942
+        },
+        "cost": 0.000678170390678547,
+        "share_direct": 0.1973954763536669,
+        "share_unchecked": 0.4996572995202193,
+        "share_escalated": 0.1986291980808773,
+        "share_strong": 0.3960246744345442
+      },
+      {
+        "planned_cost_share": 0.3,
+        "actual_cost_share": 0.30153170114569416,
+        "cost_low": 0.29024440279243524,
+        "cost_high": 0.31437371048994184,
+        "quality": 0.7853392734749829,
+        "share_of_strong_quality": 0.9326067669968501,
+        "quality_low": 0.9243081341745517,
+        "quality_high": 0.9416640968137086,
+        "random_mix_quality": 0.7219143254898467,
+        "question_only_quality": 0.7794442878608779,
+        "always_check_quality": 0.7833616671450805,
+        "thresholds": {
+          "direct": 129.70102087905298,
+          "skip": -Infinity,
+          "escalate": 80.31415552164482
+        },
+        "cost": 0.0009932193831391363,
+        "share_direct": 0.2981494174091844,
+        "share_unchecked": 0.0,
+        "share_escalated": 0.1860178204249486,
+        "share_strong": 0.48416723783413296
+      },
+      {
+        "planned_cost_share": 0.4,
+        "actual_cost_share": 0.37973098451460935,
+        "cost_low": 0.36602675411597346,
+        "cost_high": 0.39416131994399833,
+        "quality": 0.8031459904043865,
+        "share_of_strong_quality": 0.9537526147434905,
+        "quality_low": 0.9461459407519298,
+        "quality_high": 0.9608555615007177,
+        "random_mix_quality": 0.7353690357795063,
+        "question_only_quality": 0.7901028101439342,
+        "always_check_quality": 0.8012064367321907,
+        "thresholds": {
+          "direct": 97.28818068900375,
+          "skip": -Infinity,
+          "escalate": 58.84152736773429
+        },
+        "cost": 0.0012508010692254968,
+        "share_direct": 0.40068540095956134,
+        "share_unchecked": 0.0,
+        "share_escalated": 0.1662782727895819,
+        "share_strong": 0.5669636737491432
+      },
+      {
+        "planned_cost_share": 0.5,
+        "actual_cost_share": 0.4808716847489086,
+        "cost_low": 0.46495756329676463,
+        "cost_high": 0.4953093308063006,
+        "quality": 0.8174160383824538,
+        "share_of_strong_quality": 0.9706985943464566,
+        "quality_low": 0.964008087179468,
+        "quality_high": 0.9771643211421344,
+        "random_mix_quality": 0.7527709704459145,
+        "question_only_quality": 0.8015352981494174,
+        "always_check_quality": 0.8150856751199451,
+        "thresholds": {
+          "direct": 97.28818068900375,
+          "skip": -Infinity,
+          "escalate": 40.86145981506201
+        },
+        "cost": 0.0015839498012337218,
+        "share_direct": 0.40068540095956134,
+        "share_unchecked": 0.0,
+        "share_escalated": 0.23824537354352296,
+        "share_strong": 0.6389307745030843
+      },
+      {
+        "planned_cost_share": 0.6,
+        "actual_cost_share": 0.6021105159993507,
+        "cost_low": 0.5848233836576161,
+        "cost_high": 0.6177317436488562,
+        "quality": 0.830267306374229,
+        "share_of_strong_quality": 0.9859597431243438,
+        "quality_low": 0.980500088651295,
+        "quality_high": 0.9916447737081587,
+        "random_mix_quality": 0.7736309231213895,
+        "question_only_quality": 0.8178478409869774,
+        "always_check_quality": 0.8294268207460802,
+        "thresholds": {
+          "direct": 97.28818068900375,
+          "skip": -Infinity,
+          "escalate": 30.75889614674492
+        },
+        "cost": 0.0019833000411240576,
+        "share_direct": 0.40068540095956134,
+        "share_unchecked": 0.0,
+        "share_escalated": 0.3015764222069911,
+        "share_strong": 0.7022618231665524
+      },
+      {
+        "planned_cost_share": 0.7,
+        "actual_cost_share": 0.6929499565110636,
+        "cost_low": 0.6762285319670425,
+        "cost_high": 0.7087594229661125,
+        "quality": 0.8383550376970528,
+        "share_of_strong_quality": 0.9955640927552274,
+        "quality_low": 0.990404006191585,
+        "quality_high": 1.0006928413944347,
+        "random_mix_quality": 0.7892604570800817,
+        "question_only_quality": 0.8260018428494748,
+        "always_check_quality": 0.8377525656903431,
+        "thresholds": {
+          "direct": 97.28818068900375,
+          "skip": -Infinity,
+          "escalate": 25.489667801058758
+        },
+        "cost": 0.0022825173132282385,
+        "share_direct": 0.40068540095956134,
+        "share_unchecked": 0.0,
+        "share_escalated": 0.34653872515421524,
+        "share_strong": 0.7472241261137765
+      }
+    ],
+    "answer_check_minus_question_only": {
+      "difference": 0.05576469601596584,
+      "low": 0.038574193527766844,
+      "high": 0.07427302025537819
+    }
+  },
+  "no embedding": {
+    "operating_points": [
+      {
+        "planned_cost_share": 0.2,
+        "actual_cost_share": 0.20047211089886846,
+        "cost_low": 0.19218882450624017,
+        "cost_high": 0.20881679945119905,
+        "quality": 0.7596435915010281,
+        "share_of_strong_quality": 0.9020926087204238,
+        "quality_low": 0.8924809700431383,
+        "quality_high": 0.9121974015998944,
+        "random_mix_quality": 0.704526346339858,
+        "question_only_quality": 0.757697052775874,
+        "always_check_quality": 0.7569631660447288,
+        "thresholds": {
+          "direct": 131.9087801340355,
+          "skip": 70.86533512990137,
+          "escalate": 89.2103058565924
+        },
+        "cost": 0.0006603378204249487,
+        "share_direct": 0.2937628512679918,
+        "share_unchecked": 0.5036326250856751,
+        "share_escalated": 0.11473612063056889,
+        "share_strong": 0.40849897189856066
+      },
+      {
+        "planned_cost_share": 0.3,
+        "actual_cost_share": 0.2923112892284771,
+        "cost_low": 0.2806450729100942,
+        "cost_high": 0.30401004399409903,
+        "quality": 0.786401644962303,
+        "share_of_strong_quality": 0.9338683552958221,
+        "quality_low": 0.9254684093461948,
+        "quality_high": 0.943135214628079,
+        "random_mix_quality": 0.7203278918838989,
+        "question_only_quality": 0.7760932145305004,
+        "always_check_quality": 0.7859786191027166,
+        "thresholds": {
+          "direct": 131.9087801340355,
+          "skip": 12.756214006639137,
+          "escalate": 89.02139361633542
+        },
+        "cost": 0.0009628481425633995,
+        "share_direct": 0.2937628512679918,
+        "share_unchecked": 0.09225496915695681,
+        "share_escalated": 0.17971213159698424,
+        "share_strong": 0.473474982864976
+      },
+      {
+        "planned_cost_share": 0.4,
+        "actual_cost_share": 0.3882756074925819,
+        "cost_low": 0.3742985837067437,
+        "cost_high": 0.40178466922736333,
+        "quality": 0.8108567511994517,
+        "share_of_strong_quality": 0.9629093040102228,
+        "quality_low": 0.9556467200695729,
+        "quality_high": 0.9704038371136867,
+        "random_mix_quality": 0.7368391953736886,
+        "question_only_quality": 0.7912925342805815,
+        "always_check_quality": 0.8103358464701851,
+        "thresholds": {
+          "direct": 102.895284847984,
+          "skip": -Infinity,
+          "escalate": 63.426680075407766
+        },
+        "cost": 0.001278946319396847,
+        "share_direct": 0.3967100753941056,
+        "share_unchecked": 0.0,
+        "share_escalated": 0.18793694311172035,
+        "share_strong": 0.5846470185058259
+      },
+      {
+        "planned_cost_share": 0.5,
+        "actual_cost_share": 0.4839978359572352,
+        "cost_low": 0.46861128270577956,
+        "cost_high": 0.49990689238532077,
+        "quality": 0.8224194653872515,
+        "share_of_strong_quality": 0.9766402682706472,
+        "quality_low": 0.9706649155299669,
+        "quality_high": 0.983531825618359,
+        "random_mix_quality": 0.7533088456925618,
+        "question_only_quality": 0.8014667580534613,
+        "always_check_quality": 0.8224468814256339,
+        "thresholds": {
+          "direct": 70.86533512990137,
+          "skip": -Infinity,
+          "escalate": 45.32146384218513
+        },
+        "cost": 0.0015942470733379028,
+        "share_direct": 0.49650445510623714,
+        "share_unchecked": 0.0,
+        "share_escalated": 0.16559287183002055,
+        "share_strong": 0.6620973269362577
+      },
+      {
+        "planned_cost_share": 0.6,
+        "actual_cost_share": 0.589181966865176,
+        "cost_low": 0.5726430641890443,
+        "cost_high": 0.603839651687429,
+        "quality": 0.8333995887594242,
+        "share_of_strong_quality": 0.989679393786474,
+        "quality_low": 0.9842779130643451,
+        "quality_high": 0.9955071459401384,
+        "random_mix_quality": 0.7714064796793016,
+        "question_only_quality": 0.8101028101439343,
+        "always_check_quality": 0.8326045236463331,
+        "thresholds": {
+          "direct": 70.86533512990137,
+          "skip": -Infinity,
+          "escalate": 31.14525119810386
+        },
+        "cost": 0.0019407145167923236,
+        "share_direct": 0.49650445510623714,
+        "share_unchecked": 0.0,
+        "share_escalated": 0.21439342015078822,
+        "share_strong": 0.7108978752570254
+      },
+      {
+        "planned_cost_share": 0.7,
+        "actual_cost_share": 0.6835729344836052,
+        "cost_low": 0.6667162953619346,
+        "cost_high": 0.6994629276035483,
+        "quality": 0.8405277587388622,
+        "share_of_strong_quality": 0.9981442443086088,
+        "quality_low": 0.9933688730275833,
+        "quality_high": 1.003076430430717,
+        "random_mix_quality": 0.7876470776560784,
+        "question_only_quality": 0.8203975325565456,
+        "always_check_quality": 0.8398697738176832,
+        "thresholds": {
+          "direct": 70.86533512990137,
+          "skip": -Infinity,
+          "escalate": 23.85833789215524
+        },
+        "cost": 0.0022516302124742974,
+        "share_direct": 0.49650445510623714,
+        "share_unchecked": 0.0,
+        "share_escalated": 0.25579163810829336,
+        "share_strong": 0.7522960932145305
+      }
+    ],
+    "answer_check_minus_question_only": {
+      "difference": 0.1090752847390114,
+      "low": 0.0892306216877001,
+      "high": 0.13527500386699892
+    }
+  }
+}

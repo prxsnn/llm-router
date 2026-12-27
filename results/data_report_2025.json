@@ -1,0 +1,88 @@
+{
+  "questions": 11668,
+  "calls that failed, by model": {
+    "gpt-5": 37,
+    "gemini-2.5-pro": 195,
+    "claude-sonnet-4": 1,
+    "gpt-5-chat": 1,
+    "gemini-2.5-flash": 32,
+    "glm-4.6": 29,
+    "kimi-k2-0905": 2,
+    "deepseek-r1-0528": 0,
+    "deepseek-v3.1-terminus": 1,
+    "deepseek-v3-0324": 0,
+    "intern-s1": 0,
+    "qwen3-235b-a22b-2507": 152,
+    "openrouter": 34
+  },
+  "questions kept": 11263,
+  "kept by dataset": {
+    "simpleqa": 4291,
+    "mmlu-pro": 2946,
+    "hle": 1977,
+    "livecodebench": 959,
+    "arena-hard": 720,
+    "gpqa": 198,
+    "livemathbench": 116,
+    "aime": 56
+  },
+  "questions with a near-twin": 1238,
+  "largest group of near-twins": 69,
+  "groups in more than one split": 0,
+  "split sizes": {
+    "train": 6666,
+    "valid": 2300,
+    "test": 2297
+  },
+  "split sizes by dataset": {
+    "aime": {
+      "test": 11,
+      "train": 34,
+      "valid": 11
+    },
+    "arena-hard": {
+      "test": 145,
+      "train": 431,
+      "valid": 144
+    },
+    "gpqa": {
+      "test": 40,
+      "train": 119,
+      "valid": 39
+    },
+    "hle": {
+      "test": 396,
+      "train": 1191,
+      "valid": 390
+    },
+    "livecodebench": {
+      "test": 192,
+      "train": 577,
+      "valid": 190
+    },
+    "livemathbench": {
+      "test": 25,
+      "train": 68,
+      "valid": 23
+    },
+    "mmlu-pro": {
+      "test": 591,
+      "train": 1761,
+      "valid": 594
+    },
+    "simpleqa": {
+      "test": 897,
+      "train": 2485,
+      "valid": 909
+    }
+  },
+  "empty replies": {
+    "qwen3-235b-a22b-2507": 0,
+    "deepseek-v3.1-terminus": 0,
+    "deepseek-v3-0324": 0,
+    "kimi-k2-0905": 0,
+    "gpt-5-chat": 0,
+    "gemini-2.5-flash": 0,
+    "gpt-5": 0
+  }
+}

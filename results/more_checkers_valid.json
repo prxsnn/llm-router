@@ -1,0 +1,56 @@
+{
+  "one checker": {
+    "gain_captured": 0.4035037809462163,
+    "quality_at_25pct_cost": 0.770409061005381,
+    "quality_at_50pct_cost": 0.8181998631074606,
+    "quality_at_75pct_cost": 0.841006160164271,
+    "cost_share_for_95pct_quality": 0.3584248884903349,
+    "cost_share_for_98pct_quality": 0.5406535983118527,
+    "cost_share_for_100pct_quality": 0.7354963180142267
+  },
+  "two checkers": {
+    "gain_captured": 0.39221687170944725,
+    "quality_at_25pct_cost": 0.7647016265082153,
+    "quality_at_50pct_cost": 0.8173237508555784,
+    "quality_at_75pct_cost": 0.8461759230814841,
+    "cost_share_for_95pct_quality": 0.37876002586890806,
+    "cost_share_for_98pct_quality": 0.5488176808656742,
+    "cost_share_for_100pct_quality": 0.6781893097401761
+  },
+  "two checkers, if they were free": {
+    "gain_captured": 0.4481448466100494,
+    "quality_at_25pct_cost": 0.7748679069212953,
+    "quality_at_50pct_cost": 0.8218412046543463,
+    "quality_at_75pct_cost": 0.8478028747433265,
+    "cost_share_for_95pct_quality": 0.34258644082487083,
+    "cost_share_for_98pct_quality": 0.5126440958216371,
+    "cost_share_for_100pct_quality": 0.642015724696139
+  },
+  "one checker, more trees": {
+    "gain_captured": 0.3889027669423389,
+    "quality_at_25pct_cost": 0.7678644763860369,
+    "quality_at_50pct_cost": 0.8173282251415596,
+    "quality_at_75pct_cost": 0.8397854160902136,
+    "cost_share_for_95pct_quality": 0.3738470584117284,
+    "cost_share_for_98pct_quality": 0.5687493666117717,
+    "cost_share_for_100pct_quality": 0.7539895874309085
+  },
+  "one checker, smaller trees": {
+    "gain_captured": 0.39517312749105354,
+    "quality_at_25pct_cost": 0.767761605065024,
+    "quality_at_50pct_cost": 0.8177207392197124,
+    "quality_at_75pct_cost": 0.8408350444900752,
+    "cost_share_for_95pct_quality": 0.3657701084093953,
+    "cost_share_for_98pct_quality": 0.5505886260142547,
+    "cost_share_for_100pct_quality": 0.7426486045457277
+  },
+  "one checker, no embedding": {
+    "gain_captured": 0.4022755428429899,
+    "quality_at_25pct_cost": 0.7659895114709055,
+    "quality_at_50pct_cost": 0.8212951642035358,
+    "quality_at_75pct_cost": 0.8417796030116358,
+    "cost_share_for_95pct_quality": 0.36984254468720623,
+    "cost_share_for_98pct_quality": 0.518628356124198,
+    "cost_share_for_100pct_quality": 0.7334086370818803
+  }
+}

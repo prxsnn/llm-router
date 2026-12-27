@@ -1,0 +1,158 @@
+{
+  "models on training and validation questions": {
+    "gpt-5": {
+      "quality": 0.6132612090118225,
+      "dollars per 1,000 questions": 28.543281981931745
+    },
+    "gemini-2.5-pro": {
+      "quality": 0.6222953379433415,
+      "dollars per 1,000 questions": 54.5994473566808
+    },
+    "claude-sonnet-4": {
+      "quality": 0.39331920588891367,
+      "dollars per 1,000 questions": 7.449685590006692
+    },
+    "gpt-5-chat": {
+      "quality": 0.5034017399063128,
+      "dollars per 1,000 questions": 4.115620259870622
+    },
+    "gemini-2.5-flash": {
+      "quality": 0.45706000446129824,
+      "dollars per 1,000 questions": 7.651332455944679
+    },
+    "glm-4.6": {
+      "quality": 0.4627481597144769,
+      "dollars per 1,000 questions": 13.824735712692396
+    },
+    "kimi-k2-0905": {
+      "quality": 0.466205665848762,
+      "dollars per 1,000 questions": 1.1165273254517065
+    },
+    "deepseek-r1-0528": {
+      "quality": 0.49336381887129155,
+      "dollars per 1,000 questions": 11.795394585099263
+    },
+    "deepseek-v3.1-terminus": {
+      "quality": 0.46085210796341736,
+      "dollars per 1,000 questions": 0.7716050078072718
+    },
+    "deepseek-v3-0324": {
+      "quality": 0.44027436984162394,
+      "dollars per 1,000 questions": 0.5550107383448585
+    },
+    "intern-s1": {
+      "quality": 0.3982266339504796,
+      "dollars per 1,000 questions": 2.542044017399063
+    },
+    "qwen3-235b-a22b-2507": {
+      "quality": 0.5669194735668079,
+      "dollars per 1,000 questions": 0.6982780548739683
+    },
+    "openrouter": {
+      "quality": 0.5250390363595806,
+      "dollars per 1,000 questions": 21.21201545081418
+    }
+  },
+  "rank correlation of the predicted and the real bill": {
+    "ridge, question": 0.5673012726621877,
+    "trees, question": 0.6462726881485344,
+    "trees, question and cheap answer": 0.7601238949751804
+  },
+  "question only": {
+    "ridge, question": {
+      "gain_captured": 0.10225934069249697,
+      "quality_at_25pct_cost": 0.5826056563882891,
+      "quality_at_50pct_cost": 0.5930434782608696,
+      "quality_at_75pct_cost": 0.6082043181135598,
+      "cost_share_for_95pct_quality": 0.07938717291918575,
+      "cost_share_for_98pct_quality": 0.4675457610005704,
+      "cost_share_for_100pct_quality": 0.5873886504790248
+    },
+    "trees, question": {
+      "gain_captured": 0.10611761695820361,
+      "quality_at_25pct_cost": 0.582608695652174,
+      "quality_at_50pct_cost": 0.5960869565217392,
+      "quality_at_75pct_cost": 0.6074153676251288,
+      "cost_share_for_95pct_quality": 0.07697507136327947,
+      "cost_share_for_98pct_quality": 0.3599088784636866,
+      "cost_share_for_100pct_quality": 0.6533541213660189
+    },
+    "trees, with embedding": {
+      "gain_captured": 0.20450660283286357,
+      "quality_at_25pct_cost": 0.5899937764031825,
+      "quality_at_50pct_cost": 0.6128260869565217,
+      "quality_at_75pct_cost": 0.6262959782775838,
+      "cost_share_for_95pct_quality": 0.05999732185532074,
+      "cost_share_for_98pct_quality": 0.235160366481414,
+      "cost_share_for_100pct_quality": 0.343304425095863
+    }
+  },
+  "with answer check": {
+    "ridge, question": {
+      "gain_captured": 0.21451059093022187,
+      "quality_at_25pct_cost": 0.5949561816772734,
+      "quality_at_50pct_cost": 0.6096278822724582,
+      "quality_at_75pct_cost": 0.6241304347826088,
+      "cost_share_for_95pct_quality": 0.07967660069014737,
+      "cost_share_for_98pct_quality": 0.20229114675861942,
+      "cost_share_for_100pct_quality": 0.28747998576107897
+    },
+    "trees, question": {
+      "gain_captured": 0.220269311735162,
+      "quality_at_25pct_cost": 0.5969565217391305,
+      "quality_at_50pct_cost": 0.6134782608695653,
+      "quality_at_75pct_cost": 0.6210869565217392,
+      "cost_share_for_95pct_quality": 0.07254268239106378,
+      "cost_share_for_98pct_quality": 0.1846953499005045,
+      "cost_share_for_100pct_quality": 0.27440592914644857
+    },
+    "trees, question and cheap answer": {
+      "gain_captured": 0.23120340957368518,
+      "quality_at_25pct_cost": 0.6036956521739131,
+      "quality_at_50pct_cost": 0.6106521739130435,
+      "quality_at_75pct_cost": 0.6211031821066473,
+      "cost_share_for_95pct_quality": 0.06637865852109305,
+      "cost_share_for_98pct_quality": 0.14158837821537654,
+      "cost_share_for_100pct_quality": 0.20838577266097144
+    },
+    "trees, with embedding": {
+      "gain_captured": 0.2257001031085,
+      "quality_at_25pct_cost": 0.5965713632623943,
+      "quality_at_50pct_cost": 0.6102232268366835,
+      "quality_at_75pct_cost": 0.6274898910742406,
+      "cost_share_for_95pct_quality": 0.08363993789807202,
+      "cost_share_for_98pct_quality": 0.18641013512593926,
+      "cost_share_for_100pct_quality": 0.3296709235508518
+    }
+  },
+  "second opinion": {
+    "deepseek-v3.1-terminus": {
+      "gain_captured": 0.23120340957368518,
+      "quality_at_25pct_cost": 0.6036956521739131,
+      "quality_at_50pct_cost": 0.6106521739130435,
+      "quality_at_75pct_cost": 0.6211031821066473,
+      "cost_share_for_95pct_quality": 0.06637865852109305,
+      "cost_share_for_98pct_quality": 0.14158837821537654,
+      "cost_share_for_100pct_quality": 0.20838577266097144
+    },
+    "deepseek-v3-0324": {
+      "gain_captured": 0.208115444253003,
+      "quality_at_25pct_cost": 0.5991304347826087,
+      "quality_at_50pct_cost": 0.6061806622665096,
+      "quality_at_75pct_cost": 0.6204694222486948,
+      "cost_share_for_95pct_quality": 0.05910611855277941,
+      "cost_share_for_98pct_quality": 0.17198582615909352,
+      "cost_share_for_100pct_quality": 0.26263825148890446
+    },
+    "kimi-k2-0905": {
+      "gain_captured": 0.20211609899208252,
+      "quality_at_25pct_cost": 0.5956521739130435,
+      "quality_at_50pct_cost": 0.6068401559219223,
+      "quality_at_75pct_cost": 0.6189130434782609,
+      "cost_share_for_95pct_quality": 0.0769916762921005,
+      "cost_share_for_98pct_quality": 0.1576631509784785,
+      "cost_share_for_100pct_quality": 0.28745801559827266
+    }
+  },
+  "smallest budget that matches the strong model": 0.25
+}
