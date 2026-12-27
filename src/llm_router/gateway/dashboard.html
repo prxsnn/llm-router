@@ -27,6 +27,7 @@
   @media (prefers-color-scheme: dark) { .main { color:#0c1118; } }
   button:disabled { opacity:.6; } :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   #answer { white-space:pre-wrap; margin-top:16px; overflow-wrap:anywhere; } #answer:empty { display:none; }
+  #answer pre { white-space:pre-wrap; margin:12px 0; padding:12px; background:var(--page); border-radius:6px; } #answer .scroll { white-space:normal; margin:12px 0; }
   .scroll { overflow-x:auto; } table { width:100%; border-collapse:collapse; background:var(--card); font-size:14px; }
   th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
   td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
@@ -112,8 +113,45 @@ let data, plans, chosen;
 const plan = () => plans[+$("spend").value];
 const mark = right => make("span", { className: "mark " + (right ? "right" : "wrong"), textContent: right ? "✓ right" : "✗ wrong" });
 
-// The models write Markdown. Show it as plain text.
-const plain = text => text.trim().replace(/^#+ */gm, "").replace(/\*\*(.+?)\*\*/gs, "$1").replace(/(^|[^\w*])\*([^*\n]+)\*(?!\w)/g, "$1$2");
+// The models write Markdown and LaTeX. Show both as readable text. It is only ever set as text, never as HTML.
+const SIGNS = { times: "×", cdot: "·", div: "÷", pm: "±", le: "≤", leq: "≤", ge: "≥", geq: "≥", ne: "≠", neq: "≠", approx: "≈", equiv: "≡",
+  infty: "∞", sum: "∑", prod: "∏", int: "∫", partial: "∂", to: "→", rightarrow: "→", Rightarrow: "⇒", implies: "⇒", iff: "⇔", in: "∈", cup: "∪",
+  cap: "∩", subset: "⊂", forall: "∀", exists: "∃", circ: "°", angle: "∠", dots: "…", ldots: "…", cdots: "…", mid: "|", quad: "  ", qquad: "  ",
+  left: "", right: "", displaystyle: "", alpha: "α", beta: "β", gamma: "γ", delta: "δ", Delta: "Δ", epsilon: "ε", theta: "θ", lambda: "λ",
+  mu: "μ", pi: "π", rho: "ρ", sigma: "σ", Sigma: "Σ", tau: "τ", phi: "φ", omega: "ω", Omega: "Ω" };
+const RAISED = { "+": "⁺", "-": "⁻", n: "ⁿ", "°": "°" }, digits = (text, from) => text.replace(/\d/g, d => from[d]);
+const group = text => /^[\w.\u0001√]*$/.test(text.trim()) ? text.trim() : `(${text.trim()})`;
+const raise = text => /^[-+\dn°]+$/.test(text) ? digits(text, "⁰¹²³⁴⁵⁶⁷⁸⁹").replace(/[-+n]/g, c => RAISED[c]) : "^" + group(text);
+const lower = text => /^\d+$/.test(text) ? digits(text, "₀₁₂₃₄₅₆₇₈₉") : "_" + group(text);
+function formula(text) {
+  text = text.replace(/\\(?:begin|end)\{[^}]*\}(?:\{[lcr|]*\})?/g, "").replace(/\\\\/g, "\n").replace(/\\?&/g, "").replace(/\\[,;:! ]/g, " ").replace(/\\([%#_])/g, "$1")
+    .replace(/\\([{}])/g, (_, c) => c === "{" ? "\u0002" : "\u0003")
+    .replace(/\\([A-Za-z]+)(?=[^A-Za-z]|$) ?/g, (all, name) => name in SIGNS ? SIGNS[name] + (all.endsWith(" ") ? " " : "") : all);
+  for (let before; before !== text;) {
+    before = text;
+    text = text.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (_, a, b) => `${group(a)}/${group(b)}`)
+      .replace(/\\sqrt\s*\{([^{}]*)\}/g, (_, a) => "√" + group(a)).replace(/\\[A-Za-z]+\s*\{([^{}]*)\}/g, (all, a) => /^\\([dt]?frac|sqrt)/.test(all) ? all : a)
+      .replace(/\^(?:\{([^{}]*)\}|([\w°]))/g, (_, a, b) => raise(a ?? b)).replace(/_(?:\{([^{}]*)\}|(\w))/g, (_, a, b) => lower(a ?? b));
+  }
+  return text.replace(/[{}]/g, "").replace(/\u0002/g, "{").replace(/\u0003/g, "}").replace(/\\([A-Za-z]+)/g, "$1").trim();
+}
+const CODE = /(```[\s\S]*?(?:```|$)|`[^`\n]+`)/;
+const maths = text => text.replace(/\\\$/g, "\u0001")
+  .replace(/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$\$([\s\S]*?)\$\$|\$(?=\S)([^$\n]*[^$\s])\$(?!\d)/g, (_, a, b, c, d) => formula(a ?? b ?? c ?? d));
+const readable = text => text.trim().split(CODE).map((part, i) => i % 2 ? part : maths(part)).join("").replace(/\u0001/g, "$");
+const plain = text => readable(text).replace(/^#+ */gm, "").replace(/\*\*(.+?)\*\*/gs, "$1").replace(/(^|[^\w*])\*([^*\n]+)\*(?!\w)/g, "$1$2");
+
+// The live answer keeps its bold words, code and tables.
+const inline = text => text.split(/(\*\*[^\n]+?\*\*|`[^`\n]+`)/).map((part, i) =>
+  i % 2 ? make(part[0] === "`" ? "code" : "b", { textContent: part[0] === "`" ? part.slice(1, -1) : part.slice(2, -2) }) : plainEnd(part));
+const plainEnd = text => text.replace(/^#+ */gm, "").replace(/^(\s*)[-*] /gm, "$1• ").replace(/(^|[^\w*])\*([^*\n]+)\*(?!\w)/g, "$1$2");
+const cells = line => line.trim().replace(/^\||\|$/g, "").split("|").map(cell => cell.trim());
+function table(text) {
+  const [head, , ...rows] = text.trim().split("\n").map(cells), row = (tag, line) => make("tr", {}, ...line.map(cell => make(tag, {}, ...inline(cell))));
+  return make("div", { className: "scroll" }, make("table", {}, make("thead", {}, row("th", head)), make("tbody", {}, ...rows.map(line => row("td", line)))));
+}
+const rendered = text => readable(text).split(/\n*(```[\s\S]*?(?:```|$(?![\s\S]))|^\|.+\|[ \t]*\n\|[-:| \t]+\|[ \t]*(?:\n\|.+)*)\n*/m).flatMap((part, i) =>
+  !(i % 2) ? inline(part.replace(/\n{3,}/g, "\n\n")) : part[0] === "|" ? table(part) : make("pre", { textContent: part.replace(/^```.*\n?|\n?```$/g, "") }));
 
 function answerCard(title, answer) {
   const text = plain(answer.text), long = text.length > 320, final = /^[^\w\n]*(?:final )?answer(?: is)?: .+$/gim;
@@ -224,9 +262,9 @@ $("form").addEventListener("submit", async event => {
     const response = await fetch("/v1/chat/completions", { method: "POST", headers,
       body: JSON.stringify({ model: "auto-" + $("plan").value, messages: [{ role: "user", content: $("prompt").value }] }) });
     const reply = await response.json();
-    $("answer").textContent = response.ok
-      ? `${reply.choices[0].message.content}\n\n${LABELS[reply.router.action]}: ${reply.router.reason}. ${reply.model}, ${money(reply.router.cost_usd)}, ${wait(reply.router.latency_ms)}.`
-      : `The request failed: ${typeof reply.detail === "string" ? reply.detail : "check the question and try again"}.`;
+    $("answer").replaceChildren(...(response.ok ? rendered(reply.choices[0].message.content) : []), response.ok
+      ? `\n\n${LABELS[reply.router.action]}: ${reply.router.reason}. ${reply.model}, ${money(reply.router.cost_usd)}, ${wait(reply.router.latency_ms)}.`
+      : `The request failed: ${typeof reply.detail === "string" ? reply.detail : "check the question and try again"}.`);
     refresh();
   } catch { $("answer").textContent = "The gateway did not respond. Try again in a moment."; }
   $("send").disabled = false;
