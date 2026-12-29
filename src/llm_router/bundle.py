@@ -14,7 +14,7 @@ from pathlib import Path
 import lightgbm as lgb
 import numpy as np
 
-from .answers import agreement, asked_answer
+from .answers import agreement, asked_answer, has_options
 from .features import QUESTION_NAMES, answer_features, question_features
 from .kinds import Kinds
 from .models import CostModel
@@ -110,21 +110,38 @@ class Router:
             return Decision("cheap", score, "the strong model is unlikely to be worth its price")
         return Decision("check", score, "worth checking the cheap answer first")
 
+    def asks_second(self, prompt: str) -> bool:
+        """Whether a second cheap model is worth asking. For models of 2025 only on multiple choice:
+        two free texts can't be compared well enough to pay for the second one."""
+        return self.info.get("second_opinion") != "multiple choice" or has_options(prompt)
+
     def after(self, prompt: str, cheap_reply: str, second_reply: str | None, plan: str) -> Decision:
-        """Decide again once the cheap answer, and usually a second opinion, are available."""
+        """Decide again once the cheap answer, and a second opinion if one was asked, are there."""
         replies = [cheap_reply, second_reply or ""]
         if self.price_models:
             replies = [asked_answer(reply) for reply in replies]
-        # A missing second opinion counts as disagreement, so a failure leans towards quality.
-        agree = agreement(prompt, *replies) if second_reply else 0.0
+        # An opinion that was asked for and is missing counts as disagreement, so a failure leans
+        # towards quality. One that is never asked for is an empty value for the trees.
+        asked = self.asks_second(prompt)
+        agree = math.nan if not asked else agreement(prompt, *replies) if second_reply else 0.0
         known = question_features(prompt) + answer_features(prompt, cheap_reply)
         x = np.array([[*known, agree]], dtype=np.float32)
         score = float(self.check_model.predict(x)[0])
         score /= self.expected_cost(x[:, :-1], answered=True)
-        seen = f"(the two cheap answers agree {agree:.0%})"
-        if score >= self.plans[plan].escalate:
-            return Decision("strong", score, f"the strong model is worth its price here {seen}")
-        return Decision("cheap", score, f"the cheap answer is good enough {seen}")
+        strong = score >= self.plans[plan].escalate
+        if not asked:
+            seen = " (judged by the cheap answer)"
+        elif not second_reply:
+            seen = " (the second opinion is missing)"
+        elif agree in (0, 1):
+            against = strong == (agree == 1)  # the other signs outweighed the second opinion
+            words = "both cheap answers agree" if agree else "the two cheap answers differ"
+            seen = f", {'although' if against else 'and'} {words}"
+        else:
+            seen = f" (the two cheap answers agree {agree:.0%})"
+        if strong:
+            return Decision("strong", score, f"the strong model is worth its price here{seen}")
+        return Decision("cheap", score, f"the cheap answer is good enough{seen}")
 
     def save(self, folder: Path) -> None:
         folder.mkdir(parents=True, exist_ok=True)

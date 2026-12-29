@@ -26,9 +26,10 @@ from llm_router.evaluate import against_random, perfect_curve, summarise
 from llm_router.kinds import GROUPS, Kinds
 from llm_router.models import CostModel, TreeCostModel, lightgbm_model, task_average_scores
 from llm_router.policy import bootstrap, curve, quality_at_cost
-from llm_router.recent import CHEAP, FIRST, PRICES, ROUTER, SECOND, Data, Trained
+from llm_router.recent import CHEAP, FIRST, PRICES, ROUTER, SECOND, STRONG, Data, Trained
 
 CONFIG = load_config()
+CONFIG["lightgbm"] |= CONFIG["recent"]["lightgbm"]
 FOLDER = f"{CONFIG['data']['dir']}/models_of_2025"
 KEYS = ("cost share", "kept", "random mix keeps")
 MORE = (*KEYS, "cheap alone keeps", "question only keeps")
@@ -94,20 +95,20 @@ def choose() -> dict:
     out["question only"] = {n: tried(asked, prices[n], route) for n in list(prices)[:2]}
     vectors = np.hstack([asked, np.load(f"{FOLDER}/embeddings_tail.npy")])
     out["question only"]["trees, with embedding"] = tried(vectors, prices["trees, question"], route)
-    check = bench.cascade_outcomes("second_opinion")
+    check = data.check_outcomes()
     out["with answer check"] = {n: tried(data.checked, prices[n], check) for n in prices}
     both = np.hstack([data.checked, vectors[:, asked.shape[1] :]])
     out["with answer check"]["trees, with embedding"] = tried(
         both, prices["trees, question and cheap answer"], check
     )
-    out["second opinion"] = {
-        m: tried(
-            Data.load(second=m).checked,
-            prices["trees, question and cheap answer"],
-            bench.cascade_outcomes(m),
-        )
-        for m in CHEAP[1:]
-    }
+
+    def asked_for(ask: str, second: str = SECOND) -> dict:
+        other = Data.load(STRONG, FIRST, second, ask=ask)
+        price = prices["trees, question and cheap answer"]
+        return tried(other.checked, price, other.check_outcomes())
+
+    out["second opinion"] = {m: asked_for("multiple choice", m) for m in CHEAP[1:]}
+    out["when to ask for it"] = {a: asked_for(a) for a in ("always", "never", "multiple choice")}
     both = Trained.fit(data, train).scores(data)
     out["smallest budget that matches the strong model"] = matching_plan(data, both, valid)[0]
     return out
@@ -123,7 +124,7 @@ def test() -> dict:
     pair = ends(data, rows)
     out = {"questions": len(rows), "chosen budget": budget, "plans": {}}
     route = bench.route_outcomes().take(rows)
-    check = bench.cascade_outcomes("second_opinion").take(rows)
+    check = data.check_outcomes().take(rows)
     before, after = both[0][rows], both[1][rows]
     single = curve(before, route)
     for share in BUDGETS:
@@ -149,14 +150,19 @@ def test() -> dict:
     samples, seed = CONFIG["evaluation"]["bootstrap_samples"], CONFIG["seed"]
     names = task_average_scores(task[train], bench.gain[train], task)[0]
     names /= task_average_scores(task[train], bench.cost("strong")[train], task)[0]
-    agree = 1 - data.checked[:, -1]
+    always = Data.load(ask="always")
+    differ = 1 - always.checked[:, -1]
     out["share of the possible gain"] = {
         name: summarise(score, outcomes, route, samples, seed)
         for name, score, outcomes in (
             ("question only", before, route),
             ("answer check", after, check),
             ("name of the benchmark only", names[rows], route),
-            ("send on when the two cheap answers differ", agree[rows], check),
+            (
+                "send on when the two cheap answers differ",
+                differ[rows],
+                always.check_outcomes().take(rows),
+            ),
         )
     }
 
@@ -316,7 +322,7 @@ def unseen() -> dict:
     task = data.bench.table["task"].to_numpy()
     train, valid, rows = (data.bench.index(s) for s in ("train", "valid", "test"))
     route = data.bench.route_outcomes()
-    check = data.bench.cascade_outcomes("second_opinion")
+    check = data.check_outcomes()
     for name in ("simpleqa", "mmlu-pro", "hle", "livecodebench", "arena-hard"):
         target, row = rows[task[rows] == name], {}
         for setting, known in (

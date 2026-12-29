@@ -1,4 +1,8 @@
-"""Embed every prompt twice, keeping either its start or its end. Saves .npy files."""
+"""Embed the prompts. Saves .npy files, which only the experiments use.
+
+python scripts/02_embed.py         RouterBench twice, keeping either the start or the end
+python scripts/02_embed.py 2025    the models of 2025, keeping the end. Run it after script 16
+"""
 
 import sys
 import time
@@ -12,9 +16,10 @@ from llm_router.features import Embedder
 
 def main() -> None:
     config = load_config()
-    folder = config["data"]["dir"]
+    recent = sys.argv[1:] == ["2025"]
+    folder = config["data"]["dir"] + ("/models_of_2025" if recent else "")
     prompts = pd.read_parquet(f"{folder}/table.parquet", columns=["prompt"])["prompt"].tolist()
-    for keep in sys.argv[1:] or ["tail", "head"]:
+    for keep in ["tail"] if recent else ["tail", "head"]:
         started = time.time()
         vectors = Embedder(config, keep).encode(prompts)
         np.save(f"{folder}/embeddings_{keep}.npy", vectors)

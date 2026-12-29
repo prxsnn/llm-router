@@ -1,0 +1,23 @@
+{
+  "out if one of eight models failed (used elsewhere)": {
+    "questions": 11263,
+    "cost share": 0.2515,
+    "kept": 1.008,
+    "random mix keeps": 0.9499,
+    "cheap alone keeps": 0.9347
+  },
+  "out only if one of the router's three models failed": {
+    "questions": 11478,
+    "cost share": 0.2399,
+    "kept": 1.0053,
+    "random mix keeps": 0.9452,
+    "cheap alone keeps": 0.9296
+  },
+  "nothing out, a failed call counts as a wrong answer": {
+    "questions": 11668,
+    "cost share": 0.259,
+    "kept": 0.9996,
+    "random mix keeps": 0.9431,
+    "cheap alone keeps": 0.925
+  }
+}

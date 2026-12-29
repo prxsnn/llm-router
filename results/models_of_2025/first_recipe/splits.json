@@ -1,0 +1,1574 @@
+{
+  "mean, lowest, highest": {
+    "chosen on validation": {
+      "cost share": [
+        0.3402665042588496,
+        0.20757388955352812,
+        0.45246979996444014
+      ],
+      "kept": [
+        1.0141142856197614,
+        0.9853309481216459,
+        1.0435906908016255
+      ],
+      "random mix keeps": [
+        0.961746945148537,
+        0.9391271960600486,
+        0.9863052075169132
+      ],
+      "question only keeps": [
+        0.9924764669754854,
+        0.9620751341681575,
+        1.0206871074990764
+      ],
+      "cheap alone keeps": [
+        0.9443123510876319,
+        0.9180505415162455,
+        0.9774658293313631
+      ]
+    },
+    "0.1": {
+      "cost share": [
+        0.09195991580243375,
+        0.07960986272915242,
+        0.10679117445469859
+      ],
+      "kept": [
+        0.9719636245682644,
+        0.9397111913357401,
+        0.9996305873660879
+      ],
+      "random mix keeps": [
+        0.9481384725425126,
+        0.9227044075276426,
+        0.9789811885594458
+      ],
+      "question only keeps": [
+        0.9570606160155579,
+        0.9277280858676208,
+        0.9885482083487255
+      ],
+      "cheap alone keeps": [
+        0.9443123510876319,
+        0.9180505415162455,
+        0.9774658293313631
+      ]
+    },
+    "0.15": {
+      "cost share": [
+        0.14113569583270458,
+        0.13183662859430043,
+        0.15335477140184278
+      ],
+      "kept": [
+        0.9831404973680391,
+        0.9552346570397112,
+        1.0103435537495382
+      ],
+      "random mix keeps": [
+        0.9509645383507145,
+        0.9272201127389735,
+        0.9799919530529141
+      ],
+      "question only keeps": [
+        0.9657507245247892,
+        0.9350180505415162,
+        0.9935036657031889
+      ],
+      "cheap alone keeps": [
+        0.9443123510876319,
+        0.9180505415162455,
+        0.9774658293313631
+      ]
+    },
+    "0.2": {
+      "cost share": [
+        0.19048268667694632,
+        0.17313786206436693,
+        0.22728428464295697
+      ],
+      "kept": [
+        0.9913308710172076,
+        0.9652951699463328,
+        1.0192094569634282
+      ],
+      "random mix keeps": [
+        0.9537581646616076,
+        0.9313347991895595,
+        0.9811651555631525
+      ],
+      "question only keeps": [
+        0.9747986413353746,
+        0.9476534296028881,
+        1.0022164758034724
+      ],
+      "cheap alone keeps": [
+        0.9443123510876319,
+        0.9180505415162455,
+        0.9774658293313631
+      ]
+    },
+    "0.25": {
+      "cost share": [
+        0.2429365824151204,
+        0.20757388955352812,
+        0.27232861507533906
+      ],
+      "kept": [
+        1.0034402232002437,
+        0.9772563176895308,
+        1.027705947543406
+      ],
+      "random mix keeps": [
+        0.956627865474234,
+        0.9358682007442326,
+        0.9827339080525475
+      ],
+      "question only keeps": [
+        0.9809458827914603,
+        0.9570661896243291,
+        1.0055005500550056
+      ],
+      "cheap alone keeps": [
+        0.9443123510876319,
+        0.9180505415162455,
+        0.9774658293313631
+      ]
+    },
+    "0.3": {
+      "cost share": [
+        0.29143309812156565,
+        0.25417259545938414,
+        0.33301308376306654
+      ],
+      "kept": [
+        1.010445495263132,
+        0.9853309481216459,
+        1.0339859623199112
+      ],
+      "random mix keeps": [
+        0.9594374557492873,
+        0.9391271960600486,
+        0.983548956001235
+      ],
+      "question only keeps": [
+        0.9868409182421788,
+        0.9620751341681575,
+        1.00990099009901
+      ],
+      "cheap alone keeps": [
+        0.9443123510876319,
+        0.9180505415162455,
+        0.9774658293313631
+      ]
+    },
+    "0.4": {
+      "cost share": [
+        0.3927773736722381,
+        0.3574919384386895,
+        0.42586318159996744
+      ],
+      "kept": [
+        1.0236146688312115,
+        1.0068592057761732,
+        1.0435906908016255
+      ],
+      "random mix keeps": [
+        0.9651762781300748,
+        0.9477033866116873,
+        0.9863052075169132
+      ],
+      "question only keeps": [
+        0.9982480085418344,
+        0.9738819320214669,
+        1.0206871074990764
+      ],
+      "cheap alone keeps": [
+        0.9443123510876319,
+        0.9180505415162455,
+        0.9774658293313631
+      ]
+    },
+    "0.5": {
+      "cost share": [
+        0.4893607836058842,
+        0.45246979996444014,
+        0.5324758002189648
+      ],
+      "kept": [
+        1.0324991553009413,
+        1.0151624548736462,
+        1.0487624676763945
+      ],
+      "random mix keeps": [
+        0.9706523046405037,
+        0.9558380855480806,
+        0.9881125207006163
+      ],
+      "question only keeps": [
+        1.0067967011936887,
+        0.9824686940966011,
+        1.024528984211162
+      ],
+      "cheap alone keeps": [
+        0.9443123510876319,
+        0.9180505415162455,
+        0.9774658293313631
+      ]
+    },
+    "0.6": {
+      "cost share": [
+        0.57560540261516,
+        0.5306958649845368,
+        0.6315153398124024
+      ],
+      "kept": [
+        1.0418873287972414,
+        1.0282647584973166,
+        1.0579977835241965
+      ],
+      "random mix keeps": [
+        0.975617165289212,
+        0.9625983026865023,
+        0.9897551551540837
+      ],
+      "question only keeps": [
+        1.0150136604704532,
+        0.9928443649373881,
+        1.0291118781460915
+      ],
+      "cheap alone keeps": [
+        0.9443123510876319,
+        0.9180505415162455,
+        0.9774658293313631
+      ]
+    },
+    "0.7": {
+      "cost share": [
+        0.6843494808174161,
+        0.6467015976407192,
+        0.7084586916071131
+      ],
+      "kept": [
+        1.0464120854537964,
+        1.0328519855595668,
+        1.0683413372737347
+      ],
+      "random mix keeps": [
+        0.9818072636671078,
+        0.9704615509134555,
+        0.9929652754308387
+      ],
+      "question only keeps": [
+        1.0239726495995038,
+        1.0047886637641699,
+        1.040343668285394
+      ],
+      "cheap alone keeps": [
+        0.9443123510876319,
+        0.9180505415162455,
+        0.9774658293313631
+      ]
+    },
+    "chosen on validation, without simpleqa": {
+      "cost share": [
+        0.6740448982898867,
+        0.6294327958979458,
+        0.7114272885197434
+      ],
+      "kept": [
+        0.9760841871471589,
+        0.9660493827160493,
+        0.9921094160967912
+      ],
+      "random mix keeps": [
+        0.9518467091368097,
+        0.9393820739967554,
+        0.961340869146501
+      ],
+      "question only keeps": [
+        0.9730328098311889,
+        0.9592558538980618,
+        0.9848849279567626
+      ],
+      "cheap alone keeps": [
+        0.8565319512066057,
+        0.8412616339193382,
+        0.8837453971593899
+      ]
+    },
+    "0.1, without simpleqa": {
+      "cost share": [
+        0.09279547747696895,
+        0.07483199836175944,
+        0.10737827180970536
+      ],
+      "kept": [
+        0.8852852419575774,
+        0.8681489141675284,
+        0.9089952656496582
+      ],
+      "random mix keeps": [
+        0.8660455386163347,
+        0.8521251200888841,
+        0.8903954904948419
+      ],
+      "question only keeps": [
+        0.8780093946873209,
+        0.8566391052087239,
+        0.9058390320883746
+      ],
+      "cheap alone keeps": [
+        0.8565319512066057,
+        0.8412616339193382,
+        0.8837453971593899
+      ]
+    },
+    "0.25, without simpleqa": {
+      "cost share": [
+        0.24173859564378394,
+        0.2072340830667953,
+        0.28729439993333145
+      ],
+      "kept": [
+        0.9183494377949601,
+        0.9007276507276506,
+        0.9379274066280906
+      ],
+      "random mix keeps": [
+        0.8878620418648355,
+        0.8714615431712788,
+        0.914438590947208
+      ],
+      "question only keeps": [
+        0.9125860248481052,
+        0.8884550026969791,
+        0.9421643122288972
+      ],
+      "cheap alone keeps": [
+        0.8565319512066057,
+        0.8412616339193382,
+        0.8837453971593899
+      ]
+    },
+    "0.5, without simpleqa": {
+      "cost share": [
+        0.4982820362050506,
+        0.4536869120038021,
+        0.5625265229758434
+      ],
+      "kept": [
+        0.9591879217028445,
+        0.9464656964656964,
+        0.973876698014629
+      ],
+      "random mix keeps": [
+        0.9258267629860775,
+        0.9130133131804928,
+        0.9392899992877599
+      ],
+      "question only keeps": [
+        0.9508234454059833,
+        0.9355509355509354,
+        0.9647553918990005
+      ],
+      "cheap alone keeps": [
+        0.8565319512066057,
+        0.8412616339193382,
+        0.8837453971593899
+      ]
+    }
+  },
+  "plan 0.25 by benchmark, mean of the splits": {
+    "aime": {
+      "cheap": 0.7454545454545455,
+      "router": 0.7454545454545455,
+      "strong": 0.8454545454545455,
+      "cost share": 0.0833679519723107
+    },
+    "arena-hard": {
+      "cheap": 0.7326676245210727,
+      "router": 0.7323275862068966,
+      "strong": 0.7052538314176245,
+      "cost share": 0.1453039824059758
+    },
+    "gpqa": {
+      "cheap": 0.5635256410256411,
+      "router": 0.7932692307692307,
+      "strong": 0.8699358974358974,
+      "cost share": 0.5284199171493769
+    },
+    "hle": {
+      "cheap": 0.09919159417273961,
+      "router": 0.11780109953603593,
+      "strong": 0.26274688906131316,
+      "cost share": 0.14243379499261272
+    },
+    "livecodebench": {
+      "cheap": 0.6992049908236148,
+      "router": 0.801385428534004,
+      "strong": 0.8910022520206423,
+      "cost share": 0.5578544367674865
+    },
+    "livemathbench": {
+      "cheap": 0.800484392419175,
+      "router": 0.8128177257525083,
+      "strong": 0.865035674470457,
+      "cost share": 0.16399492520008654
+    },
+    "mmlu-pro": {
+      "cheap": 0.8335622927289872,
+      "router": 0.8742525718593741,
+      "strong": 0.8752924560682948,
+      "cost share": 0.3522461654550873
+    },
+    "simpleqa": {
+      "cheap": 0.5469049795516947,
+      "router": 0.5709907763931109,
+      "strong": 0.47691075996546706,
+      "cost share": 0.2787551326546912
+    }
+  },
+  "splits": [
+    {
+      "chosen on validation": {
+        "budget": 0.5,
+        "cost share": 0.45246979996444014,
+        "kept": 1.0263350402340894,
+        "random mix keeps": 0.9558380855480806,
+        "question only keeps": 0.988661302121434,
+        "cheap alone keeps": 0.921360643745428
+      },
+      "0.1": {
+        "budget": 0.1,
+        "cost share": 0.09923001408749789,
+        "kept": 0.9498902706656913,
+        "random mix keeps": 0.9273469718087861,
+        "question only keeps": 0.9418434528163863,
+        "cheap alone keeps": 0.921360643745428
+      },
+      "0.15": {
+        "budget": 0.15,
+        "cost share": 0.14975558441463088,
+        "kept": 0.971104608632041,
+        "random mix keeps": 0.9314221916126916,
+        "question only keeps": 0.9447695683979519,
+        "cheap alone keeps": 0.921360643745428
+      },
+      "0.2": {
+        "budget": 0.2,
+        "cost share": 0.19803098252273538,
+        "kept": 0.9787856620336504,
+        "random mix keeps": 0.9353159202166007,
+        "question only keeps": 0.9531821506949525,
+        "cheap alone keeps": 0.921360643745428
+      },
+      "0.25": {
+        "budget": 0.25,
+        "cost share": 0.2186411237347808,
+        "kept": 0.9824433065106072,
+        "random mix keeps": 0.9369782637603709,
+        "question only keeps": 0.9573436494051146,
+        "cheap alone keeps": 0.921360643745428
+      },
+      "0.3": {
+        "budget": 0.3,
+        "cost share": 0.28215033455476285,
+        "kept": 1.0021945866861741,
+        "random mix keeps": 0.9421006996277601,
+        "question only keeps": 0.9645208485735187,
+        "cheap alone keeps": 0.921360643745428
+      },
+      "0.4": {
+        "budget": 0.4,
+        "cost share": 0.37180561541906193,
+        "kept": 1.0164594001463059,
+        "random mix keeps": 0.9493319881364759,
+        "question only keeps": 0.9813460131675202,
+        "cheap alone keeps": 0.921360643745428
+      },
+      "0.5": {
+        "budget": 0.5,
+        "cost share": 0.45246979996444014,
+        "kept": 1.0263350402340894,
+        "random mix keeps": 0.9558380855480806,
+        "question only keeps": 0.988661302121434,
+        "cheap alone keeps": 0.921360643745428
+      },
+      "0.6": {
+        "budget": 0.6,
+        "cost share": 0.5559723220645325,
+        "kept": 1.0380395025603513,
+        "random mix keeps": 0.9641862452043797,
+        "question only keeps": 0.9941477688368692,
+        "cheap alone keeps": 0.921360643745428
+      },
+      "0.7": {
+        "budget": 0.7,
+        "cost share": 0.6818361974666689,
+        "kept": 1.0497439648866131,
+        "random mix keeps": 0.974337995185906,
+        "question only keeps": 1.009509875640088,
+        "cheap alone keeps": 0.921360643745428
+      },
+      "chosen on validation, without simpleqa": {
+        "budget": 0.7,
+        "cost share": 0.6294327958979458,
+        "kept": 0.9736297828335057,
+        "random mix keeps": 0.9393820739967554,
+        "question only keeps": 0.9592558538980618,
+        "cheap alone keeps": 0.8412616339193382
+      },
+      "0.1, without simpleqa": {
+        "budget": 0.1,
+        "cost share": 0.10135872185569461,
+        "kept": 0.8681489141675284,
+        "random mix keeps": 0.8529989435141415,
+        "question only keeps": 0.8621244818296644,
+        "cheap alone keeps": 0.8412616339193382
+      },
+      "0.25, without simpleqa": {
+        "budget": 0.25,
+        "cost share": 0.23131169720204134,
+        "kept": 0.9136504653567735,
+        "random mix keeps": 0.8742568415586671,
+        "question only keeps": 0.8884550026969791,
+        "cheap alone keeps": 0.8412616339193382
+      },
+      "0.5, without simpleqa": {
+        "budget": 0.5,
+        "cost share": 0.46823628827089236,
+        "kept": 0.9555325749741468,
+        "random mix keeps": 0.9130133131804928,
+        "question only keeps": 0.9369183040330921,
+        "cheap alone keeps": 0.8412616339193382
+      }
+    },
+    {
+      "chosen on validation": {
+        "budget": 0.3,
+        "cost share": 0.2948503247283154,
+        "kept": 0.9853309481216459,
+        "random mix keeps": 0.9410440929188686,
+        "question only keeps": 0.9620751341681575,
+        "cheap alone keeps": 0.9184257602862255
+      },
+      "0.1": {
+        "budget": 0.1,
+        "cost share": 0.09037965412432032,
+        "kept": 0.9556350626118068,
+        "random mix keeps": 0.9239487807040522,
+        "question only keeps": 0.9277280858676208,
+        "cheap alone keeps": 0.9184257602862255
+      },
+      "0.15": {
+        "budget": 0.15,
+        "cost share": 0.1395911951552319,
+        "kept": 0.9695885509838998,
+        "random mix keeps": 0.9280632419908987,
+        "question only keeps": 0.9369081907030685,
+        "cheap alone keeps": 0.9184257602862255
+      },
+      "0.2": {
+        "budget": 0.2,
+        "cost share": 0.1913375782314197,
+        "kept": 0.9652951699463328,
+        "random mix keeps": 0.9323896354636729,
+        "question only keeps": 0.952772808586762,
+        "cheap alone keeps": 0.9184257602862255
+      },
+      "0.25": {
+        "budget": 0.25,
+        "cost share": 0.24609828035975057,
+        "kept": 0.9939177101967799,
+        "random mix keeps": 0.9369680490680352,
+        "question only keeps": 0.9570661896243291,
+        "cheap alone keeps": 0.9184257602862255
+      },
+      "0.3": {
+        "budget": 0.3,
+        "cost share": 0.2948503247283154,
+        "kept": 0.9853309481216459,
+        "random mix keeps": 0.9410440929188686,
+        "question only keeps": 0.9620751341681575,
+        "cheap alone keeps": 0.9184257602862255
+      },
+      "0.4": {
+        "budget": 0.4,
+        "cost share": 0.40904471111391566,
+        "kept": 1.0075134168157422,
+        "random mix keeps": 0.9505916171807811,
+        "question only keeps": 0.9738819320214669,
+        "cheap alone keeps": 0.9184257602862255
+      },
+      "0.5": {
+        "budget": 0.5,
+        "cost share": 0.4852709973383691,
+        "kept": 1.0193202146690519,
+        "random mix keeps": 0.956964717822226,
+        "question only keeps": 0.9824686940966011,
+        "cheap alone keeps": 0.9184257602862255
+      },
+      "0.6": {
+        "budget": 0.6,
+        "cost share": 0.5526522104234809,
+        "kept": 1.0282647584973166,
+        "random mix keeps": 0.9625983026865023,
+        "question only keeps": 0.9928443649373881,
+        "cheap alone keeps": 0.9184257602862255
+      },
+      "0.7": {
+        "budget": 0.7,
+        "cost share": 0.6467015976407192,
+        "kept": 1.0347048300536672,
+        "random mix keeps": 0.9704615509134555,
+        "question only keeps": 1.0057245080500894,
+        "cheap alone keeps": 0.9184257602862255
+      },
+      "chosen on validation, without simpleqa": {
+        "budget": 0.7,
+        "cost share": 0.6719085954455819,
+        "kept": 0.9689601655457838,
+        "random mix keeps": 0.9510535584877159,
+        "question only keeps": 0.9715468184169684,
+        "cheap alone keeps": 0.8551474392136575
+      },
+      "0.1, without simpleqa": {
+        "budget": 0.1,
+        "cost share": 0.09744093833243031,
+        "kept": 0.8851526125193999,
+        "random mix keeps": 0.8653513816270476,
+        "question only keeps": 0.8727366787377134,
+        "cheap alone keeps": 0.8551474392136575
+      },
+      "0.25, without simpleqa": {
+        "budget": 0.25,
+        "cost share": 0.24054704617613845,
+        "kept": 0.9094671495085359,
+        "random mix keeps": 0.8867007209891549,
+        "question only keeps": 0.9075438569707363,
+        "cheap alone keeps": 0.8551474392136575
+      },
+      "0.5, without simpleqa": {
+        "budget": 0.5,
+        "cost share": 0.5058934239413401,
+        "kept": 0.959130884635282,
+        "random mix keeps": 0.9262865217126441,
+        "question only keeps": 0.9456802897051216,
+        "cheap alone keeps": 0.8551474392136575
+      }
+    },
+    {
+      "chosen on validation": {
+        "budget": 0.4,
+        "cost share": 0.38851352222897356,
+        "kept": 1.0308030803080308,
+        "random mix keeps": 0.9745109841872136,
+        "question only keeps": 1.015034836817015,
+        "cheap alone keeps": 0.9592959295929593
+      },
+      "0.1": {
+        "budget": 0.1,
+        "cost share": 0.09481226280057249,
+        "kept": 0.9860652731939862,
+        "random mix keeps": 0.9622684304792493,
+        "question only keeps": 0.9746741514761855,
+        "cheap alone keeps": 0.9592959295929593
+      },
+      "0.15": {
+        "budget": 0.15,
+        "cost share": 0.1483404766096987,
+        "kept": 0.9992665933259993,
+        "random mix keeps": 0.9644996842155288,
+        "question only keeps": 0.9853318665199853,
+        "cheap alone keeps": 0.9592959295929593
+      },
+      "0.2": {
+        "budget": 0.2,
+        "cost share": 0.20484816187899832,
+        "kept": 1.0132013201320131,
+        "random mix keeps": 0.9668551333313022,
+        "question only keeps": 0.9966996699669968,
+        "cheap alone keeps": 0.9592959295929593
+      },
+      "0.25": {
+        "budget": 0.25,
+        "cost share": 0.2622962137559441,
+        "kept": 1.0245691235790244,
+        "random mix keeps": 0.969249780401901,
+        "question only keeps": 1.0055005500550056,
+        "cheap alone keeps": 0.9592959295929593
+      },
+      "0.3": {
+        "budget": 0.3,
+        "cost share": 0.2941513957306758,
+        "kept": 1.0275027502750276,
+        "random mix keeps": 0.9705776220902943,
+        "question only keeps": 1.00990099009901,
+        "cheap alone keeps": 0.9592959295929593
+      },
+      "0.4": {
+        "budget": 0.4,
+        "cost share": 0.38851352222897356,
+        "kept": 1.0308030803080308,
+        "random mix keeps": 0.9745109841872136,
+        "question only keeps": 1.015034836817015,
+        "cheap alone keeps": 0.9592959295929593
+      },
+      "0.5": {
+        "budget": 0.5,
+        "cost share": 0.5062023964271216,
+        "kept": 1.0454712137880455,
+        "random mix keeps": 0.9794166913197087,
+        "question only keeps": 1.024528984211162,
+        "cheap alone keeps": 0.9592959295929593
+      },
+      "0.6": {
+        "budget": 0.6,
+        "cost share": 0.5987420194083359,
+        "kept": 1.0469380271360471,
+        "random mix keeps": 0.9832740847359548,
+        "question only keeps": 1.0267693436010268,
+        "cheap alone keeps": 0.9592959295929593
+      },
+      "0.7": {
+        "budget": 0.7,
+        "cost share": 0.7084586916071131,
+        "kept": 1.03997066373304,
+        "random mix keeps": 0.9878474810321327,
+        "question only keeps": 1.0366703337000367,
+        "cheap alone keeps": 0.9592959295929593
+      },
+      "chosen on validation, without simpleqa": {
+        "budget": 0.7,
+        "cost share": 0.6598399429746223,
+        "kept": 0.9758530183727034,
+        "random mix keeps": 0.9524331458973462,
+        "question only keeps": 0.973228346456693,
+        "cheap alone keeps": 0.8640419947506562
+      },
+      "0.1, without simpleqa": {
+        "budget": 0.1,
+        "cost share": 0.1019064508217067,
+        "kept": 0.9039370078740158,
+        "random mix keeps": 0.8744135769558877,
+        "question only keeps": 0.8871391076115487,
+        "cheap alone keeps": 0.8640419947506562
+      },
+      "0.25, without simpleqa": {
+        "budget": 0.25,
+        "cost share": 0.2436762052333126,
+        "kept": 0.9249343832020999,
+        "random mix keeps": 0.8942381891788415,
+        "question only keeps": 0.9244094488188977,
+        "cheap alone keeps": 0.8640419947506562
+      },
+      "0.5, without simpleqa": {
+        "budget": 0.5,
+        "cost share": 0.5255459178376793,
+        "kept": 0.9648293963254593,
+        "random mix keeps": 0.9336539148600275,
+        "question only keeps": 0.9606299212598427,
+        "cheap alone keeps": 0.8640419947506562
+      }
+    },
+    {
+      "chosen on validation": {
+        "budget": 0.25,
+        "cost share": 0.2611694641820108,
+        "kept": 0.9899328859060401,
+        "random mix keeps": 0.9587658755250823,
+        "question only keeps": 0.9710561283644774,
+        "cheap alone keeps": 0.9455630126771065
+      },
+      "0.1": {
+        "budget": 0.1,
+        "cost share": 0.0956847130047392,
+        "kept": 0.9701715137956749,
+        "random mix keeps": 0.9495301732930548,
+        "question only keeps": 0.9527518170667532,
+        "cheap alone keeps": 0.9455630126771065
+      },
+      "0.15": {
+        "budget": 0.15,
+        "cost share": 0.1464968764663528,
+        "kept": 0.9783743475018641,
+        "random mix keeps": 0.952365999604289,
+        "question only keeps": 0.9586129753914986,
+        "cheap alone keeps": 0.9455630126771065
+      },
+      "0.2": {
+        "budget": 0.2,
+        "cost share": 0.1929089937663863,
+        "kept": 0.9850857568978374,
+        "random mix keeps": 0.9549562593852755,
+        "question only keeps": 0.9630872483221474,
+        "cheap alone keeps": 0.9455630126771065
+      },
+      "0.25": {
+        "budget": 0.25,
+        "cost share": 0.2611694641820108,
+        "kept": 0.9899328859060401,
+        "random mix keeps": 0.9587658755250823,
+        "question only keeps": 0.9710561283644774,
+        "cheap alone keeps": 0.9455630126771065
+      },
+      "0.3": {
+        "budget": 0.3,
+        "cost share": 0.3124425338877181,
+        "kept": 0.9977628635346755,
+        "random mix keeps": 0.9616274250089779,
+        "question only keeps": 0.9724086502609992,
+        "cheap alone keeps": 0.9455630126771065
+      },
+      "0.4": {
+        "budget": 0.4,
+        "cost share": 0.39857714403890926,
+        "kept": 1.0115585384041759,
+        "random mix keeps": 0.966434596700441,
+        "question only keeps": 0.9843400447427291,
+        "cheap alone keeps": 0.9455630126771065
+      },
+      "0.5": {
+        "budget": 0.5,
+        "cost share": 0.5324758002189648,
+        "kept": 1.0223713646532437,
+        "random mix keeps": 0.9739074793011037,
+        "question only keeps": 1.0044742729306486,
+        "cheap alone keeps": 0.9455630126771065
+      },
+      "0.6": {
+        "budget": 0.6,
+        "cost share": 0.6315153398124024,
+        "kept": 1.035421327367636,
+        "random mix keeps": 0.979434874969737,
+        "question only keeps": 1.0137956748695,
+        "cheap alone keeps": 0.9455630126771065
+      },
+      "0.7": {
+        "budget": 0.7,
+        "cost share": 0.6920471116397398,
+        "kept": 1.035048471290082,
+        "random mix keeps": 0.9828131525221832,
+        "question only keeps": 1.018269947800149,
+        "cheap alone keeps": 0.9455630126771065
+      },
+      "chosen on validation, without simpleqa": {
+        "budget": 0.7,
+        "cost share": 0.7069038828792868,
+        "kept": 0.9892357373519913,
+        "random mix keeps": 0.956113399332212,
+        "question only keeps": 0.9815624621142505,
+        "cheap alone keeps": 0.8546824542518837
+      },
+      "0.1, without simpleqa": {
+        "budget": 0.1,
+        "cost share": 0.10737827180970536,
+        "kept": 0.8815931108719052,
+        "random mix keeps": 0.8663437314785574,
+        "question only keeps": 0.8786939915421377,
+        "cheap alone keeps": 0.8546824542518837
+      },
+      "0.25, without simpleqa": {
+        "budget": 0.25,
+        "cost share": 0.25732141111061096,
+        "kept": 0.910118406889128,
+        "random mix keeps": 0.888795392530973,
+        "question only keeps": 0.9111948331539289,
+        "cheap alone keeps": 0.8546824542518837
+      },
+      "0.5, without simpleqa": {
+        "budget": 0.5,
+        "cost share": 0.5625265229758434,
+        "kept": 0.961248654467169,
+        "random mix keeps": 0.9344951274772413,
+        "question only keeps": 0.9644779332615715,
+        "cheap alone keeps": 0.8546824542518837
+      }
+    },
+    {
+      "chosen on validation": {
+        "budget": 0.4,
+        "cost share": 0.40415110851484093,
+        "kept": 1.0298841987299217,
+        "random mix keeps": 0.975156260094464,
+        "question only keeps": 1.0123272319760928,
+        "cheap alone keeps": 0.9592827792304819
+      },
+      "0.1": {
+        "budget": 0.1,
+        "cost share": 0.10679117445469859,
+        "kept": 0.9884198729921554,
+        "random mix keeps": 0.9627579272861172,
+        "question only keeps": 0.9752956325129397,
+        "cheap alone keeps": 0.9592827792304819
+      },
+      "0.15": {
+        "budget": 0.15,
+        "cost share": 0.15335477140184278,
+        "kept": 0.9861785580874114,
+        "random mix keeps": 0.9646993824237406,
+        "question only keeps": 0.9902672406992609,
+        "cheap alone keeps": 0.9592827792304819
+      },
+      "0.2": {
+        "budget": 0.2,
+        "cost share": 0.22728428464295697,
+        "kept": 1.0037355248412403,
+        "random mix keeps": 0.9677818511914967,
+        "question only keeps": 0.9929025028016435,
+        "cheap alone keeps": 0.9592827792304819
+      },
+      "0.25": {
+        "budget": 0.25,
+        "cost share": 0.27232861507533906,
+        "kept": 1.0156892043332089,
+        "random mix keeps": 0.969659960969786,
+        "question only keeps": 0.9932757783804257,
+        "cheap alone keeps": 0.9592827792304819
+      },
+      "0.3": {
+        "budget": 0.3,
+        "cost share": 0.33301308376306654,
+        "kept": 1.0216660440791931,
+        "random mix keeps": 0.9721901815977472,
+        "question only keeps": 1.000373552484124,
+        "cheap alone keeps": 0.9592827792304819
+      },
+      "0.4": {
+        "budget": 0.4,
+        "cost share": 0.40415110851484093,
+        "kept": 1.0298841987299217,
+        "random mix keeps": 0.975156260094464,
+        "question only keeps": 1.0123272319760928,
+        "cheap alone keeps": 0.9592827792304819
+      },
+      "0.5": {
+        "budget": 0.5,
+        "cost share": 0.48483114333604616,
+        "kept": 1.0395965633171462,
+        "random mix keeps": 0.9785201898244861,
+        "question only keeps": 1.017556966753829,
+        "cheap alone keeps": 0.9592827792304819
+      },
+      "0.6": {
+        "budget": 0.6,
+        "cost share": 0.570445912873262,
+        "kept": 1.0485618229361224,
+        "random mix keeps": 0.9820898718308644,
+        "question only keeps": 1.0239073589839374,
+        "cheap alone keeps": 0.9592827792304819
+      },
+      "0.7": {
+        "budget": 0.7,
+        "cost share": 0.6946441288093853,
+        "kept": 1.057900635039223,
+        "random mix keeps": 0.9872682790034578,
+        "question only keeps": 1.040343668285394,
+        "cheap alone keeps": 0.9592827792304819
+      },
+      "chosen on validation, without simpleqa": {
+        "budget": 0.7,
+        "cost share": 0.6677239478644782,
+        "kept": 0.9689673622257892,
+        "random mix keeps": 0.9482459373431211,
+        "question only keeps": 0.9721776350989835,
+        "cheap alone keeps": 0.848582129481006
+      },
+      "0.1, without simpleqa": {
+        "budget": 0.1,
+        "cost share": 0.10535772471871946,
+        "kept": 0.8828250401284109,
+        "random mix keeps": 0.860653898850599,
+        "question only keeps": 0.8731942215088284,
+        "cheap alone keeps": 0.848582129481006
+      },
+      "0.25, without simpleqa": {
+        "budget": 0.25,
+        "cost share": 0.28729439993333145,
+        "kept": 0.9176029962546818,
+        "random mix keeps": 0.8889916680883315,
+        "question only keeps": 0.9149277688603532,
+        "cheap alone keeps": 0.848582129481006
+      },
+      "0.5, without simpleqa": {
+        "budget": 0.5,
+        "cost share": 0.518328736042407,
+        "kept": 0.9502407704654897,
+        "random mix keeps": 0.9249767035130415,
+        "question only keeps": 0.9497057249866241,
+        "cheap alone keeps": 0.848582129481006
+      }
+    },
+    {
+      "chosen on validation": {
+        "budget": 0.4,
+        "cost share": 0.42586318159996744,
+        "kept": 1.0425145348837208,
+        "random mix keeps": 0.9773565031400948,
+        "question only keeps": 1.0043604651162792,
+        "cheap alone keeps": 0.9614825581395349
+      },
+      "0.1": {
+        "budget": 0.1,
+        "cost share": 0.08445426491099149,
+        "kept": 0.9825581395348838,
+        "random mix keeps": 0.9638916085622939,
+        "question only keeps": 0.9622093023255816,
+        "cheap alone keeps": 0.9614825581395349
+      },
+      "0.15": {
+        "budget": 0.15,
+        "cost share": 0.1406796630295479,
+        "kept": 0.998546511627907,
+        "random mix keeps": 0.9661090932888307,
+        "question only keeps": 0.9651162790697675,
+        "cheap alone keeps": 0.9614825581395349
+      },
+      "0.2": {
+        "budget": 0.2,
+        "cost share": 0.17313786206436693,
+        "kept": 1.0018168604651163,
+        "random mix keeps": 0.9673892186951254,
+        "question only keeps": 0.971656976744186,
+        "cheap alone keeps": 0.9614825581395349
+      },
+      "0.25": {
+        "budget": 0.25,
+        "cost share": 0.23499513352174362,
+        "kept": 1.0228924418604652,
+        "random mix keeps": 0.9698288200011532,
+        "question only keeps": 0.9864143579069616,
+        "cheap alone keeps": 0.9614825581395349
+      },
+      "0.3": {
+        "budget": 0.3,
+        "cost share": 0.2947751747370304,
+        "kept": 1.0301598837209303,
+        "random mix keeps": 0.9721864970080305,
+        "question only keeps": 0.9927325581395349,
+        "cheap alone keeps": 0.9614825581395349
+      },
+      "0.4": {
+        "budget": 0.4,
+        "cost share": 0.42586318159996744,
+        "kept": 1.0425145348837208,
+        "random mix keeps": 0.9773565031400948,
+        "question only keeps": 1.0043604651162792,
+        "cheap alone keeps": 0.9614825581395349
+      },
+      "0.5": {
+        "budget": 0.5,
+        "cost share": 0.5287373618281588,
+        "kept": 1.0450581395348837,
+        "random mix keeps": 0.9814137785182075,
+        "question only keeps": 1.011264534883721,
+        "cheap alone keeps": 0.9614825581395349
+      },
+      "0.6": {
+        "budget": 0.6,
+        "cost share": 0.6178476971213067,
+        "kept": 1.0552325581395348,
+        "random mix keeps": 0.9849282188619194,
+        "question only keeps": 1.0271678783598022,
+        "cheap alone keeps": 0.9614825581395349
+      },
+      "0.7": {
+        "budget": 0.7,
+        "cost share": 0.6937706411167307,
+        "kept": 1.0548691860465116,
+        "random mix keeps": 0.9879225590415756,
+        "question only keeps": 1.0316133720930234,
+        "cheap alone keeps": 0.9614825581395349
+      },
+      "chosen on validation, without simpleqa": {
+        "budget": 0.7,
+        "cost share": 0.7080145737395943,
+        "kept": 0.9744525547445255,
+        "random mix keeps": 0.9589809223242546,
+        "question only keeps": 0.9786235662148071,
+        "cheap alone keeps": 0.8633993743482794
+      },
+      "0.1, without simpleqa": {
+        "budget": 0.1,
+        "cost share": 0.07483199836175944,
+        "kept": 0.8868613138686132,
+        "random mix keeps": 0.8700293415039558,
+        "question only keeps": 0.8790406673618352,
+        "cheap alone keeps": 0.8633993743482794
+      },
+      "0.25, without simpleqa": {
+        "budget": 0.25,
+        "cost share": 0.2310853221386896,
+        "kept": 0.9348279457768509,
+        "random mix keeps": 0.8919803248361963,
+        "question only keeps": 0.9120484280292979,
+        "cheap alone keeps": 0.8633993743482794
+      },
+      "0.5, without simpleqa": {
+        "budget": 0.5,
+        "cost share": 0.5125778643437805,
+        "kept": 0.9614181438998958,
+        "random mix keeps": 0.9315253274814855,
+        "question only keeps": 0.9499478623566214,
+        "cheap alone keeps": 0.8633993743482794
+      }
+    },
+    {
+      "chosen on validation": {
+        "budget": 0.25,
+        "cost share": 0.20757388955352812,
+        "kept": 0.9996360989810771,
+        "random mix keeps": 0.955673229557884,
+        "question only keeps": 0.9808774303754326,
+        "cheap alone keeps": 0.9454148471615721
+      },
+      "0.1": {
+        "budget": 0.1,
+        "cost share": 0.09505038173020869,
+        "kept": 0.9719796215429403,
+        "random mix keeps": 0.9493788840853256,
+        "question only keeps": 0.9606986899563319,
+        "cheap alone keeps": 0.9454148471615721
+      },
+      "0.15": {
+        "budget": 0.15,
+        "cost share": 0.13392534553750185,
+        "kept": 0.9818049490538574,
+        "random mix keeps": 0.9515534737081494,
+        "question only keeps": 0.9770742358078603,
+        "cheap alone keeps": 0.9454148471615721
+      },
+      "0.2": {
+        "budget": 0.2,
+        "cost share": 0.17321054335415778,
+        "kept": 0.9890829694323144,
+        "random mix keeps": 0.9537510110210111,
+        "question only keeps": 0.9832605531295486,
+        "cheap alone keeps": 0.9454148471615721
+      },
+      "0.25": {
+        "budget": 0.25,
+        "cost share": 0.20757388955352812,
+        "kept": 0.9996360989810771,
+        "random mix keeps": 0.955673229557884,
+        "question only keeps": 0.9808774303754326,
+        "cheap alone keeps": 0.9454148471615721
+      },
+      "0.3": {
+        "budget": 0.3,
+        "cost share": 0.25417259545938414,
+        "kept": 1.0127365356622997,
+        "random mix keeps": 0.9582798702431901,
+        "question only keeps": 0.9890829694323144,
+        "cheap alone keeps": 0.9454148471615721
+      },
+      "0.4": {
+        "budget": 0.4,
+        "cost share": 0.3574919384386895,
+        "kept": 1.0207423580786026,
+        "random mix keeps": 0.9640593526934763,
+        "question only keeps": 0.99490538573508,
+        "cheap alone keeps": 0.9454148471615721
+      },
+      "0.5": {
+        "budget": 0.5,
+        "cost share": 0.46217335846384516,
+        "kept": 1.032023289665211,
+        "random mix keeps": 0.969915027076032,
+        "question only keeps": 0.9992721979621543,
+        "cheap alone keeps": 0.9454148471615721
+      },
+      "0.6": {
+        "budget": 0.6,
+        "cost share": 0.5306958649845368,
+        "kept": 1.039301310043668,
+        "random mix keeps": 0.9737480423901664,
+        "question only keeps": 1.0091885043592377,
+        "cheap alone keeps": 0.9454148471615721
+      },
+      "0.7": {
+        "budget": 0.7,
+        "cost share": 0.6526593623212358,
+        "kept": 1.0411208151382825,
+        "random mix keeps": 0.9805704424568621,
+        "question only keeps": 1.022561863173217,
+        "cheap alone keeps": 0.9454148471615721
+      },
+      "chosen on validation, without simpleqa": {
+        "budget": 0.7,
+        "cost share": 0.6330803760874517,
+        "kept": 0.9848484848484849,
+        "random mix keeps": 0.9483113435043292,
+        "question only keeps": 0.9686520376175548,
+        "cheap alone keeps": 0.8631138975966561
+      },
+      "0.1, without simpleqa": {
+        "budget": 0.1,
+        "cost share": 0.08753510797997265,
+        "kept": 0.8902821316614419,
+        "random mix keeps": 0.8714593570519312,
+        "question only keeps": 0.8912298708609261,
+        "cheap alone keeps": 0.8631138975966561
+      },
+      "0.25, without simpleqa": {
+        "budget": 0.25,
+        "cost share": 0.21351628561578168,
+        "kept": 0.925287356321839,
+        "random mix keeps": 0.8892065621381586,
+        "question only keeps": 0.91901776384535,
+        "cheap alone keeps": 0.8631138975966561
+      },
+      "0.5, without simpleqa": {
+        "budget": 0.5,
+        "cost share": 0.46111686935330753,
+        "kept": 0.973876698014629,
+        "random mix keeps": 0.9240865213631982,
+        "question only keeps": 0.9519331243469173,
+        "cheap alone keeps": 0.8631138975966561
+      }
+    },
+    {
+      "chosen on validation": {
+        "budget": 0.4,
+        "cost share": 0.4072513819338081,
+        "kept": 1.0435906908016255,
+        "random mix keeps": 0.9863052075169132,
+        "question only keeps": 1.0206871074990764,
+        "cheap alone keeps": 0.9774658293313631
+      },
+      "0.1": {
+        "budget": 0.1,
+        "cost share": 0.09024751925454427,
+        "kept": 0.9996305873660879,
+        "random mix keeps": 0.9789811885594458,
+        "question only keeps": 0.9885482083487255,
+        "cheap alone keeps": 0.9774658293313631
+      },
+      "0.15": {
+        "budget": 0.15,
+        "cost share": 0.13399621113385948,
+        "kept": 1.0103435537495382,
+        "random mix keeps": 0.9799919530529141,
+        "question only keeps": 0.9935036657031889,
+        "cheap alone keeps": 0.9774658293313631
+      },
+      "0.2": {
+        "budget": 0.2,
+        "cost share": 0.18477567110117393,
+        "kept": 1.0192094569634282,
+        "random mix keeps": 0.9811651555631525,
+        "question only keeps": 1.0022164758034724,
+        "cheap alone keeps": 0.9774658293313631
+      },
+      "0.25": {
+        "budget": 0.25,
+        "cost share": 0.2526756317121256,
+        "kept": 1.027705947543406,
+        "random mix keeps": 0.9827339080525475,
+        "question only keeps": 1.005171776874769,
+        "cheap alone keeps": 0.9774658293313631
+      },
+      "0.3": {
+        "budget": 0.3,
+        "cost share": 0.2879531684720922,
+        "kept": 1.0339859623199112,
+        "random mix keeps": 0.983548956001235,
+        "question only keeps": 1.0076294459472401,
+        "cheap alone keeps": 0.9774658293313631
+      },
+      "0.4": {
+        "budget": 0.4,
+        "cost share": 0.4072513819338081,
+        "kept": 1.0435906908016255,
+        "random mix keeps": 0.9863052075169132,
+        "question only keeps": 1.0206871074990764,
+        "cheap alone keeps": 0.9774658293313631
+      },
+      "0.5": {
+        "budget": 0.5,
+        "cost share": 0.4854769113367425,
+        "kept": 1.0487624676763945,
+        "random mix keeps": 0.9881125207006163,
+        "question only keeps": 1.0225341706686368,
+        "cheap alone keeps": 0.9774658293313631
+      },
+      "0.6": {
+        "budget": 0.6,
+        "cost share": 0.556574688355507,
+        "kept": 1.0579977835241965,
+        "random mix keeps": 0.9897551551540837,
+        "question only keeps": 1.0265977096416699,
+        "cheap alone keeps": 0.9774658293313631
+      },
+      "0.7": {
+        "budget": 0.7,
+        "cost share": 0.6955176011614304,
+        "kept": 1.0683413372737347,
+        "random mix keeps": 0.9929652754308387,
+        "question only keeps": 1.033247137052087,
+        "cheap alone keeps": 0.9774658293313631
+      },
+      "chosen on validation, without simpleqa": {
+        "budget": 0.7,
+        "cost share": 0.6771620097149957,
+        "kept": 0.9921094160967912,
+        "random mix keeps": 0.961340869146501,
+        "question only keeps": 0.9848849279567626,
+        "cheap alone keeps": 0.8837453971593899
+      },
+      "0.1, without simpleqa": {
+        "budget": 0.1,
+        "cost share": 0.0847052483173914,
+        "kept": 0.9089952656496582,
+        "random mix keeps": 0.8903954904948419,
+        "question only keeps": 0.9058390320883746,
+        "cheap alone keeps": 0.8837453971593899
+      },
+      "0.25, without simpleqa": {
+        "budget": 0.25,
+        "cost share": 0.2854864365876855,
+        "kept": 0.9379274066280906,
+        "random mix keeps": 0.914438590947208,
+        "question only keeps": 0.9421643122288972,
+        "cheap alone keeps": 0.8837453971593899
+      },
+      "0.5, without simpleqa": {
+        "budget": 0.5,
+        "cost share": 0.4930177117945524,
+        "kept": 0.9721199368753288,
+        "random mix keeps": 0.9392899992877599,
+        "question only keeps": 0.9647553918990005,
+        "cheap alone keeps": 0.8837453971593899
+      }
+    },
+    {
+      "chosen on validation": {
+        "budget": 0.3,
+        "cost share": 0.28565966761585154,
+        "kept": 1.005028735632184,
+        "random mix keeps": 0.9536920169367199,
+        "question only keeps": 1.002514367816092,
+        "cheap alone keeps": 0.9367816091954023
+      },
+      "0.1": {
+        "budget": 0.1,
+        "cost share": 0.08333931092761213,
+        "kept": 0.9755747126436782,
+        "random mix keeps": 0.9405763531191583,
+        "question only keeps": 0.9576149425287356,
+        "cheap alone keeps": 0.9367816091954023
+      },
+      "0.15": {
+        "budget": 0.15,
+        "cost share": 0.13183662859430043,
+        "kept": 0.9809626436781609,
+        "random mix keeps": 0.9437202508711274,
+        "question only keeps": 0.970905172413793,
+        "cheap alone keeps": 0.9367816091954023
+      },
+      "0.2": {
+        "budget": 0.2,
+        "cost share": 0.1769173338700552,
+        "kept": 0.9888649425287357,
+        "random mix keeps": 0.9466426625588771,
+        "question only keeps": 0.9845545977011495,
+        "cheap alone keeps": 0.9367816091954023
+      },
+      "0.25": {
+        "budget": 0.25,
+        "cost share": 0.23723095608788536,
+        "kept": 1.0003591954022988,
+        "random mix keeps": 0.9505525666613468,
+        "question only keeps": 0.9910201149425287,
+        "cheap alone keeps": 0.9367816091954023
+      },
+      "0.3": {
+        "budget": 0.3,
+        "cost share": 0.28565966761585154,
+        "kept": 1.005028735632184,
+        "random mix keeps": 0.9536920169367199,
+        "question only keeps": 1.002514367816092,
+        "cheap alone keeps": 0.9367816091954023
+      },
+      "0.4": {
+        "budget": 0.4,
+        "cost share": 0.3877922332802771,
+        "kept": 1.0262212643678161,
+        "random mix keeps": 0.9603128850392004,
+        "question only keeps": 1.0140086206896552,
+        "cheap alone keeps": 0.9367816091954023
+      },
+      "0.5": {
+        "budget": 0.5,
+        "cost share": 0.47201656084889715,
+        "kept": 1.030890804597701,
+        "random mix keeps": 0.9657728297710715,
+        "question only keeps": 1.0226210507635733,
+        "cheap alone keeps": 0.9367816091954023
+      },
+      "0.6": {
+        "budget": 0.6,
+        "cost share": 0.5695267128050218,
+        "kept": 1.0391522988505748,
+        "random mix keeps": 0.9720940442686644,
+        "question only keeps": 1.0291118781460915,
+        "cheap alone keeps": 0.9367816091954023
+      },
+      "0.7": {
+        "budget": 0.7,
+        "cost share": 0.6797673829489816,
+        "kept": 1.0495689655172415,
+        "random mix keeps": 0.9792405301304846,
+        "question only keeps": 1.0369971264367817,
+        "cheap alone keeps": 0.9367816091954023
+      },
+      "chosen on validation, without simpleqa": {
+        "budget": 0.7,
+        "cost share": 0.7114272885197434,
+        "kept": 0.9660493827160493,
+        "random mix keeps": 0.9532110422203264,
+        "question only keeps": 0.9742321438689739,
+        "cheap alone keeps": 0.8425925925925927
+      },
+      "0.1, without simpleqa": {
+        "budget": 0.1,
+        "cost share": 0.08797594388165329,
+        "kept": 0.875514403292181,
+        "random mix keeps": 0.8521251200888841,
+        "question only keeps": 0.8734567901234569,
+        "cheap alone keeps": 0.8425925925925927
+      },
+      "0.25, without simpleqa": {
+        "budget": 0.25,
+        "cost share": 0.2072340830667953,
+        "kept": 0.9089506172839507,
+        "random mix keeps": 0.8714615431712788,
+        "question only keeps": 0.9032921810699588,
+        "cheap alone keeps": 0.8425925925925927
+      },
+      "0.5, without simpleqa": {
+        "budget": 0.5,
+        "cost share": 0.4818901154869008,
+        "kept": 0.9470164609053499,
+        "random mix keeps": 0.9159940612978801,
+        "question only keeps": 0.9486349666601066,
+        "cheap alone keeps": 0.8425925925925927
+      }
+    },
+    {
+      "chosen on validation": {
+        "budget": 0.3,
+        "cost share": 0.27516270226675965,
+        "kept": 0.988086642599278,
+        "random mix keeps": 0.9391271960600486,
+        "question only keeps": 0.9671706655007978,
+        "cheap alone keeps": 0.9180505415162455
+      },
+      "0.1": {
+        "budget": 0.1,
+        "cost share": 0.07960986272915242,
+        "kept": 0.9397111913357401,
+        "random mix keeps": 0.9227044075276426,
+        "question only keeps": 0.9292418772563178,
+        "cheap alone keeps": 0.9180505415162455
+      },
+      "0.15": {
+        "budget": 0.15,
+        "cost share": 0.13338020598407885,
+        "kept": 0.9552346570397112,
+        "random mix keeps": 0.9272201127389735,
+        "question only keeps": 0.9350180505415162,
+        "cheap alone keeps": 0.9180505415162455
+      },
+      "0.2": {
+        "budget": 0.2,
+        "cost share": 0.18237545533721267,
+        "kept": 0.9682310469314079,
+        "random mix keeps": 0.9313347991895595,
+        "question only keeps": 0.9476534296028881,
+        "cheap alone keeps": 0.9180505415162455
+      },
+      "0.25": {
+        "budget": 0.25,
+        "cost share": 0.2363565161680955,
+        "kept": 0.9772563176895308,
+        "random mix keeps": 0.9358682007442326,
+        "question only keeps": 0.9617328519855596,
+        "cheap alone keeps": 0.9180505415162455
+      },
+      "0.3": {
+        "budget": 0.3,
+        "cost share": 0.27516270226675965,
+        "kept": 0.988086642599278,
+        "random mix keeps": 0.9391271960600486,
+        "question only keeps": 0.9671706655007978,
+        "cheap alone keeps": 0.9180505415162455
+      },
+      "0.4": {
+        "budget": 0.4,
+        "cost share": 0.37728290015393784,
+        "kept": 1.0068592057761732,
+        "random mix keeps": 0.9477033866116873,
+        "question only keeps": 0.9815884476534296,
+        "cheap alone keeps": 0.9180505415162455
+      },
+      "0.5": {
+        "budget": 0.5,
+        "cost share": 0.48395350629625633,
+        "kept": 1.0151624548736462,
+        "random mix keeps": 0.9566617265235041,
+        "question only keeps": 0.9945848375451264,
+        "cheap alone keeps": 0.9180505415162455
+      },
+      "0.6": {
+        "budget": 0.6,
+        "cost share": 0.5720812583032135,
+        "kept": 1.0299638989169675,
+        "random mix keeps": 0.9640628127898492,
+        "question only keeps": 1.0066061229690082,
+        "cheap alone keeps": 0.9180505415162455
+      },
+      "0.7": {
+        "budget": 0.7,
+        "cost share": 0.6980920934621564,
+        "kept": 1.0328519855595668,
+        "random mix keeps": 0.9746453709541822,
+        "question only keeps": 1.0047886637641699,
+        "cheap alone keeps": 0.9180505415162455
+      },
+      "chosen on validation, without simpleqa": {
+        "budget": 0.7,
+        "cost share": 0.6749555697751659,
+        "kept": 0.9667359667359666,
+        "random mix keeps": 0.949394799115534,
+        "question only keeps": 0.9661643066688328,
+        "cheap alone keeps": 0.8487525987525987
+      },
+      "0.1, without simpleqa": {
+        "budget": 0.1,
+        "cost share": 0.07946436869065616,
+        "kept": 0.8695426195426196,
+        "random mix keeps": 0.8566845445975004,
+        "question only keeps": 0.8566391052087239,
+        "cheap alone keeps": 0.8487525987525987
+      },
+      "0.25, without simpleqa": {
+        "budget": 0.25,
+        "cost share": 0.21991306937345279,
+        "kept": 0.9007276507276506,
+        "random mix keeps": 0.8785505852095453,
+        "question only keeps": 0.9028066528066527,
+        "cheap alone keeps": 0.8487525987525987
+      },
+      "0.5, without simpleqa": {
+        "budget": 0.5,
+        "cost share": 0.4536869120038021,
+        "kept": 0.9464656964656964,
+        "random mix keeps": 0.9149461396870036,
+        "question only keeps": 0.9355509355509354,
+        "cheap alone keeps": 0.8487525987525987
+      }
+    }
+  ]
+}

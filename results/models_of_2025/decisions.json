@@ -1,0 +1,127 @@
+{
+  "questions": 11263,
+  "the strong model is": {
+    "better": 0.1536,
+    "equal": 0.7319,
+    "worse": 0.1145
+  },
+  "area under the ROC curve for 'the strong model is better'": {
+    "by the promised gain": 0.665,
+    "by the gain per dollar": 0.611
+  },
+  "never sending is right for this share of the questions": 0.8464,
+  "plans": {
+    "0.1": {
+      "sent": 0.1189,
+      "precision, sent questions where the strong model is better": 0.2606,
+      "recall, questions where it is better that were sent": 0.2017,
+      "F1": 0.2274,
+      "accuracy of sending only where it is better": 0.7895,
+      "sent for nothing, equal quality": 0.0796,
+      "sent and made worse": 0.0083,
+      "compared with the strong model alone": {
+        "answer worse": 0.1226,
+        "answer better": 0.1063
+      },
+      "answer worse than the strong model's, by benchmark": {
+        "aime": 0.1071,
+        "arena-hard": 0.2153,
+        "gpqa": 0.1414,
+        "hle": 0.1907,
+        "livecodebench": 0.1825,
+        "livemathbench": 0.069,
+        "mmlu-pro": 0.0265,
+        "simpleqa": 0.1291
+      }
+    },
+    "0.25": {
+      "sent": 0.2824,
+      "precision, sent questions where the strong model is better": 0.2116,
+      "recall, questions where it is better that were sent": 0.389,
+      "F1": 0.2741,
+      "accuracy of sending only where it is better": 0.6835,
+      "sent for nothing, equal quality": 0.2074,
+      "sent and made worse": 0.0153,
+      "compared with the strong model alone": {
+        "answer worse": 0.0938,
+        "answer better": 0.0993
+      },
+      "answer worse than the strong model's, by benchmark": {
+        "aime": 0.1071,
+        "arena-hard": 0.2028,
+        "gpqa": 0.0707,
+        "hle": 0.1715,
+        "livecodebench": 0.0459,
+        "livemathbench": 0.069,
+        "mmlu-pro": 0.0166,
+        "simpleqa": 0.1051
+      }
+    },
+    "0.5": {
+      "sent": 0.5086,
+      "precision, sent questions where the strong model is better": 0.177,
+      "recall, questions where it is better that were sent": 0.5861,
+      "F1": 0.2719,
+      "accuracy of sending only where it is better": 0.5179,
+      "sent for nothing, equal quality": 0.3896,
+      "sent and made worse": 0.0289,
+      "compared with the strong model alone": {
+        "answer worse": 0.0636,
+        "answer better": 0.0856
+      },
+      "answer worse than the strong model's, by benchmark": {
+        "aime": 0.1071,
+        "arena-hard": 0.1389,
+        "gpqa": 0.0253,
+        "hle": 0.1077,
+        "livecodebench": 0.001,
+        "livemathbench": 0.0431,
+        "mmlu-pro": 0.0078,
+        "simpleqa": 0.0846
+      }
+    }
+  },
+  "calibration, promised and real gain in ten groups": [
+    [
+      -0.245,
+      -0.249
+    ],
+    [
+      -0.118,
+      -0.113
+    ],
+    [
+      -0.028,
+      -0.027
+    ],
+    [
+      0.01,
+      -0.009
+    ],
+    [
+      0.025,
+      0.02
+    ],
+    [
+      0.057,
+      0.048
+    ],
+    [
+      0.098,
+      0.098
+    ],
+    [
+      0.134,
+      0.145
+    ],
+    [
+      0.181,
+      0.181
+    ],
+    [
+      0.286,
+      0.303
+    ]
+  ],
+  "mean difference of the ten groups": 0.007
+}

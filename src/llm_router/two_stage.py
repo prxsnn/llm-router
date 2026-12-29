@@ -104,8 +104,8 @@ def fit_plans(
     """Thresholds for every spending plan, and again for other ratios of the two prices.
 
     `valid` and `test` hold the arguments that `fit` takes after the budget. Returns the plans and
-    their test results, then the same two by price gap. For the gaps the second opinion costs as
-    much as the cheap answer: in the gateway it is often the cheap model again, or one like it.
+    their test results, then the same two by price gap. For the gaps the second opinion, where it is
+    asked, costs as much as the cheap answer: often it is the cheap model again, or one like it.
     """
     plans, results, by_gap, gap_results = {}, {}, {}, {}
 
@@ -127,7 +127,8 @@ def fit_plans(
 
         def priced(part: tuple, scale: float = gap / now) -> tuple:
             *known, costs = part
-            return *known, Costs(costs.cheap, costs.cheap, costs.strong * scale)
+            second = np.where(costs.second > 0, costs.cheap, 0)
+            return *known, Costs(costs.cheap, second, costs.strong * scale)
 
         by_gap[str(gap)], gap_results[str(gap)] = {}, {}
         for share in (*shares, 0.8, 0.9):

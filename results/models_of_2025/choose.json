@@ -55,104 +55,133 @@
   },
   "rank correlation of the predicted and the real bill": {
     "ridge, question": 0.5673012726621877,
-    "trees, question": 0.6462726881485344,
-    "trees, question and cheap answer": 0.7601238949751804
+    "trees, question": 0.6368852814487256,
+    "trees, question and cheap answer": 0.752321983755483
   },
   "question only": {
     "ridge, question": {
-      "gain_captured": 0.10225934069249697,
-      "quality_at_25pct_cost": 0.5826056563882891,
-      "quality_at_50pct_cost": 0.5930434782608696,
-      "quality_at_75pct_cost": 0.6082043181135598,
-      "cost_share_for_95pct_quality": 0.07938717291918575,
-      "cost_share_for_98pct_quality": 0.4675457610005704,
-      "cost_share_for_100pct_quality": 0.5873886504790248
+      "gain_captured": 0.14472345994134292,
+      "quality_at_25pct_cost": 0.585470818578033,
+      "quality_at_50pct_cost": 0.5969565217391305,
+      "quality_at_75pct_cost": 0.6165271328374142,
+      "cost_share_for_95pct_quality": 0.10871570725454352,
+      "cost_share_for_98pct_quality": 0.2909139049970355,
+      "cost_share_for_100pct_quality": 0.526231452631704
     },
     "trees, question": {
-      "gain_captured": 0.10611761695820361,
-      "quality_at_25pct_cost": 0.582608695652174,
-      "quality_at_50pct_cost": 0.5960869565217392,
-      "quality_at_75pct_cost": 0.6074153676251288,
-      "cost_share_for_95pct_quality": 0.07697507136327947,
-      "cost_share_for_98pct_quality": 0.3599088784636866,
-      "cost_share_for_100pct_quality": 0.6533541213660189
+      "gain_captured": 0.15218292684235143,
+      "quality_at_25pct_cost": 0.5880434782608697,
+      "quality_at_50pct_cost": 0.5993478260869566,
+      "quality_at_75pct_cost": 0.6158695652173913,
+      "cost_share_for_95pct_quality": 0.0871321122555307,
+      "cost_share_for_98pct_quality": 0.25743629627056497,
+      "cost_share_for_100pct_quality": 0.5286238881915469
     },
     "trees, with embedding": {
-      "gain_captured": 0.20450660283286357,
-      "quality_at_25pct_cost": 0.5899937764031825,
-      "quality_at_50pct_cost": 0.6128260869565217,
-      "quality_at_75pct_cost": 0.6262959782775838,
-      "cost_share_for_95pct_quality": 0.05999732185532074,
-      "cost_share_for_98pct_quality": 0.235160366481414,
-      "cost_share_for_100pct_quality": 0.343304425095863
+      "gain_captured": 0.21757704839350084,
+      "quality_at_25pct_cost": 0.5975816027437281,
+      "quality_at_50pct_cost": 0.609839231059538,
+      "quality_at_75pct_cost": 0.6280434782608696,
+      "cost_share_for_95pct_quality": 0.0699823551040798,
+      "cost_share_for_98pct_quality": 0.1688038580951902,
+      "cost_share_for_100pct_quality": 0.2958574971337679
     }
   },
   "with answer check": {
     "ridge, question": {
-      "gain_captured": 0.21451059093022187,
-      "quality_at_25pct_cost": 0.5949561816772734,
-      "quality_at_50pct_cost": 0.6096278822724582,
-      "quality_at_75pct_cost": 0.6241304347826088,
-      "cost_share_for_95pct_quality": 0.07967660069014737,
-      "cost_share_for_98pct_quality": 0.20229114675861942,
-      "cost_share_for_100pct_quality": 0.28747998576107897
+      "gain_captured": 0.22255811466318948,
+      "quality_at_25pct_cost": 0.5943478260869566,
+      "quality_at_50pct_cost": 0.6141304347826088,
+      "quality_at_75pct_cost": 0.6278260869565218,
+      "cost_share_for_95pct_quality": 0.06858244588433231,
+      "cost_share_for_98pct_quality": 0.21033876348012126,
+      "cost_share_for_100pct_quality": 0.33227243837739956
     },
     "trees, question": {
-      "gain_captured": 0.220269311735162,
+      "gain_captured": 0.23354423402172544,
       "quality_at_25pct_cost": 0.5969565217391305,
-      "quality_at_50pct_cost": 0.6134782608695653,
-      "quality_at_75pct_cost": 0.6210869565217392,
-      "cost_share_for_95pct_quality": 0.07254268239106378,
-      "cost_share_for_98pct_quality": 0.1846953499005045,
-      "cost_share_for_100pct_quality": 0.27440592914644857
+      "quality_at_50pct_cost": 0.611446348373755,
+      "quality_at_75pct_cost": 0.6269565217391305,
+      "cost_share_for_95pct_quality": 0.05739240915006034,
+      "cost_share_for_98pct_quality": 0.15361357800537817,
+      "cost_share_for_100pct_quality": 0.2721620585966367
     },
     "trees, question and cheap answer": {
-      "gain_captured": 0.23120340957368518,
-      "quality_at_25pct_cost": 0.6036956521739131,
-      "quality_at_50pct_cost": 0.6106521739130435,
-      "quality_at_75pct_cost": 0.6211031821066473,
-      "cost_share_for_95pct_quality": 0.06637865852109305,
-      "cost_share_for_98pct_quality": 0.14158837821537654,
-      "cost_share_for_100pct_quality": 0.20838577266097144
+      "gain_captured": 0.254961256292919,
+      "quality_at_25pct_cost": 0.6052595769134274,
+      "quality_at_50pct_cost": 0.6154347826086957,
+      "quality_at_75pct_cost": 0.6271739130434784,
+      "cost_share_for_95pct_quality": 0.051244905851825534,
+      "cost_share_for_98pct_quality": 0.13096788381577318,
+      "cost_share_for_100pct_quality": 0.19686740350087292
     },
     "trees, with embedding": {
-      "gain_captured": 0.2257001031085,
-      "quality_at_25pct_cost": 0.5965713632623943,
-      "quality_at_50pct_cost": 0.6102232268366835,
-      "quality_at_75pct_cost": 0.6274898910742406,
-      "cost_share_for_95pct_quality": 0.08363993789807202,
-      "cost_share_for_98pct_quality": 0.18641013512593926,
-      "cost_share_for_100pct_quality": 0.3296709235508518
+      "gain_captured": 0.23817928398151061,
+      "quality_at_25pct_cost": 0.5958695652173913,
+      "quality_at_50pct_cost": 0.6145193056929139,
+      "quality_at_75pct_cost": 0.6236956521739131,
+      "cost_share_for_95pct_quality": 0.06148020004658145,
+      "cost_share_for_98pct_quality": 0.17953256227821812,
+      "cost_share_for_100pct_quality": 0.2821593948713131
     }
   },
   "second opinion": {
     "deepseek-v3.1-terminus": {
-      "gain_captured": 0.23120340957368518,
-      "quality_at_25pct_cost": 0.6036956521739131,
-      "quality_at_50pct_cost": 0.6106521739130435,
-      "quality_at_75pct_cost": 0.6211031821066473,
-      "cost_share_for_95pct_quality": 0.06637865852109305,
-      "cost_share_for_98pct_quality": 0.14158837821537654,
-      "cost_share_for_100pct_quality": 0.20838577266097144
+      "gain_captured": 0.254961256292919,
+      "quality_at_25pct_cost": 0.6052595769134274,
+      "quality_at_50pct_cost": 0.6154347826086957,
+      "quality_at_75pct_cost": 0.6271739130434784,
+      "cost_share_for_95pct_quality": 0.051244905851825534,
+      "cost_share_for_98pct_quality": 0.13096788381577318,
+      "cost_share_for_100pct_quality": 0.19686740350087292
     },
     "deepseek-v3-0324": {
-      "gain_captured": 0.208115444253003,
-      "quality_at_25pct_cost": 0.5991304347826087,
-      "quality_at_50pct_cost": 0.6061806622665096,
-      "quality_at_75pct_cost": 0.6204694222486948,
-      "cost_share_for_95pct_quality": 0.05910611855277941,
-      "cost_share_for_98pct_quality": 0.17198582615909352,
-      "cost_share_for_100pct_quality": 0.26263825148890446
+      "gain_captured": 0.24009469896980173,
+      "quality_at_25pct_cost": 0.6004347826086958,
+      "quality_at_50pct_cost": 0.6147885515897832,
+      "quality_at_75pct_cost": 0.6258695652173913,
+      "cost_share_for_95pct_quality": 0.053313340652762664,
+      "cost_share_for_98pct_quality": 0.1392923911798421,
+      "cost_share_for_100pct_quality": 0.25491796431548774
     },
     "kimi-k2-0905": {
-      "gain_captured": 0.20211609899208252,
-      "quality_at_25pct_cost": 0.5956521739130435,
-      "quality_at_50pct_cost": 0.6068401559219223,
-      "quality_at_75pct_cost": 0.6189130434782609,
-      "cost_share_for_95pct_quality": 0.0769916762921005,
-      "cost_share_for_98pct_quality": 0.1576631509784785,
-      "cost_share_for_100pct_quality": 0.28745801559827266
+      "gain_captured": 0.23798784669197998,
+      "quality_at_25pct_cost": 0.6016523750332065,
+      "quality_at_50pct_cost": 0.6130828188820808,
+      "quality_at_75pct_cost": 0.6221411708320195,
+      "cost_share_for_95pct_quality": 0.059989355431291205,
+      "cost_share_for_98pct_quality": 0.13684002862434838,
+      "cost_share_for_100pct_quality": 0.24902965055154622
     }
   },
-  "smallest budget that matches the strong model": 0.25
+  "when to ask for it": {
+    "always": {
+      "gain_captured": 0.24717737727701772,
+      "quality_at_25pct_cost": 0.602608695652174,
+      "quality_at_50pct_cost": 0.6147826086956523,
+      "quality_at_75pct_cost": 0.6273913043478261,
+      "cost_share_for_95pct_quality": 0.06897238828363364,
+      "cost_share_for_98pct_quality": 0.1422799675171245,
+      "cost_share_for_100pct_quality": 0.23793195737468845
+    },
+    "never": {
+      "gain_captured": 0.24876516034916601,
+      "quality_at_25pct_cost": 0.5994294039570581,
+      "quality_at_50pct_cost": 0.6139130434782609,
+      "quality_at_75pct_cost": 0.6276086956521739,
+      "cost_share_for_95pct_quality": 0.055360923523478225,
+      "cost_share_for_98pct_quality": 0.15710318263320477,
+      "cost_share_for_100pct_quality": 0.25975081533937205
+    },
+    "multiple choice": {
+      "gain_captured": 0.254961256292919,
+      "quality_at_25pct_cost": 0.6052595769134274,
+      "quality_at_50pct_cost": 0.6154347826086957,
+      "quality_at_75pct_cost": 0.6271739130434784,
+      "cost_share_for_95pct_quality": 0.051244905851825534,
+      "cost_share_for_98pct_quality": 0.13096788381577318,
+      "cost_share_for_100pct_quality": 0.19686740350087292
+    }
+  },
+  "smallest budget that matches the strong model": 0.2
 }

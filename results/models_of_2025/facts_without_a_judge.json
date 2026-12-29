@@ -1,0 +1,25 @@
+{
+  "facts, right": {
+    "by the judge": {
+      "qwen3-235b-a22b-2507": 0.5402,
+      "gpt-5": 0.4803
+    },
+    "by the text": {
+      "qwen3-235b-a22b-2507": 0.4568,
+      "gpt-5": 0.385
+    }
+  },
+  "the judge accepts an answer that contains the known one": {
+    "qwen3-235b-a22b-2507": 0.9689,
+    "gpt-5": 0.9879
+  },
+  "router's facts from the judge, from its saved score and from its bill": [
+    0.5715,
+    0.5715
+  ],
+  "all questions, facts graded by the text": {
+    "router keeps": 1.0059,
+    "random mix keeps": 0.9527,
+    "cheap alone keeps": 0.9385
+  }
+}

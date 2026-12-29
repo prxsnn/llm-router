@@ -3,6 +3,8 @@
 Read this in order. Each part has the idea, a picture or worked example, the file to open, and curious
 questions with answers. Cover the answers, say yours out loud, then compare.
 
+Short of time? Read [`INTERVIEW.md`](INTERVIEW.md) first, then parts 3, 6 and 9 here.
+
 | Part | Topic | Time |
 | --- | --- | --- |
 | 1 | The problem | 20 min |
@@ -13,7 +15,7 @@ questions with answers. Cover the answers, say yours out loud, then compare.
 | 6 | Checking the cheap answer | 60 min |
 | 7 | Two decisions and fixed thresholds | 60 min |
 | 8 | Where it breaks | 45 min |
-| 9 | The same test with GPT-5 | 60 min |
+| 9 | The same test with GPT-5, and how to doubt it | 90 min |
 | 10 | The gateway | 90 min |
 | 11 | Prove that you own it | 2 to 3 hours |
 
@@ -171,14 +173,68 @@ flowchart LR
 The target is `strong quality - cheap quality`: 1 when only GPT-4 is right, 0 when they tie, -1 when only Yi is
 right.
 
+### The maths of one tree, by hand
+
+Six questions. The feature is "do the two cheap answers agree?". The target is what GPT-5 adds.
+
+| | differ | differ | differ | agree | agree | agree |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Target | 1 | 1 | 0 | 0 | 0 | -1 |
+
+**Step 1, start with the average.** (1 + 1 + 0 + 0 + 0 - 1) / 6 = 0.167. Everyone gets this prediction.
+
+**Step 2, what is left over?** Target minus prediction: 0.833, 0.833, -0.167 | -0.167, -0.167, -1.167. The left three add up to **1.5**, the right three to **-1.5**.
+
+**Step 3, is this a good split?** For each side: sum², divided by (count + λ). λ is a brake against trusting small groups, and here it is 5.
+
+```
+left  1.5² / (3 + 5) = 0.281
+right 1.5² / (3 + 5) = 0.281      before the split: 0² / (6 + 5) = 0
+gain of the split = 0.281 + 0.281 - 0 = 0.56
+```
+
+The tree tries every feature and every limit, and takes the split with the largest gain.
+
+**Step 4, what does each leaf say?** Sum / (count + λ): 1.5 / 8 = **0.19** on the left, **-0.19** on the right.
+
+**Step 5, take a small step.** The learning rate is 0.03, so the new prediction on the left is 0.167 + 0.03 × 0.19 = 0.172. Then the next tree looks at what is still left over. After 200 trees the
+small steps add up.
+
+**Where is the gradient?** For the squared error ½ (target - prediction)², the slope with respect to the prediction is prediction - target. The leftover is the negative slope. So "learn the
+leftovers" and "walk downhill on the error" are the same thing here. That is the *gradient* in gradient boosting. With another error function only the leftovers change.
+
+**What makes LightGBM fast?** It puts each feature into at most 255 bins and only tries the borders between bins (**histogram**). And it always splits the leaf that gains most (**leaf-wise**), while the
+classic way grows a whole level at a time. Leaf-wise trees learn more with the same number of leaves, but they can grow one very deep branch around a few examples. The brakes are `num_leaves`,
+`min_child_samples` and λ.
+
+```mermaid
+flowchart TD
+    subgraph L["Level-wise: everything on a level"]
+        A --> B
+        A --> C
+        B --> D
+        B --> E
+        C --> F
+        C --> G
+    end
+    subgraph W["Leaf-wise: only the most useful leaf"]
+        H --> I
+        H --> J
+        J --> K
+        J --> M
+        M --> N
+        M --> O
+    end
+```
+
 **Curious: why did a "smarter" model not win?**
 All of them read the same question. When very different models stop at the same place, the missing thing is
 information, not model power.
 
-**Curious: why 0.03 learning rate and 400 trees?**
+**Curious: why 0.03 learning rate and 400 trees (200 for the models of 2025)?**
 A small step per tree with many trees generalises better than a few large steps. `min_child_samples=60` stops
 a leaf from being built on a handful of prompts. More and smaller trees were tried on validation. They did not
-help.
+help on this data. On the smaller data of part 9 they helped a lot.
 
 **Curious: why predict the gain and not "is Yi wrong"?**
 If Yi is wrong and GPT-4 is also wrong, escalating buys nothing. Per dollar: gain 32.8%, "Yi is wrong" 28.8%.
@@ -192,7 +248,7 @@ Open `src/llm_router/answers.py` and `scripts/04_answer_check.py`.
 Before the exam you can guess whether a student will fail. After reading their answer sheet you can guess much
 better. That is the whole idea.
 
-16 numbers go into the check:
+16 numbers go into the check. Agreement is left blank when no second model is asked (part 9):
 
 - **10 about the question:** characters, words, lines, share of digits, share of non-English characters, question
   marks, number of options, contains code, mean word length, length of the last paragraph.
@@ -249,7 +305,7 @@ problems cost a lot, so it holds back there, and most misses are there.
 
 - **New kinds of question.** Leave HellaSwag out of training and the router does worse than random on it. With
   250 graded examples it recovers. The idea "agreement means correct everywhere" was tested and is wrong.
-- **Small price gap.** When GPT-4 is only 2 to 3 times more expensive, two extra calls cost more than they save.
+- **Small price gap.** When GPT-4 is only 2 to 3 times more expensive than Yi, two extra calls cost more than they save.
 - **New models.** The trained router does not survive a change of models. Part 9 shows it.
 
 **Curious: why would more examples make MMLU slightly worse?**
@@ -271,16 +327,61 @@ questions) and the cheap one is Qwen3-235B ($0.70, 57% right).
 
 ![Models of 2025](../results/figures/models_of_2025.png)
 
-Read the picture from left to right. The dotted line is luck. Orange uses only the question. Blue also checks the cheap answer. The
-pale band shows the worst and the best of ten random splits.
+Read the picture from left to right. The dotted line is luck. Orange is a table that only guesses the kind of question. Blue is the router. The
+pale band is the 95% interval.
 
-**Curious: why ten splits? There was already a confidence interval.**
-The interval asks "what if I had drawn other test questions from this same test set?" It can't know that the whole test set was an
-easy one. The first split gave 103.3%, the ten others 100.3% on average.
+### Doubt 1: is it a lucky test set?
+
+The first split gave 103.3%. Ten other splits gave 100.3% on average. Better, but ten random splits share many questions, so their spread is no confidence interval.
+The answer is **cross-validation**: cut the questions into five parts, let each part be the test once, and learn on the other four.
+
+```mermaid
+flowchart LR
+    subgraph T1["Turn 1"]
+        A1[TEST] --- B1[learn] --- C1[learn] --- D1[learn] --- E1[learn]
+    end
+    subgraph T2["Turn 2"]
+        A2[learn] --- B2[TEST] --- C2[learn] --- D2[learn] --- E2[learn]
+    end
+```
+
+**Nested** means that every choice is made again in each turn, without the test part. Otherwise you choose the settings with the help of the questions you are later tested on.
+
+### Doubt 2: did it learn, or remember?
+
+![Learned or remembered](../results/figures/learned_or_remembered.png)
+
+Compare the score on seen and on new questions. The first version had 68% and 24%. That is a student who knows last year's exam by heart. Smaller trees have less room to
+remember: 41% and 25%.
+
+**Curious: why did large trees work on the older data?**
+It has 21,897 training prompts, more than three times as many. The same tree has to be right for more questions, so there is less to remember.
+
+### Doubt 3: does every part of it earn its money?
+
+The second opinion was a clear win in 2023, so it was taken over without a test. On the new data, always asking was a little worse than never asking. The reason: two long texts can say the same with
+other words, and the word comparison calls that a disagreement. Two letters, C and C, can't be misunderstood. So now it is asked only on multiple choice.
+
+### Doubt 4: would a much simpler rule do?
+
+![What each step adds](../results/figures/same_money.png)
+
+All of them spend the same money. Random keeps 95.0%, a table by guessed kind 98.3%, the router 100.9%. So more than half of the way is "know which kind of question this is", and the rest is
+"look at the answer".
+
+### Doubt 5: is it only this mix of questions?
+
+**Worked example.** Two benchmarks. A has 90 questions, and the router keeps 105% there. B has 10, and it keeps 85%. Every question the same (**micro**): 0.9 × 105 + 0.1 × 85 = 103%.
+Every benchmark the same (**macro**): (105 + 85) / 2 = 95%. Same router, two honest numbers.
+
+Here it is 100.9% and 95.5%, because 38% of the questions are short facts, and the router is very good there.
+
+**Curious: which of the two should I say?**
+The first with the word "average", and the second as soon as somebody asks what it depends on.
 
 **Curious: why is the cheap model better than GPT-5 on SimpleQA?**
-SimpleQA asks for rare facts, such as a year or a name. That is memory, not reasoning. In this benchmark Qwen3 got 55% right and
-GPT-5 48%.
+SimpleQA asks for rare facts, such as a year or a name. That is memory, not reasoning. In this benchmark Qwen3 got 54% right and
+GPT-5 48%. Nobody outside can tell whether it saw similar questions in training.
 
 ![By benchmark](../results/figures/by_benchmark_2025.png)
 
@@ -289,8 +390,8 @@ Look at the code and expert rows. The router lies between the two models there. 
 that only writes code, this plan would be a step down from GPT-5.
 
 **Curious: then why not just send code to GPT-5?**
-That is what the setting `ALWAYS_STRONG=code` does. Code rises from 80% to 89%, and the cost from 24% to 29%. For expert questions the same
-trick costs 70%, because GPT-5 thinks longest there and is still wrong three times out of four.
+That is what the setting `ALWAYS_STRONG=code` does. Code rises from 85% to 89%, and the cost from 24.5% to 27.6%. With expert questions as
+well it costs 68.5%, because GPT-5 thinks longest there and is still wrong three times out of four.
 
 **Curious: why was the old router worse than random?**
 It had learned "where does GPT-4 beat Yi?". For GPT-5 and Qwen3 the answer is different, so its scores pointed to the wrong questions.
@@ -321,7 +422,7 @@ sequenceDiagram
     Gateway->>Gateway: key, rate limit, cache, budget, decision 1
     par at the same time
         Gateway->>Cheap: messages
-        Gateway->>Second: messages
+        Gateway->>Second: messages, only on multiple choice
     end
     Gateway->>Gateway: decision 2
     opt worth its price
@@ -338,6 +439,10 @@ takes the next order while the kitchen cooks.
 **Curious: why does the wait double after each failed try, with some randomness?**
 If a provider is overloaded, retrying at once makes it worse. Doubling gives it air. Randomness stops a thousand
 clients from returning at the same moment.
+
+**Curious: what if a model answers with nothing?**
+It happens. A thinking model can use up all its tokens before it writes a word. An empty cheap answer goes to the strong model. If the strong one is empty, the user gets
+the cheap answer, marked as a fallback.
 
 **Curious: why cache only when temperature is 0?**
 A higher temperature asks for variety. Returning the same answer again would break that.
@@ -363,6 +468,7 @@ Do these without help. They are what an interviewer will probe.
    `data/table.parquet` and write a cause, such as "cheap model made an arithmetic slip". Count the causes. This is
    your own evidence, and few candidates have it.
 5. **Run it.** Start the gateway, send ten prompts, and explain each decision on the dashboard.
-6. **Predict the new results, then check** in `results/models_of_2025/`: the 25% plan without SimpleQA *(91.8%)*, the old router's
-   40% plan *(costs 81%, keeps 95.8%)*, and training with 1,000 questions *(101.9% on the first split)*.
-7. **Explain it in three minutes** to someone who is not technical.
+6. **Predict the new results, then check** in `results/models_of_2025/`: the 25% plan without SimpleQA *(93.3%)*, the old router's
+   40% plan *(costs 81%, keeps 95.8%)*, and training with 1,000 questions *(102.3% on the first split)*.
+7. **Explain the four lines** in `results/models_of_2025/learned_or_remembered.json` to somebody, without the word "overfitting".
+8. **Explain it in two minutes** to someone who is not technical.

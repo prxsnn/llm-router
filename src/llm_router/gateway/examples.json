@@ -5,6 +5,7 @@
    "second_opinion": "deepseek-v3.1-terminus",
    "strong": "gpt-5"
   },
+  "questions": 11263,
   "prices": {
    "qwen3-235b-a22b-2507": [
     0.09,
@@ -20,72 +21,81 @@
    ]
   },
   "cheap": {
-   "cost": 0.024369177331272772,
-   "kept": 0.9443123510876319
+   "cost": 0.0244,
+   "kept": 0.9347
   },
   "plans": {
    "0.1": {
-    "cost": 0.09195991580243375,
-    "kept": 0.9719636245682644,
-    "low": 0.9397111913357401,
-    "high": 0.9996305873660879,
-    "random": 0.9481384725425126
+    "cost": 0.1,
+    "kept": 0.9737,
+    "low": 0.9596,
+    "high": 0.9883,
+    "random": 0.9398,
+    "kind": 0.9524
    },
    "0.15": {
-    "cost": 0.14113569583270458,
-    "kept": 0.9831404973680391,
-    "low": 0.9552346570397112,
-    "high": 1.0103435537495382,
-    "random": 0.9509645383507145
+    "cost": 0.1512,
+    "kept": 0.9877,
+    "low": 0.9746,
+    "high": 1.0017,
+    "random": 0.9433,
+    "kind": 0.9654
    },
    "0.2": {
-    "cost": 0.19048268667694632,
-    "kept": 0.9913308710172076,
-    "low": 0.9652951699463328,
-    "high": 1.0192094569634282,
-    "random": 0.9537581646616076
+    "cost": 0.199,
+    "kept": 0.999,
+    "low": 0.9862,
+    "high": 1.0125,
+    "random": 0.9464,
+    "kind": 0.9744
    },
    "0.25": {
-    "cost": 0.2429365824151204,
-    "kept": 1.0034402232002437,
-    "low": 0.9772563176895308,
-    "high": 1.027705947543406,
-    "random": 0.956627865474234
+    "cost": 0.2504,
+    "kept": 1.0086,
+    "low": 0.9964,
+    "high": 1.0218,
+    "random": 0.9498,
+    "kind": 0.9831
    },
    "0.3": {
-    "cost": 0.29143309812156565,
-    "kept": 1.010445495263132,
-    "low": 0.9853309481216459,
-    "high": 1.0339859623199112,
-    "random": 0.9594374557492873
+    "cost": 0.2968,
+    "kept": 1.0175,
+    "low": 1.0051,
+    "high": 1.0302,
+    "random": 0.9529,
+    "kind": 0.9901
    },
    "0.4": {
-    "cost": 0.3927773736722381,
-    "kept": 1.0236146688312115,
-    "low": 1.0068592057761732,
-    "high": 1.0435906908016255,
-    "random": 0.9651762781300748
+    "cost": 0.3931,
+    "kept": 1.0282,
+    "low": 1.0164,
+    "high": 1.0408,
+    "random": 0.9593,
+    "kind": 1.0007
    },
    "0.5": {
-    "cost": 0.4893607836058842,
-    "kept": 1.0324991553009413,
-    "low": 1.0151624548736462,
-    "high": 1.0487624676763945,
-    "random": 0.9706523046405037
+    "cost": 0.4918,
+    "kept": 1.0363,
+    "low": 1.0245,
+    "high": 1.0486,
+    "random": 0.9658,
+    "kind": 1.0114
    },
    "0.6": {
-    "cost": 0.57560540261516,
-    "kept": 1.0418873287972414,
-    "low": 1.0282647584973166,
-    "high": 1.0579977835241965,
-    "random": 0.975617165289212
+    "cost": 0.5945,
+    "kept": 1.0441,
+    "low": 1.0327,
+    "high": 1.0558,
+    "random": 0.9727,
+    "kind": 1.0224
    },
    "0.7": {
-    "cost": 0.6843494808174161,
-    "kept": 1.0464120854537964,
-    "low": 1.0328519855595668,
-    "high": 1.0683413372737347,
-    "random": 0.9818072636671078
+    "cost": 0.6925,
+    "kept": 1.0498,
+    "low": 1.0391,
+    "high": 1.0608,
+    "random": 0.9792,
+    "kind": 1.0328
    }
   }
  },
@@ -271,37 +281,37 @@
    }
   },
   {
-   "id": "simpleqa-3961",
+   "id": "simpleqa-825",
    "kind": "The strong model fixed it",
    "source": "SimpleQA",
-   "question": "Who won the first football game between Emory and Henry College and Virginia Tech?",
-   "prompt": "Who won the first football game between Emory and Henry College and Virginia Tech?",
+   "question": "What was the name of Project Zero Dawn's Extinction Failsafe Protocol in the video game Horizon Zero Dawn (2017)?",
+   "prompt": "What was the name of Project Zero Dawn's Extinction Failsafe Protocol in the video game Horizon Zero Dawn (2017)?",
    "answers": {
     "cheap": {
      "model": "qwen3-235b-a22b-2507",
-     "text": "The first football game between Emory & Henry College and Virginia Tech was played on **September 24, 1893**. **Virginia Tech** (then known as Virginia Agricultural and Mechanical College) won the game. The final score was **Virginia Tech 10, Emory & Henry 0**. This game marked the first-ever football game in Virginia Tech's history.",
+     "text": "The name of Project Zero Dawn's Extinction Failsafe Protocol in the video game *Horizon Zero Dawn* (2017) is **\"Elysium\"**.\n\nThis protocol was designed as a last resort to ensure the survival of humanity in the event that the main terraforming and repopulation systems of Project Zero Dawn failed. If the primary systems could not restore Earth's biosphere and repopulate humanity, the Elysium protocol would launch a colony ship—also named *Elysium*—carrying human embryos and AI-guided systems to a habitable exoplanet to restart civilization elsewhere.",
      "right": false,
      "tokens": [
-      24,
-      81
+      47,
+      129
      ]
     },
     "second_opinion": {
      "model": "deepseek-v3.1-terminus",
-     "text": "That's a great question that touches on a very old and significant rivalry!\n\nThe first football game between Emory & Henry College and Virginia Tech was played on **October 21, 1893**.\n\nThe winner was **Virginia Tech** (which was then known as Virginia Agricultural and Mechanical College, or VAMC).\n\nThe final score was **VAMC 12, Emory & Henry 4**.\n\nThis game is historically important because it is considered the very first **college football game ever played in the state of Virginia**. The two teams met many times over the following decades, making it one of the oldest rivalries in the southern United States.",
-     "right": false,
+     "text": "Excellent question! This is a key piece of the lore in *Horizon Zero Dawn*.\n\nThe Extinction Failsafe Protocol of Project Zero Dawn was called ****HADES****.\n\nHere's a bit more detail to provide context:\n\n*   **Purpose:** Project Zero Dawn was not designed to stop the Faro Plague, but to rebuild life after it had consumed the planet. HADES was a subordinate function (or sub-function) of the AI known as **GAIA**. Its specific role was to act as a \"kill-switch.\"\n*   **Function:** If GAIA's new biosphere was deemed irrevocably flawed or corrupted and unable to support life, HADES would be activated. It would dismantle GAIA's work, trigger a global sterilization event (effectively re-activating the Faro robots), and reset the environment, allowing the system to try again from scratch.\n*   **The Problem:** Decades after the project succeeded, an external signal of unknown origin transformed HADES from a passive failsafe into a sentient, malicious AI. It attempted to seize control of GAIA Prime to fulfill its destructive purpose, leading to the events of the game.\n\nSo, in short: **HADES** is the name you're looking for.",
+     "right": true,
      "tokens": [
-      20,
-      133
+      30,
+      262
      ]
     },
     "strong": {
      "model": "gpt-5",
-     "text": "Emory & Henry College.",
+     "text": "HADES.",
      "right": true,
      "tokens": [
-      22,
-      972
+      42,
+      333
      ]
     }
    }
@@ -338,42 +348,6 @@
      "tokens": [
       51,
       1160
-     ]
-    }
-   }
-  },
-  {
-   "id": "mmlu-pro-334",
-   "kind": "The cheap model knew more",
-   "source": "MMLU-Pro",
-   "question": "The rainfall for the last three months of school was 8.1 inches, 4.2 inches, and 0.33 inch. Estimate the total rainfall for the three months by rounding to the nearest whole number.\n\nA. 13 in.\nB. 10 in.\nC. 11 in.\nD. 45.0 in.\nE. 15 in.\nF. 16 in.\nG. 11.9 in.\nH. 14 in.\nI. 9 in.\nJ. 12 in.",
-   "prompt": "Answer the following math question. The last line of your response should be of the following format: 'Answer: $LETTER' (without quotes) where LETTER is one of ABCDEFGHIJ.\n\nThe rainfall for the last three months of school was 8.1 inches, 4.2 inches, and 0.33 inch. Estimate the total rainfall for the three months by rounding to the nearest whole number.\n\nA. 13 in.\nB. 10 in.\nC. 11 in.\nD. 45.0 in.\nE. 15 in.\nF. 16 in.\nG. 11.9 in.\nH. 14 in.\nI. 9 in.\nJ. 12 in.\n\nLet's think step by step.",
-   "answers": {
-    "cheap": {
-     "model": "qwen3-235b-a22b-2507",
-     "text": "First, let's look at the rainfall amounts for the three months:\n\n- 8.1 inches\n- 4.2 inches\n- 0.33 inch\n\nWe are asked to estimate the total by rounding each amount to the nearest whole number.\n\nStep 1: Round each value:\n\n- 8.1 rounds to 8 (since 0.1 < 0.5)\n- 4.2 rounds to 4 (since 0.2 < 0.5)\n- 0.33 rounds to 0 (since 0.33 < 0.5)\n\nStep 2: Add the rounded numbers:\n\n8 + 4 + 0 = 12\n\nSo, the estimated total rainfall is 12 inches.\n\nNow, look at the options. The one that matches 12 inches is:\n\nJ. 12 in.\n\nAnswer: J",
-     "right": true,
-     "tokens": [
-      175,
-      186
-     ]
-    },
-    "second_opinion": {
-     "model": "deepseek-v3.1-terminus",
-     "text": "We have the three monthly rainfall amounts:  \n\n- 8.1 inches → rounds to 8  \n- 4.2 inches → rounds to 4  \n- 0.33 inch → rounds to 0  \n\nAdding these rounded values:  \n8 + 4 + 0 = 12 inches  \n\nFrom the options, 12 in. corresponds to **J**.  \n\nAnswer: J",
-     "right": true,
-     "tokens": [
-      160,
-      81
-     ]
-    },
-    "strong": {
-     "model": "gpt-5",
-     "text": "Add the rainfalls: 8.1 + 4.2 + 0.33 = 12.63 inches. Rounded to the nearest whole number: 13 inches.\n\nAnswer: $A",
-     "right": false,
-     "tokens": [
-      161,
-      303
      ]
     }
    }

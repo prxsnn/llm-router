@@ -1,312 +1,312 @@
 {
   "questions": 2297,
-  "chosen budget": 0.25,
+  "chosen budget": 0.2,
   "plans": {
     "0.1": {
-      "cost share": 0.1062006165633524,
+      "cost share": 0.10167558075372254,
       "cost share, interval": [
-        0.09514408451152644,
-        0.11933830656959105
+        0.08863938518769182,
+        0.1166653329814237
       ],
-      "quality": 0.5922942969090118,
-      "kept": 1.009647495361781,
+      "quality": 0.6018720069656073,
+      "kept": 1.0259740259740258,
       "kept, interval": [
-        0.9786824402006968,
-        1.0425786541625888
+        0.9932457752768071,
+        1.0590892844357214
       ],
-      "random mix keeps": 0.9785841005886802,
-      "better than random by": 0.03106339477310094,
+      "random mix keeps": 0.978475678370532,
+      "better than random by": 0.04749834760349381,
       "better, interval": [
-        0.018588457892296077,
-        0.04447231278854956
+        0.03416999758031616,
+        0.06144788369330859
       ],
-      "question only keeps": 0.9874607953489376,
+      "question only keeps": 0.9884972170686457,
       "share_direct": 0.0,
-      "share_unchecked": 0.0,
-      "share_escalated": 0.11885067479320853,
-      "share_strong": 0.11885067479320853
+      "share_unchecked": 0.09925990422289943,
+      "share_escalated": 0.12363952982150632,
+      "share_strong": 0.12363952982150632
     },
     "0.15": {
-      "cost share": 0.15425347390641725,
+      "cost share": 0.1565324008127669,
       "cost share, interval": [
-        0.1376876004776716,
-        0.1725164467348818
+        0.13647292381761525,
+        0.17945938049807955
       ],
-      "quality": 0.5953417501088376,
-      "kept": 1.014842300556586,
+      "quality": 0.6033957335655202,
+      "kept": 1.0285714285714285,
       "kept, interval": [
-        0.9838009954148215,
-        1.045722768694279
+        0.9969986659050875,
+        1.0613379723852798
       ],
-      "random mix keeps": 0.9797354721138302,
-      "better than random by": 0.03510682844275592,
+      "random mix keeps": 0.9797900763911396,
+      "better than random by": 0.048781352180288895,
       "better, interval": [
-        0.021332676459894402,
-        0.049094382506542404
+        0.03348653492006775,
+        0.06406925797235244
       ],
-      "question only keeps": 0.9970315398886828,
-      "share_direct": 0.0,
+      "question only keeps": 1.0048237476808906,
+      "share_direct": 0.052242054854157595,
       "share_unchecked": 0.0,
-      "share_escalated": 0.18415324336090552,
-      "share_strong": 0.18415324336090552
+      "share_escalated": 0.15063125816282108,
+      "share_strong": 0.20287331301697867
     },
     "0.2": {
-      "cost share": 0.19854220549133178,
+      "cost share": 0.172206403384263,
       "cost share, interval": [
-        0.1775022379837555,
-        0.22043674080739842
+        0.153499700444062,
+        0.1932363358474783
       ],
-      "quality": 0.5988245537657815,
-      "kept": 1.0207792207792208,
+      "quality": 0.6094906399651719,
+      "kept": 1.0389610389610389,
       "kept, interval": [
-        0.9900858104568016,
-        1.0514871743124188
+        1.0089295432124803,
+        1.071547503089871
       ],
-      "random mix keeps": 0.9807966532225378,
-      "better than random by": 0.039982567556682946,
+      "random mix keeps": 0.9801656336679337,
+      "better than random by": 0.05879540529310512,
       "better, interval": [
-        0.02551977835040905,
-        0.055213857106172284
+        0.04332287937345123,
+        0.07483931502369667
       ],
-      "question only keeps": 1.0016253056763942,
+      "question only keeps": 1.0077922077922077,
       "share_direct": 0.0,
       "share_unchecked": 0.0,
-      "share_escalated": 0.2303003918154114,
-      "share_strong": 0.2303003918154114
+      "share_escalated": 0.22725293861558554,
+      "share_strong": 0.22725293861558554
     },
     "0.25": {
-      "cost share": 0.2359096067566117,
+      "cost share": 0.2115002118983056,
       "cost share, interval": [
-        0.21180803519137045,
-        0.2593816286431484
+        0.18908341094103015,
+        0.23502355375240738
       ],
-      "quality": 0.6057901610796691,
-      "kept": 1.0326530612244897,
+      "quality": 0.6123204179364389,
+      "kept": 1.0437847866419294,
       "kept, interval": [
-        1.0025600698332497,
-        1.0633486258527123
+        1.0140819160733348,
+        1.0749536294638127
       ],
-      "random mix keeps": 0.9816919956467882,
-      "better than random by": 0.050961065577701525,
+      "random mix keeps": 0.9811071338146321,
+      "better than random by": 0.06267765282729731,
       "better, interval": [
-        0.03576306322718628,
-        0.06643142621333753
+        0.046803657171932175,
+        0.07891979239192928
       ],
-      "question only keeps": 1.0056168465852904,
+      "question only keeps": 1.0152133580705007,
       "share_direct": 0.0,
       "share_unchecked": 0.0,
       "share_escalated": 0.2716586852416195,
       "share_strong": 0.2716586852416195
     },
     "0.3": {
-      "cost share": 0.27723197209006417,
+      "cost share": 0.25472870670242476,
       "cost share, interval": [
-        0.25110581625116135,
-        0.3028044957654003
+        0.22850008251147017,
+        0.280770254753549
       ],
-      "quality": 0.608837614279495,
-      "kept": 1.037847866419295,
+      "quality": 0.6147148454505877,
+      "kept": 1.0478664192949907,
       "kept, interval": [
-        1.0088498172181437,
-        1.0680585496514763
+        1.0181929091889688,
+        1.0778532168979407
       ],
-      "random mix keeps": 0.9826821010729256,
-      "better than random by": 0.0551657653463693,
+      "random mix keeps": 0.982142911097078,
+      "better than random by": 0.06572350819791273,
       "better, interval": [
-        0.03989237465769922,
-        0.0716292355937663
+        0.0499167201573049,
+        0.08213921035859044
       ],
-      "question only keeps": 1.010760667903525,
-      "share_direct": 0.0,
+      "question only keeps": 1.0229271523235062,
+      "share_direct": 0.052242054854157595,
       "share_unchecked": 0.0,
-      "share_escalated": 0.30735742272529387,
-      "share_strong": 0.30735742272529387
+      "share_escalated": 0.261645624727906,
+      "share_strong": 0.31388767958206354
     },
     "0.4": {
-      "cost share": 0.37670226451278094,
+      "cost share": 0.37361662605505225,
       "cost share, interval": [
-        0.34417864676587306,
-        0.4084096348132854
+        0.3403514004892735,
+        0.4061189121575984
       ],
-      "quality": 0.6177622986504135,
-      "kept": 1.0530612244897959,
+      "quality": 0.6186329995646496,
+      "kept": 1.0545454545454545,
       "kept, interval": [
-        1.0249308076463413,
-        1.081081218943355
+        1.0268969311823692,
+        1.082951982374662
       ],
-      "random mix keeps": 0.9850654611606768,
-      "better than random by": 0.06799576332911905,
+      "random mix keeps": 0.984991527653835,
+      "better than random by": 0.06955392689161943,
       "better, interval": [
-        0.05166046080237924,
-        0.08516902304091728
+        0.05343421502210769,
+        0.08579593752827622
       ],
-      "question only keeps": 1.0222634508348794,
-      "share_direct": 0.0,
+      "question only keeps": 1.0408163265306123,
+      "share_direct": 0.29255550718328255,
       "share_unchecked": 0.0,
-      "share_escalated": 0.37353069220722684,
-      "share_strong": 0.37353069220722684
+      "share_escalated": 0.17675228558989986,
+      "share_strong": 0.4693077927731824
     },
     "0.5": {
-      "cost share": 0.433768416574732,
+      "cost share": 0.5214132829573656,
       "cost share, interval": [
-        0.39956114406512244,
-        0.46611678595439726
+        0.48537000048322043,
+        0.5561928443590622
       ],
-      "quality": 0.6225511536787114,
-      "kept": 1.0612244897959184,
+      "quality": 0.6277753591641271,
+      "kept": 1.07012987012987,
       "kept, interval": [
-        1.0339233038348083,
-        1.0894602661307302
+        1.042891845300279,
+        1.0968843675036528
       ],
-      "random mix keeps": 0.9864327959284083,
-      "better than random by": 0.07479169386751017,
+      "random mix keeps": 0.9885328126403823,
+      "better than random by": 0.08159705748948776,
       "better, interval": [
-        0.05776415720573781,
-        0.0922027853768069
+        0.06386133214651066,
+        0.09840740637581229
       ],
-      "question only keeps": 1.0233766233766235,
-      "share_direct": 0.09664780148019156,
+      "question only keeps": 1.0530304279872706,
+      "share_direct": 0.052242054854157595,
       "share_unchecked": 0.0,
-      "share_escalated": 0.3282542446669569,
-      "share_strong": 0.42490204614714844
+      "share_escalated": 0.457117979973879,
+      "share_strong": 0.5093600348280366
     },
     "0.6": {
-      "cost share": 0.5818601289413982,
+      "cost share": 0.5857981046385833,
       "cost share, interval": [
-        0.5445303982620402,
-        0.6189722512111848
+        0.550071960406005,
+        0.6212968253620429
       ],
-      "quality": 0.629516760992599,
-      "kept": 1.0730983302411872,
+      "quality": 0.6319111885067479,
+      "kept": 1.0771799628942484,
       "kept, interval": [
-        1.0461578966380012,
-        1.1005569573283858
+        1.0499942232492,
+        1.1028266741380612
       ],
-      "random mix keeps": 0.989981150597775,
-      "better than random by": 0.08311717964341214,
+      "random mix keeps": 0.9900755065494325,
+      "better than random by": 0.0871044563448159,
       "better, interval": [
-        0.06519574690373614,
-        0.10122293541174589
+        0.06821778796439351,
+        0.10456773095966586
       ],
-      "question only keeps": 1.036663090319582,
-      "share_direct": 0.09664780148019156,
+      "question only keeps": 1.060837508071041,
+      "share_direct": 0.18807139747496734,
       "share_unchecked": 0.0,
-      "share_escalated": 0.4000870700914236,
-      "share_strong": 0.49673487157161517
+      "share_escalated": 0.3809316499782325,
+      "share_strong": 0.5690030474531999
     },
     "0.7": {
-      "cost share": 0.7086055718294778,
+      "cost share": 0.7193634606976186,
       "cost share, interval": [
-        0.6741768946765984,
-        0.7405651380141017
+        0.6878476972210333,
+        0.7501039586758218
       ],
-      "quality": 0.6356116673922507,
-      "kept": 1.0834879406307976,
+      "quality": 0.6371353939921637,
+      "kept": 1.0860853432282003,
       "kept, interval": [
-        1.0571891361059398,
-        1.1099951102588688
+        1.0603260566821209,
+        1.1113595971818173
       ],
-      "random mix keeps": 0.9930180375167363,
-      "better than random by": 0.09046990311406122,
+      "random mix keeps": 0.993275802145072,
+      "better than random by": 0.09280954108312822,
       "better, interval": [
-        0.07064548466446104,
-        0.110555756108896
+        0.07340601517757314,
+        0.11168384076261165
       ],
-      "question only keeps": 1.0430426716141001,
-      "share_direct": 0.01610796691336526,
+      "question only keeps": 1.0693877551020408,
+      "share_direct": 0.18807139747496734,
       "share_unchecked": 0.0,
-      "share_escalated": 0.5306922072268175,
-      "share_strong": 0.5468001741401829
+      "share_escalated": 0.42533739660426645,
+      "share_strong": 0.6134087940792338
     }
   },
   "chosen plan by benchmark": {
     "livecodebench": {
       "questions": 192,
-      "sent to the strong model": 0.5208333333333334,
-      "cost share": 0.4519876992388371,
+      "sent to the strong model": 0.5729166666666666,
+      "cost share": 0.36157123605246055,
       "cheap": 0.71875,
-      "router": 0.796875,
+      "router": 0.7864583333333334,
       "strong": 0.890625
     },
     "gpqa": {
       "questions": 40,
-      "sent to the strong model": 0.6,
-      "cost share": 0.6659504913013036,
+      "sent to the strong model": 0.425,
+      "cost share": 0.4421388776286211,
       "cheap": 0.625,
-      "router": 0.75,
+      "router": 0.775,
       "strong": 0.8
     },
     "livemathbench": {
       "questions": 25,
       "sent to the strong model": 0.04,
-      "cost share": 0.26511843758265,
+      "cost share": 0.05096029489553028,
       "cheap": 0.76,
-      "router": 0.8,
+      "router": 0.76,
       "strong": 0.92
     },
     "aime": {
       "questions": 11,
       "sent to the strong model": 0.0,
-      "cost share": 0.11005830559839812,
+      "cost share": 0.057898465784560434,
       "cheap": 0.9090909090909091,
       "router": 0.9090909090909091,
       "strong": 1.0
     },
     "hle": {
       "questions": 396,
-      "sent to the strong model": 0.15656565656565657,
-      "cost share": 0.12266624843996882,
+      "sent to the strong model": 0.11616161616161616,
+      "cost share": 0.07081157016290711,
       "cheap": 0.09848484848484848,
-      "router": 0.11616161616161616,
+      "router": 0.1111111111111111,
       "strong": 0.24242424242424243
     },
     "arena-hard": {
       "questions": 145,
       "sent to the strong model": 0.06206896551724138,
-      "cost share": 0.12741811791410895,
+      "cost share": 0.06181690390740808,
       "cheap": 0.7172413793103448,
-      "router": 0.7275862068965517,
+      "router": 0.7241379310344828,
       "strong": 0.7206896551724138
     },
     "mmlu-pro": {
       "questions": 591,
-      "sent to the strong model": 0.31810490693739424,
-      "cost share": 0.34996983379406665,
+      "sent to the strong model": 0.2233502538071066,
+      "cost share": 0.31993686049002334,
       "cheap": 0.8121827411167513,
-      "router": 0.8646362098138748,
+      "router": 0.871404399323181,
       "strong": 0.8646362098138748
     },
     "simpleqa": {
       "questions": 897,
-      "sent to the strong model": 0.26755852842809363,
-      "cost share": 0.296423383488739,
+      "sent to the strong model": 0.23076923076923078,
+      "cost share": 0.24079611680042998,
       "cheap": 0.5585284280936454,
-      "router": 0.5752508361204013,
+      "router": 0.5852842809364549,
       "strong": 0.44481605351170567
     }
   },
   "share of the possible gain": {
     "question only": {
-      "gain_captured": 0.16130569893576552,
-      "quality_at_25pct_cost": 0.5905528950805399,
-      "quality_at_50pct_cost": 0.6038310840226383,
-      "quality_at_75pct_cost": 0.6144118231457023,
+      "gain_captured": 0.24374462851625658,
+      "quality_at_25pct_cost": 0.5990422289943405,
+      "quality_at_50pct_cost": 0.6166739225076187,
+      "quality_at_75pct_cost": 0.6277753591641272,
       "cost_share_for_95pct_quality": 0.024369177331272772,
-      "cost_share_for_98pct_quality": 0.04981388187843704,
-      "cost_share_for_100pct_quality": 0.189962495412816,
-      "gain_low": 0.10612094101959238,
-      "gain_high": 0.2172044905909965
+      "cost_share_for_98pct_quality": 0.041104117028658,
+      "cost_share_for_100pct_quality": 0.14383325264471916,
+      "gain_low": 0.19309069696309888,
+      "gain_high": 0.29982992536345626
     },
     "answer check": {
-      "gain_captured": 0.32179792816878405,
-      "quality_at_25pct_cost": 0.6082120308530304,
-      "quality_at_50pct_cost": 0.6269046582498912,
-      "quality_at_75pct_cost": 0.6380060949063997,
-      "cost_share_for_95pct_quality": 0.05137444076451411,
-      "cost_share_for_98pct_quality": 0.052145335888791,
-      "cost_share_for_100pct_quality": 0.06655676915609944,
-      "gain_low": 0.26749351464719856,
-      "gain_high": 0.3808918925995777
+      "gain_captured": 0.35055334582458814,
+      "quality_at_25pct_cost": 0.6151501959077057,
+      "quality_at_50pct_cost": 0.6273400087070091,
+      "quality_at_75pct_cost": 0.6388767958206356,
+      "cost_share_for_95pct_quality": 0.03152141318489377,
+      "cost_share_for_98pct_quality": 0.031898010966472407,
+      "cost_share_for_100pct_quality": 0.04587949955493335,
+      "gain_low": 0.2898348356874431,
+      "gain_high": 0.4066882708169231
     },
     "name of the benchmark only": {
       "gain_captured": 0.23092291465499282,
@@ -332,9 +332,9 @@
     }
   },
   "answer check minus question only": [
-    0.16049222923301854,
-    0.10578505340279049,
-    0.21317620860512212
+    0.10680871730833155,
+    0.057398420330758405,
+    0.16021252666078653
   ],
   "perfect router": {
     "quality": 0.7120156726164563,

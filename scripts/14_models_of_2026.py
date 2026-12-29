@@ -167,14 +167,15 @@ def report() -> None:
     asked = ~np.isnan(sum(paid.values()))  # only questions that every model has answered
     pairs = list(zip(prompts, texts[CHEAP], texts[AGAIN], strict=True))
     differ = np.array([agreement(p, a, b) for p, a, b in pairs]) < 1
-    scores = {}
+    scores, second = {}, {}
     for year in ("2023", "2025"):
         router = Router.load(ROOT / "models" / year)
+        second[year] = np.array([router.asks_second(p) for p in prompts])
         scores[year] = [
             np.array([router.before(p, "0.4").score for p in prompts]),
             np.array([router.after(*pair, "0.4").score for pair in pairs]),
         ]
-    both = paid[CHEAP] + paid[AGAIN]
+    every = np.ones(len(prompts), bool)
 
     hard = (table["family"] == "mmlu-pro").to_numpy()
     out = {"prices per million tokens": prices}
@@ -194,10 +195,12 @@ def report() -> None:
         for top in (m for m in (STRONG, OTHER) if m in good):
             strong, gap = good[top][rows], paid[top][rows].mean() / paid[CHEAP][rows].mean()
 
-            def policy(sent, checked, rows=rows, top=top):
-                """Each question gets a cheap answer, unless it goes to the strong model at once."""
+            def policy(sent, checked, asked=every, rows=rows, top=top):
+                """Each question gets a cheap answer, unless it goes to the strong model at once.
+                `asked` says for which questions the check pays for a second opinion."""
                 quality = np.where(sent, good[top][rows], good[CHEAP][rows])
-                first = np.where(checked, both[rows], np.where(sent, 0, paid[CHEAP][rows]))
+                first = np.where(sent & ~checked, 0, paid[CHEAP][rows])
+                first = first + checked * asked[rows] * paid[AGAIN][rows]
                 pair = [(good[m][rows], paid[m][rows]) for m in (CHEAP, top)]
                 share = {"sent to the strong model": sent.mean(), "checked": checked.mean()}
                 return share | against_random(quality, first + sent * paid[top][rows], *pair)
@@ -219,7 +222,7 @@ def report() -> None:
                     # As many questions as the simple rule sends on, the highest scores first.
                     sent = np.zeros(len(rows), bool)
                     sent[np.argsort(-score[rows], kind="stable")[: apart.sum()]] = True
-                    trained[kind] = policy(sent, checked)
+                    trained[kind] = policy(sent, checked, second[year])
                 # What the gateway would really do: its plans for this price gap.
                 served = Router.load(ROOT / "models" / year)
                 trained["plans for a gap of"] = served.use_price_gap(gap)
@@ -227,7 +230,7 @@ def report() -> None:
                     direct = before[rows] >= limits.direct
                     checked = ~direct & (before[rows] > limits.skip)
                     sent = direct | (checked & (after[rows] >= limits.escalate))
-                    trained[f"plan {plan}"] = policy(sent, checked)
+                    trained[f"plan {plan}"] = policy(sent, checked, second[year])
     RESULT.write_text(json.dumps(out, indent=2, default=lambda v: round(float(v), 6)))
     print(RESULT.read_text())
 

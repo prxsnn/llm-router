@@ -95,23 +95,24 @@ def main() -> None:
             break
     chosen.sort(key=lambda e: list(KINDS).index(e["kind"]))
     folder = ROOT / "results" / "models_of_2025"
-    single = json.loads((folder / "test.json").read_text())["single models"]
-    splits = json.loads((folder / "splits.json").read_text())["mean, lowest, highest"]
+    tested = json.loads((folder / "tests_against_the_result.json").read_text())
+    every = tested["every question counts the same"]
     plans = [str(plan) for plan in bench.config["recent"]["plans"]]
-    price = {role: single[m]["dollars per 1,000 questions"] for role, m in roles.items()}
     summary = {
         "models": roles,
+        "questions": tested["questions"],
         "prices": {model: PRICES[model] for model in roles.values()},
         "cheap": {
-            "cost": price["cheap"] / price["strong"],
-            "kept": splits[plans[0]]["cheap alone keeps"][0],
+            "cost": every["cheap alone costs"][0],
+            "kept": every["cheap alone keeps"][0],
         },
-        # Averages of ten random splits, with the lowest and the highest one.
+        # Every question tested once, by a router that never saw it, with the 95% interval.
         "plans": {
             plan: {
-                "cost": splits[plan]["cost share"][0],
-                **dict(zip(("kept", "low", "high"), splits[plan]["kept"], strict=True)),
-                "random": splits[plan]["random mix keeps"][0],
+                "cost": every[plan]["cost share"][0],
+                **dict(zip(("kept", "low", "high"), every[plan]["kept"], strict=True)),
+                "random": every[plan]["random"]["kept"][0],
+                "kind": every[plan]["guessed kind"]["kept"][0],
             }
             for plan in plans
         },

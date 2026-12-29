@@ -20,7 +20,8 @@ CREATE TABLE IF NOT EXISTS requests (
     strong_only_cost REAL NOT NULL, -- what the strong model alone would have cost
     latency_ms REAL NOT NULL,
     prompt_chars INTEGER NOT NULL,
-    correct INTEGER                -- feedback: 1, 0, or empty
+    correct INTEGER,               -- feedback: 1, 0, or empty
+    user TEXT NOT NULL DEFAULT ''  -- the name that belongs to the access key, never the key
 );
 CREATE INDEX IF NOT EXISTS requests_created ON requests (created);
 """
@@ -35,6 +36,8 @@ class Store:
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.executescript(SCHEMA)
+        if "user" not in {row["name"] for row in self.db.execute("PRAGMA table_info(requests)")}:
+            self.db.execute("ALTER TABLE requests ADD COLUMN user TEXT NOT NULL DEFAULT ''")
 
     def add(self, row: dict) -> None:
         names = ", ".join(row)
@@ -49,12 +52,15 @@ class Store:
             )
         return done.rowcount == 1
 
-    def spent_this_month(self) -> float:
+    def spent_this_month(self, user: str | None = None) -> float:
+        """By one user, or by all of them together."""
         now = datetime.now(UTC)
         start = datetime(now.year, now.month, 1, tzinfo=UTC).timestamp()
         with self.lock:
             row = self.db.execute(
-                "SELECT COALESCE(SUM(cost), 0) FROM requests WHERE created >= ?", (start,)
+                """SELECT COALESCE(SUM(cost), 0) FROM requests
+                   WHERE created >= :start AND (:user IS NULL OR user = :user)""",
+                {"start": start, "user": user},
             ).fetchone()
         return float(row[0])
 

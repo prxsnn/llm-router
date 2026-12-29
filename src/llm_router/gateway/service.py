@@ -9,6 +9,7 @@ import logging
 import time
 import uuid
 from collections import OrderedDict
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from ..bundle import Decision, Router
@@ -18,11 +19,29 @@ from .store import Store
 log = logging.getLogger("gateway")
 
 
+STRONG_PLAN = "strong"  # not a plan of the router: the caller wants the strong model and no other
+
+
+class BudgetUsedUp(Exception):
+    """The caller insists on the strong model, and there is no money left for it."""
+
+
 @dataclass(frozen=True)
 class Models:
     cheap: str
     second: str
     strong: str
+
+
+@dataclass(frozen=True)
+class User:
+    """Who asks. Everyone shares the gateway's own budget, a user can have a smaller one too."""
+
+    name: str = ""
+    monthly_budget: float | None = None
+
+
+ANYONE = User()
 
 
 @dataclass
@@ -38,6 +57,14 @@ class Answer:
     input_tokens: int
     output_tokens: int
     score: float | None = None
+    finish: str = "stop"
+
+    def usage(self) -> dict[str, int]:
+        return {
+            "prompt_tokens": self.input_tokens,
+            "completion_tokens": self.output_tokens,
+            "total_tokens": self.input_tokens + self.output_tokens,
+        }
 
 
 class Cache:
@@ -101,7 +128,25 @@ class Gateway:
         )
         return strong / cheap if cheap and strong else None
 
-    async def answer(self, messages: list[dict], plan: str, **options) -> Answer:
+    def out_of_money(self, user: User) -> bool:
+        limits = ((self.monthly_budget, None), (user.monthly_budget, user.name))
+        return any(
+            limit is not None and self.store.spent_this_month(name) >= limit
+            for limit, name in limits
+        )
+
+    async def answer(
+        self,
+        messages: list[dict],
+        plan: str,
+        user: User = ANYONE,
+        on_text: Callable[[str], None] | None = None,
+        request_id: str | None = None,
+        **options,
+    ) -> Answer:
+        """`on_text` gets the pieces of an answer as they arrive, as soon as it is certain that this
+        answer will be the one to return. An answer that is checked first comes in one piece, and
+        the caller finds it in the result."""
         started = time.perf_counter()
         key = hashlib.sha256(
             json.dumps([messages, plan, options], sort_keys=True).encode()
@@ -113,24 +158,33 @@ class Gateway:
             result = Answer(
                 **{
                     **found.__dict__,
-                    "id": self._new_id(),
+                    "id": self.new_id(),
                     "action": "cached",
                     "cost": 0.0,
                     "reason": "the same request was answered recently",
                 }
             )
         else:
-            result = await self._decide(messages, plan, options)
+            result = await self._decide(messages, plan, user, {**options, "on_text": on_text})
             # An answer given only because a model was down should not be repeated for an hour.
             if can_cache and result.action not in ("fallback", "budget"):
                 self.cache.put(key, result)
+        result.id = request_id or result.id
         result.latency_ms = 1000 * (time.perf_counter() - started)
-        self._record(result, plan, len(as_prompt(messages)))
+        self._record(result, plan, len(as_prompt(messages)), user)
         return result
 
-    async def _decide(self, messages: list[dict], plan: str, options: dict) -> Answer:
-        prompt = as_prompt(messages)
-        if self.monthly_budget is not None and self.store.spent_this_month() >= self.monthly_budget:
+    async def _decide(self, messages: list[dict], plan: str, user: User, options: dict) -> Answer:
+        prompt, empty = as_prompt(messages), self.out_of_money(user)
+        if plan == STRONG_PLAN:
+            # For requests where a cheap answer would be a risk. So nothing steps in silently, not
+            # when the money is gone and not when the strong model is down.
+            if empty:
+                raise BudgetUsedUp
+            reply = await self.provider.chat(self.models.strong, messages, **options)
+            reason, calls = "the caller asked for the strong model", {self.models.strong: reply}
+            return self._build(reply, self.models.strong, "direct", reason, calls)
+        if empty:
             reply = await self.provider.chat(self.models.cheap, messages, **options)
             return self._build(
                 reply,
@@ -158,9 +212,12 @@ class Gateway:
                     reply, self.models.cheap, "fallback", str(error), {self.models.cheap: reply}
                 )
 
-        wanted = [self.models.cheap] + ([self.models.second] if first.action == "check" else [])
+        # A checked answer is not shown before the check, because the strong model may replace it.
+        quiet = options if first.action == "cheap" else {**options, "on_text": None}
+        second_too = first.action == "check" and self.router.asks_second(prompt)
+        wanted = [self.models.cheap] + ([self.models.second] if second_too else [])
         got = await asyncio.gather(
-            *(self.provider.chat(m, messages, **options) for m in wanted), return_exceptions=True
+            *(self.provider.chat(m, messages, **quiet) for m in wanted), return_exceptions=True
         )
         for item in got:
             if isinstance(item, BaseException) and not isinstance(item, ProviderError):
@@ -169,6 +226,9 @@ class Gateway:
         cheap, second = calls.get(self.models.cheap), calls.get(self.models.second)
         if cheap is None:
             decision = Decision("strong", first.score, "the cheap model was unavailable")
+        elif not cheap.text.strip():
+            # Models that think first can use up max_tokens before they write anything.
+            decision = Decision("strong", first.score, "the cheap model gave an empty answer")
         elif first.action == "cheap":
             decision = first
         else:
@@ -186,12 +246,15 @@ class Gateway:
                 cheap, self.models.cheap, "fallback", str(error), calls, decision.score
             )
         calls[self.models.strong] = strong
+        if not strong.text.strip() and cheap is not None and cheap.text.strip():
+            reason = "the strong model gave an empty answer"
+            return self._build(cheap, self.models.cheap, "fallback", reason, calls, decision.score)
         return self._build(
             strong, self.models.strong, "escalated", decision.reason, calls, decision.score
         )
 
     @staticmethod
-    def _new_id() -> str:
+    def new_id() -> str:
         return f"req-{uuid.uuid4().hex[:16]}"
 
     def _build(
@@ -207,7 +270,7 @@ class Gateway:
         # When the strong model was not called, its bill is estimated from the same token counts.
         strong_only = self.price(self.models.strong, calls.get(self.models.strong, reply))
         return Answer(
-            self._new_id(),
+            self.new_id(),
             reply.text,
             model,
             action,
@@ -218,9 +281,10 @@ class Gateway:
             reply.input_tokens,
             reply.output_tokens,
             score,
+            reply.finish,
         )
 
-    def _record(self, answer: Answer, plan: str, prompt_chars: int) -> None:
+    def _record(self, answer: Answer, plan: str, prompt_chars: int, user: User) -> None:
         row = {
             "id": answer.id,
             "created": time.time(),
@@ -233,6 +297,7 @@ class Gateway:
             "strong_only_cost": answer.strong_only_cost,
             "latency_ms": answer.latency_ms,
             "prompt_chars": prompt_chars,
+            "user": user.name,
         }
         self.store.add(row)
         log.info(json.dumps({k: v for k, v in row.items() if v is not None}))

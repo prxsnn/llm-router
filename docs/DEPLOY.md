@@ -14,6 +14,8 @@ after that waits while it wakes up.
 
 If the build fails, copy the last 20 lines of the log.
 
+To give each person a key of their own, add `USER_KEYS` with a value such as `asha:key1:5, ravi:key2`. The number is a monthly budget in dollars and may be left out.
+
 To send programming tasks always to the strong model, add `ALWAYS_STRONG` with the value `code` under **Environment**.
 
 Two things to know before sharing the link:

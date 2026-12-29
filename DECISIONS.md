@@ -164,8 +164,10 @@ readable in a pull request. On 300 prompts the loaded files gave the same scores
 | Strong model is down | Return the cheap answer, marked `fallback`, not cached | A weaker answer beats an error |
 | Cheap model is down | Use the strong model | Quality first |
 | Second opinion is down | Count it as disagreement | Leans towards quality |
-| Monthly budget used up | Cheap model only | A hard limit must hold |
+| Monthly budget used up | Cheap model only | Users still get an answer, and the bill almost stops |
 | Too many requests, timeouts, server errors | Retry with growing, slightly random waits | Avoids everyone retrying together |
+
+The budget is a brake, not a wall: the cheap model still costs a little, and requests already running are finished.
 
 Prompt text is never stored, only its length, the decision and the cost. The price is that retraining needs
 examples collected some other way, with the user's consent.
@@ -184,7 +186,9 @@ examples collected some other way, with the user's consent.
 - **Plans can be impossible.** At a gap of 2 the cheap model alone costs half, so there is no 40% plan. The gateway then uses
   the cheapest plan above the usual one, and refuses the others with the list of plans that exist.
 
-Entries 1 to 16 were made with models of 2023. The rest repeat the work with models of 2025.
+Entries 1 to 16 were made with models of 2023. Entries 17 to 27 repeat the work with models of 2025. Entries 28 to 40 come from a second
+look at that result, as a sceptical interviewer would take. They changed the router, so **the numbers in entries 17 to 27 belong to its first
+version** and are kept in `results/models_of_2025/first_recipe/`. The README has the current ones.
 
 ## 17. Repeat everything with models of 2025
 
@@ -300,3 +304,132 @@ text and often missed it. The gateway now takes the last marked answer, and the 
   the hardest ones right. The rule is hardly better than a larger plan, so the honest answer is "this costs money".
 - **Decision.** A setting, `ALWAYS_STRONG`, for `code`, `expert` or both. It is off by default, so that the plan's cost stays what its name says.
 - **Limit.** The programming tasks are contest problems, which are easy to recognise. Everyday code requests were not tested.
+
+## 28. Test every question once, with every choice made inside
+
+- **Problem.** Entry 20 reported the average, the lowest and the highest of ten random splits. Ten splits share many of their test questions, so
+  that range is no confidence interval. And the 25% plan had been picked on one validation part.
+- **Alternatives.** More random splits (the same questions again and again), or one larger test part (less to learn from).
+- **Decision.** Nested cross-validation. Five parts, each tested once by a router that trained, chose its settings and set its limits on the other
+  four. Four rounds with other divisions. Near-twins always stay together, and the 95% interval draws whole groups of twins again, 2,000 times.
+- **Result.** The first version keeps 99.5% of GPT-5's quality at 24.9% of its cost, not the 100.3% of entry 20.
+- **When the plan is chosen inside as well,** the cheapest one that matches GPT-5 on validation, the current router keeps 100.2% (98.9 to 101.5) at
+  22.5%. The choice jumps between 10% and 40%, so a user should take a plan with some margin.
+- **What is still not blind.** I found the two improvements below by looking at the training and validation questions of the first split. Each fold
+  chooses among 21 recipes without its own test questions, but the list of recipes comes from me. The 2,297 test questions of the first split were
+  never looked at for this. There the router went from 103.3% at 23.6% of the cost to 104.4% at 21.2%.
+- **Lesson.** Ask of every interval which luck it contains, and which it leaves out.
+
+## 29. Smaller trees, because the large ones learned by heart
+
+- **Problem.** The tree settings were copied from the 2023 data, which has more than three times as many questions.
+- **Evidence.** With 400 trees of 31 leaves the router captures 68% of the possible gain on the questions it was trained on, and 24% on validation
+  questions. More trees push the first number up and the second down. That is memory.
+
+![Learned or remembered](results/figures/learned_or_remembered.png)
+
+- **Decision.** 200 trees with 7 leaves: 41% on training questions, 25% on validation questions.
+- **Alternatives.** Fewer large trees (100 with 31 leaves) reach 26% on this validation part, so the gain comes from stopping earlier and not from a
+  magic setting. Over all folds, 18 of 20 chose the 7 leaves.
+- **Effect.** Together with entry 30, 1.4 points more quality for the same money (95% interval 1.0 to 1.8).
+- **Lesson.** Settings are part of what was learned from the old data. Moving to new data means choosing them again.
+
+## 30. Ask for a second opinion only on multiple choice
+
+- **Problem.** On the 2023 data the second opinion was a clear win, so the 2025 version took it over. Nobody had asked whether it still helps.
+- **Test on validation questions.** Always asking captures 24.7% of the possible gain, never asking 24.9%. Asking only on multiple choice gives 25.5%.
+- **Why.** Comparing "C" with "C" is exact. Comparing two free texts by their shared words is noise, and the second model is paid each time.
+- **Decision.** The gateway asks the second model only if the prompt lists options. For other prompts the trees get a blank, which LightGBM can handle.
+- **Effect.** 0.6 points better than always asking for the same money (0.4 to 0.8). All 20 folds chose it. Free-text requests also need one call less.
+- **Limit.** Two texts could be compared better, by a language model or by embeddings. The first costs another call. The second was not tested.
+
+## 31. Compare with the simplest rule that works, not only with chance
+
+- **Problem.** A table with one average per benchmark was already in the result files, and it was good: 23.1% of the possible gain, against 32.2% for
+  the router. The README didn't mention it.
+- **Why it matters.** If the router only learns "facts to the cheap model, science to the strong one", nobody needs trees.
+- **Test.** A small text classifier guesses the benchmark from the words, and a table gives the average gain for the average bill. For the same money it
+  keeps 98.3%. The router keeps 2.5 points more (1.9 to 3.1). With the true name of the benchmark, which real requests don't have, the table keeps
+  98.9%, still 2.0 points less (1.4 to 2.6).
+- **Where the rest comes from.** The router without the cheap answer keeps 98.7%, hardly more than the table. Reading the answer brings 2.1 points.
+- **Decision.** The table stands next to the headline. It is also what I would build first in a company: little work, and more than half of the way.
+
+## 32. Show what other mixes of questions do to the number
+
+- **Problem.** 38% of the questions are SimpleQA, where the cheap model beats GPT-5. The size of a benchmark is an accident and not a fact about users.
+- **Test.** The same routers, scored with every benchmark counting the same: 95.5% (93.5 to 97.5) at 25.5% of the cost. A random mix keeps 90.2%.
+  Matching GPT-5 then takes 78% of its cost. In 10,000 random mixes the middle result is 95.5%, better than random in all of them and equal to GPT-5
+  in 7%.
+- **Compared with published work.** The [paper behind the data](https://arxiv.org/abs/2601.07206) counts every dataset the same and reports savings of
+  up to 31.7% for the best routers. By that way of counting this router saves about 22%. The sets of datasets differ, so the two numbers can't be set
+  side by side, but they are of the same size.
+- **Decision.** The headline says "average quality" and the README shows both ways of counting under it.
+
+## 33. Choose the plan by the price of a mistake
+
+- **Question.** 10%, 25% or 40%? "Match GPT-5" is one goal, but a company has another one: is one more right answer worth the money?
+- **Result.** From Qwen3 alone to the 25% plan, each additional right answer costs 14 cents. The step from 10% to 25% costs 20 cents each, from 25% to
+  40% 34 cents, from 40% to 50% 57 cents. Always asking GPT-5 instead of Qwen3 costs 70 cents each.
+- **Use.** If a wrong answer costs the company 25 cents of support time, the 25% plan is right and the 40% plan is not.
+
+## 34. An empty answer is not an answer
+
+- **Problem.** Found while reading the code again. A thinking model can use up its tokens and send back an empty text, and a long answer can be cut off.
+  The gateway returned both as complete, with the finish reason "stop".
+- **Decision.** An empty cheap answer goes to the strong model. If the strong one is empty, the cheap answer is returned and marked as `fallback`. The real
+  finish reason is passed on, so that an app can see a cut-off answer. Each case has a test.
+
+## 35. Check the judge
+
+- **Problem.** For 62% of the questions (SimpleQA, Humanity's Last Exam, Arena-Hard) a judge model decided what is right, not a comparison with a key. If it liked
+  one model's style, the headline would be wrong. SimpleQA matters most, because there the cheap model wins.
+- **Alternatives.** A second judge costs money, and it is a model again. Reading a sample by hand finds large errors, but no small preference.
+- **Test.** Grade all 4,291 facts by the text: does the answer contain the known answer? This is stricter, because "7" and "seven" don't match, but it can't have a favourite.
+- **Result.** By the text Qwen3 has 46% and GPT-5 39%, by the judge 54% and 48%. So the cheap model's lead is real, it is even a little larger. With these grades the
+  router keeps 100.6% at the same cost, and a random mix 95.3%.
+- **Limit.** The other two benchmarks can't be checked this way.
+
+## 36. Tried in the second look, and left out
+
+All on training and validation questions, and none of them gave a clear gain: the guessed kind as an extra feature, embeddings, the overlap of the two
+answers, words of the question, topics, a third model's opinion, and a better way to count the options. Taking the list of failed calls differently doesn't
+change the result either: 100.5% at 24.0% if only failures of the router's own three models are removed, 100.0% at 25.9% if every failed call
+counts as a wrong answer (one round of five folds, where the usual rule gives 100.8% at 25.2%).
+
+## 37. Look at single answers, not only at the average
+
+- **Question.** "Suppose 2% of the critical answers get worse. Is it still a success?" The average can't answer that.
+- **Result, 25% plan.** GPT-5 is better on 15.4% of all questions, equal on 73.2% and worse on 11.5%. The router returns a worse answer than GPT-5 on 9.4% of the questions and
+  a better one on 9.9%. The two cancel out in "100.9%".
+- **Precision and recall look bad, and that is fine.** 21% of the questions sent to GPT-5 get a better answer there, and 39% of the questions where it is better are sent. Never
+  sending would be "right" on 85% of the questions, the router's decisions are right on 68%. Judged by accuracy the useless rule wins. The reason: a cheap question
+  is worth sending even at a small chance, and an expensive one often is not worth it at a good chance.
+- **Calibration is what counts.** In ten groups by expected gain, the promise and the real gain differ by 0.7 points on average.
+
+![Calibration](results/figures/calibration.png)
+
+- **Decision.** The harm stands in the README. For critical requests an app can now ask for the model `strong`. Then no cheap answer comes back, not when the budget is used up and
+  not when GPT-5 is down. An error is better there than a silent change of model.
+
+## 38. Stream only what is certain
+
+- **Problem.** "Works with every OpenAI client" was not true while `stream=True` was refused.
+- **Alternatives.** Show the cheap answer at once and replace it after the check. Users would see an answer change under their eyes. Or cut a finished answer into pieces, which only
+  looks like streaming.
+- **Decision.** Pieces are passed on as soon as the returned model is certain: from the question alone, or after the check when the strong model takes over. A cheap answer that must be
+  checked comes in one piece.
+- **Failures.** Before the first piece another model can still take over. After it, the stream ends with an error, because a second model would not continue the first one's sentence.
+  If the user hangs up, the answer is still finished, so that its cost is counted.
+- **Checked** with the official `openai` client against live models on Groq: 94 pieces, the first after 0.85 of 0.95 seconds.
+
+## 39. A key for each user
+
+- **Problem.** One shared key can't be taken away from one person, and one person could use up everybody's budget.
+- **Decision.** `USER_KEYS` holds a name, a key and an optional monthly budget for each user. Keys are compared in constant time, and only the name is stored. The rate limit counts by
+  name, which also solves the problem that all callers behind one proxy shared a limit.
+- **Alternatives.** Keys in a database with a page to manage them, or signed tokens (JWT). Both are right for hundreds of users and too much for ten.
+
+## 40. Fix the versions
+
+`pyproject.toml` only names the lowest versions. A rebuild next month could take a newer LightGBM and give other numbers, or break the live page. `constraints.txt` holds the exact versions
+behind the results, and the Docker image uses them. A fresh environment was built from it to check.

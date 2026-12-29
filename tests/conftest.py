@@ -24,20 +24,39 @@ class FakeProvider:
         self.calls: list[str] = []
         self.broken: dict[str, int] = {}
         self.replies: dict[str, str] = {}
+        self.finish = "stop"
+        self.streamed: list[str] = []  # models that were asked to send their answer in pieces
+        self.hang_up = False  # break the connection after the first piece
 
     def handle(self, request: httpx.Request) -> httpx.Response:
-        model = json.loads(request.content)["model"]
+        body = json.loads(request.content)
+        model = body["model"]
         self.calls.append(model)
         if model in self.broken:
             return httpx.Response(self.broken[model])
         text = self.replies.get(model, f"answer from {model}")
+        if body.get("stream"):
+            self.streamed.append(model)
+            return httpx.Response(200, content=self.pieces(text))
         return httpx.Response(
             200,
             json={
-                "choices": [{"message": {"content": text}}],
+                "choices": [{"message": {"content": text}, "finish_reason": self.finish}],
                 "usage": {"prompt_tokens": 100, "completion_tokens": 100},
             },
         )
+
+    async def pieces(self, text: str):
+        def line(**data) -> bytes:
+            return f"data: {json.dumps(data)}\n\n".encode()
+
+        for word in text.split(" "):
+            yield line(choices=[{"delta": {"content": word + " "}, "finish_reason": None}])
+            if self.hang_up:
+                raise httpx.ReadError("gone")
+        yield line(choices=[{"delta": {}, "finish_reason": self.finish}])
+        yield line(choices=[], usage={"prompt_tokens": 100, "completion_tokens": 100})
+        yield b"data: [DONE]\n\n"
 
 
 class FixedRouter:
@@ -51,6 +70,9 @@ class FixedRouter:
 
     def before(self, prompt, plan):
         return Decision(self.first, 0.0, "test")
+
+    def asks_second(self, prompt):
+        return prompt != "no options here"
 
     def after(self, prompt, cheap, second, plan):
         self.seen_second.append(second)

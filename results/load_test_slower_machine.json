@@ -1,0 +1,66 @@
+{
+  "machine": "4 CPU cores, one server process",
+  "peak_memory_mb": 210.58984375,
+  "levels": [
+    {
+      "path": "/v1/route",
+      "users": 1,
+      "requests": 1000,
+      "failed": 0,
+      "p50_ms": 3.0965084999934334,
+      "p95_ms": 3.6872525001172107,
+      "p99_ms": 4.072723080093965,
+      "requests_per_second": 321.49477292032736
+    },
+    {
+      "path": "/v1/route",
+      "users": 10,
+      "requests": 1000,
+      "failed": 0,
+      "p50_ms": 14.248347999910038,
+      "p95_ms": 54.22884760021133,
+      "p99_ms": 125.92643395010323,
+      "requests_per_second": 477.19004071522477
+    },
+    {
+      "path": "/v1/route",
+      "users": 50,
+      "requests": 1000,
+      "failed": 0,
+      "p50_ms": 103.85151049990782,
+      "p95_ms": 210.05358565005275,
+      "p99_ms": 384.6501054501777,
+      "requests_per_second": 444.77100282641726
+    },
+    {
+      "path": "/v1/chat/completions",
+      "users": 1,
+      "requests": 1000,
+      "failed": 0,
+      "p50_ms": 5.861891499989724,
+      "p95_ms": 7.686875950253124,
+      "p99_ms": 9.140762769966384,
+      "requests_per_second": 166.76630144362136
+    },
+    {
+      "path": "/v1/chat/completions",
+      "users": 10,
+      "requests": 1000,
+      "failed": 0,
+      "p50_ms": 38.05521700019199,
+      "p95_ms": 66.32271479970768,
+      "p99_ms": 87.96671346042785,
+      "requests_per_second": 242.0612591549901
+    },
+    {
+      "path": "/v1/chat/completions",
+      "users": 50,
+      "requests": 1000,
+      "failed": 0,
+      "p50_ms": 219.5005164999202,
+      "p95_ms": 545.0512397001148,
+      "p99_ms": 824.9469401099985,
+      "requests_per_second": 187.73432807576341
+    }
+  ]
+}

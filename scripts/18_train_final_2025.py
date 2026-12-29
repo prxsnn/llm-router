@@ -33,6 +33,7 @@ def main() -> None:
         plans,
         {
             "trained_on": config["models"],
+            "second_opinion": "multiple choice",
             "training_prompts": len(train),
             "test_results": report,
             "test_results_by_gap": gap_report,

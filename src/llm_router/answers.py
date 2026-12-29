@@ -12,6 +12,7 @@ import re
 _NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 _LETTER = re.compile(r"\b([A-J])\b")
 _OPTION_LINE = re.compile(r"^\s*([A-J])\)", re.MULTILINE)
+_ANY_OPTION = re.compile(r"^\s*([A-Z])[).]\s", re.MULTILINE)
 _BOXED = re.compile(r"\\boxed\s*\{")
 _ANSWER = re.compile(r"^\W*(?:final\s+)?answer\W*?[:=]\s*(.+)$", re.IGNORECASE | re.MULTILINE)
 _LAYOUT = re.compile(r"\s|\\left|\\right|\\,|\$")
@@ -45,6 +46,15 @@ def last_line(text: str) -> str:
 def option_count(prompt: str) -> int:
     """How many lettered options a multiple-choice prompt offers (0 if it is not one)."""
     return len(set(_OPTION_LINE.findall(prompt)))
+
+
+def has_options(prompt: str) -> bool:
+    """Whether the prompt is multiple choice, with options marked "A)" or "A.".
+
+    Only then can the letters of two replies be compared. `option_count` knows only "A)", the form
+    of RouterBench, and stays as it is because the trained models use it.
+    """
+    return len(set(_ANY_OPTION.findall(prompt))) >= 2
 
 
 def final_answer(prompt: str, reply: str) -> str:

@@ -2,17 +2,21 @@
 
 from __future__ import annotations
 
+import asyncio
 import hmac
+import json
 import logging
 import os
 import time
 from collections import defaultdict, deque
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from functools import partial
 from pathlib import Path
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, PlainTextResponse
+from fastapi.responses import FileResponse, PlainTextResponse, StreamingResponse
 from prometheus_client import (
     CONTENT_TYPE_LATEST,
     CollectorRegistry,
@@ -24,9 +28,9 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ..bundle import Router
 from ..config import ROOT, load_config
-from .providers import ChatProvider, ProviderError
+from .providers import ChatProvider, Interrupted, ProviderError
 from .recorded import Recorded
-from .service import Cache, Gateway, Models
+from .service import ANYONE, STRONG_PLAN, Answer, BudgetUsedUp, Cache, Gateway, Models, User
 from .store import Store
 
 MAX_CHARS = 60_000
@@ -38,17 +42,24 @@ class Message(BaseModel):
     content: str = Field(max_length=MAX_CHARS)
 
 
+class StreamOptions(BaseModel):
+    include_usage: bool = False
+
+
 class ChatRequest(BaseModel):
     """The part of the chat-completions format that the gateway supports."""
 
     model_config = ConfigDict(extra="forbid")
     model: str = Field(
-        "auto", description='"auto", or a plan such as "auto-0.3" for 30% of the cost'
+        "auto",
+        description='"auto", a plan such as "auto-0.3" for 30% of the cost, or "strong" for '
+        "requests where a cheap answer would be a risk",
     )
     messages: list[Message] = Field(min_length=1, max_length=100)
     temperature: float = Field(0, ge=0, le=2)
     max_tokens: int = Field(1024, ge=1, le=8192)
-    stream: Literal[False] = False
+    stream: bool = False
+    stream_options: StreamOptions | None = None
 
 
 class RouteRequest(BaseModel):
@@ -84,10 +95,24 @@ class RateLimit:
         return True
 
 
+def read_users(text: str) -> dict[str, User]:
+    """`asha:key1:5, ravi:key2` gives Asha 5 dollars a month, and Ravi no limit of their own."""
+    users = {}
+    for entry in filter(None, (part.strip() for part in text.split(","))):
+        name, key, budget = [*entry.split(":"), ""][:3]
+        if not name or not key or key in users:
+            raise ValueError("USER_KEYS needs a name and a different key for every user")
+        users[key] = User(name, float(budget) if budget else None)
+    return users
+
+
 def create_app(gateway: Gateway | None = None, access_key: str | None = None) -> FastAPI:
     config = load_config()
     settings = config["gateway"]
     access_key = access_key if access_key is not None else os.environ.get("GATEWAY_KEY", "")
+    users = read_users(os.environ.get("USER_KEYS", "")) | (
+        {access_key: ANYONE} if access_key else {}
+    )
     limiter = RateLimit(int(os.environ.get("REQUESTS_PER_MINUTE", settings["requests_per_minute"])))
     # Visitors without a key share this many questions a day. The default is none.
     open_to_all = RateLimit(int(os.environ.get("OPEN_REQUESTS_PER_DAY", "0")), 86_400)
@@ -110,16 +135,20 @@ def create_app(gateway: Gateway | None = None, access_key: str | None = None) ->
 
     app = FastAPI(title="LLM cost router", version="1.0.0", lifespan=lifespan)
 
-    def guard(request: Request) -> None:
+    def guard(request: Request) -> User:
         given = request.headers.get("authorization", "").removeprefix("Bearer ")
-        if access_key and not hmac.compare_digest(given.encode(), access_key.encode()):
+        # Every key is compared, in constant time, so the wait tells nothing about the right one.
+        found = [u for k, u in users.items() if hmac.compare_digest(given.encode(), k.encode())]
+        if users and not found:
             if given or not open_to_all.limit:
                 raise HTTPException(401, "Missing or wrong access key")
             if not open_to_all.allow("everyone"):
                 raise HTTPException(429, "Today's open questions are used up. Use a recorded one")
-        caller = request.client.host if request.client else "unknown"
-        if not limiter.allow(caller):
+        user = found[0] if found else ANYONE
+        address = request.client.host if request.client else "unknown"
+        if not limiter.allow(f"user {user.name}" if user.name else address):
             raise HTTPException(429, "Too many requests, try again in a minute")
+        return user
 
     def default_plan(plans: dict) -> str:
         """The usual plan, or the cheapest one above it that today's prices allow."""
@@ -135,22 +164,52 @@ def create_app(gateway: Gateway | None = None, access_key: str | None = None) ->
             raise HTTPException(422, f"Unknown plan {plan!r}. Choose from {sorted(plans)}")
         return plan
 
-    @app.post("/v1/chat/completions", dependencies=[Depends(guard)])
-    async def chat(body: ChatRequest, request: Request) -> dict:
-        if body.model != "auto" and not body.model.startswith("auto-"):
-            raise HTTPException(422, 'Use "auto" or a plan such as "auto-0.3" as the model')
-        plan = pick_plan(request, body.model.removeprefix("auto").removeprefix("-") or None)
-        messages = [m.model_dump() for m in body.messages]
+    async def counted(call) -> Answer:
+        """Waits for an answer, counts it, and turns failures into web errors."""
         try:
-            answer = await request.app.state.gateway.answer(
-                messages, plan, temperature=body.temperature, max_tokens=body.max_tokens
-            )
-        except ProviderError as error:
+            answer = await call
+        except BudgetUsedUp as error:
+            raise HTTPException(402, "The monthly budget is used up") from error
+        except (ProviderError, Interrupted) as error:
             errors.inc()
             raise HTTPException(502, f"No model could answer ({error})") from error
         requests.labels(answer.action).inc()
         dollars.inc(answer.cost)
         seconds.labels(answer.action).observe(answer.latency_ms / 1000)
+        return answer
+
+    def facts(answer: Answer, plan: str) -> dict:
+        return {
+            "plan": plan,
+            "action": answer.action,
+            "reason": answer.reason,
+            "cost_usd": answer.cost,
+            "strong_only_cost_usd": answer.strong_only_cost,
+            "latency_ms": round(answer.latency_ms, 1),
+        }
+
+    @app.post("/v1/chat/completions", response_model=None)
+    async def chat(
+        body: ChatRequest, request: Request, user: User = Depends(guard)
+    ) -> dict | StreamingResponse:
+        name = body.model
+        if name not in ("auto", STRONG_PLAN) and not name.startswith("auto-"):
+            raise HTTPException(422, 'Use "auto", a plan such as "auto-0.3", or "strong"')
+        plan = STRONG_PLAN
+        if name != STRONG_PLAN:
+            plan = pick_plan(request, name.removeprefix("auto").removeprefix("-") or None)
+        ask = partial(
+            request.app.state.gateway.answer,
+            [m.model_dump() for m in body.messages],
+            plan,
+            user,
+            temperature=body.temperature,
+            max_tokens=body.max_tokens,
+        )
+        if body.stream:
+            usage_too = bool(body.stream_options and body.stream_options.include_usage)
+            return await stream(ask, name, plan, usage_too)
+        answer = await counted(ask())
         return {
             "id": answer.id,
             "object": "chat.completion",
@@ -159,24 +218,60 @@ def create_app(gateway: Gateway | None = None, access_key: str | None = None) ->
             "choices": [
                 {
                     "index": 0,
-                    "finish_reason": "stop",
+                    "finish_reason": answer.finish,
                     "message": {"role": "assistant", "content": answer.text},
                 }
             ],
-            "usage": {
-                "prompt_tokens": answer.input_tokens,
-                "completion_tokens": answer.output_tokens,
-                "total_tokens": answer.input_tokens + answer.output_tokens,
-            },
-            "router": {
-                "plan": plan,
-                "action": answer.action,
-                "reason": answer.reason,
-                "cost_usd": answer.cost,
-                "strong_only_cost_usd": answer.strong_only_cost,
-                "latency_ms": round(answer.latency_ms, 1),
-            },
+            "usage": answer.usage(),
+            "router": facts(answer, plan),
         }
+
+    running = set()  # asyncio forgets a task that nobody holds
+
+    async def stream(ask, name: str, plan: str, usage_too: bool) -> StreamingResponse:
+        """The same answer as server-sent events. The first piece is awaited here, because a status
+        such as 502 can only be sent before the first byte."""
+        pieces: asyncio.Queue[str | None] = asyncio.Queue()
+        known = {"id": Gateway.new_id(), "created": int(time.time())}
+        # A task of its own, so that an answer is still finished and billed if the user hangs up.
+        task = asyncio.create_task(counted(ask(on_text=pieces.put_nowait, request_id=known["id"])))
+        running.add(task)
+        task.add_done_callback(running.discard)
+        task.add_done_callback(lambda _: pieces.put_nowait(None))
+        first = await pieces.get()
+        if first is None:
+            await task  # raises if no model could answer
+
+        def event(model: str, choices: list, **more) -> str:
+            kind = "chat.completion.chunk"
+            data = {**known, "object": kind, "model": model, "choices": choices, **more}
+            return f"data: {json.dumps(data)}\n\n"
+
+        def text(content: str, model: str = name) -> str:
+            delta = {"role": "assistant", "content": content}
+            return event(model, [{"index": 0, "delta": delta, "finish_reason": None}])
+
+        async def events() -> AsyncIterator[str]:
+            piece, sent = first, ""
+            while piece is not None:
+                sent += piece
+                yield text(piece)
+                piece = await pieces.get()
+            try:
+                answer = await task
+            except HTTPException as error:
+                yield f"data: {json.dumps({'error': {'message': error.detail}})}\n\n"
+                return
+            if not sent.strip():
+                yield text(answer.text, answer.model)
+            last = {"index": 0, "delta": {}, "finish_reason": answer.finish}
+            yield event(answer.model, [last], router=facts(answer, plan))
+            if usage_too:
+                yield event(answer.model, [], usage=answer.usage())
+            yield "data: [DONE]\n\n"
+
+        headers = {"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
+        return StreamingResponse(events(), media_type="text/event-stream", headers=headers)
 
     @app.post("/v1/route", dependencies=[Depends(guard)])
     def route(body: RouteRequest, request: Request) -> dict:
@@ -222,7 +317,7 @@ def create_app(gateway: Gateway | None = None, access_key: str | None = None) ->
             "default_plan": default_plan(gateway.router.plans),
             "price_gap": gateway.price_gap(),
             "offline_results": gateway.router.info.get("test_results", {}),
-            "needs_key": bool(access_key) and not open_to_all.limit,
+            "needs_key": bool(users) and not open_to_all.limit,
         }
 
     @app.get("/health")

@@ -1,0 +1,86 @@
+{
+  "250": {
+    "cost share": 0.178174800728145,
+    "kept": 0.9953617810760667,
+    "random mix keeps": 0.9803086395812652,
+    "kept, lowest and highest": [
+      0.9769944341372913,
+      1.0315398886827458
+    ],
+    "cost share, lowest and highest": [
+      0.05187707393223149,
+      0.3174860629417014
+    ],
+    "dollars for the strong model's answers": 7.135820495482936
+  },
+  "500": {
+    "cost share": 0.16498731743007716,
+    "kept": 1.004155844155844,
+    "random mix keeps": 0.9799926606031706,
+    "kept, lowest and highest": [
+      0.9766233766233766,
+      1.0538033395176252
+    ],
+    "cost share, lowest and highest": [
+      0.05137444076451411,
+      0.41880001283074975
+    ],
+    "dollars for the strong model's answers": 14.271640990965873
+  },
+  "1000": {
+    "cost share": 0.2209902026532921,
+    "kept": 1.0186641929499072,
+    "random mix keeps": 0.9813345189428716,
+    "kept, lowest and highest": [
+      0.9996289424860854,
+      1.0478664192949907
+    ],
+    "cost share, lowest and highest": [
+      0.1361920550927957,
+      0.29813814517000553
+    ],
+    "dollars for the strong model's answers": 28.543281981931745
+  },
+  "2000": {
+    "cost share": 0.20649459603186146,
+    "kept": 1.0145083487940632,
+    "random mix keeps": 0.9809871966476639,
+    "kept, lowest and highest": [
+      0.9959183673469386,
+      1.0300556586270873
+    ],
+    "cost share, lowest and highest": [
+      0.13668931828622422,
+      0.26323311830371376
+    ],
+    "dollars for the strong model's answers": 57.08656396386349
+  },
+  "4000": {
+    "cost share": 0.21929799378243248,
+    "kept": 1.0221892393320964,
+    "random mix keeps": 0.9812939727357106,
+    "kept, lowest and highest": [
+      1.0018552875695732,
+      1.0330241187384044
+    ],
+    "cost share, lowest and highest": [
+      0.19496275088220952,
+      0.24866730530196365
+    ],
+    "dollars for the strong model's answers": 114.17312792772698
+  },
+  "8966": {
+    "cost share": 0.22621329007537683,
+    "kept": 1.0318738404452688,
+    "random mix keeps": 0.981459666841741,
+    "kept, lowest and highest": [
+      1.014100185528757,
+      1.0415584415584416
+    ],
+    "cost share, lowest and highest": [
+      0.1950081459222846,
+      0.24341669761703189
+    ],
+    "dollars for the strong model's answers": 255.91906625000001
+  }
+}

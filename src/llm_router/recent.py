@@ -19,11 +19,12 @@ from scipy.sparse.csgraph import connected_components
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 from . import two_stage
-from .answers import asked_answer
+from .answers import asked_answer, has_options
 from .config import load_config
 from .evaluate import Bench
 from .features import agreement_column, answer_matrix, question_matrix
 from .models import TreeCostModel, lightgbm_model
+from .policy import Outcomes
 
 log = logging.getLogger(__name__)
 
@@ -142,24 +143,52 @@ class Data:
 
     bench: Bench
     replied: np.ndarray  # features of the question and of the cheap answer
-    checked: np.ndarray  # the same, and the agreement with the second cheap model
+    checked: np.ndarray  # the same, and the agreement with the second cheap model if it was asked
+    asked: np.ndarray  # whether the second cheap model is asked at all
 
     @classmethod
-    def load(cls, strong: str = STRONG, cheap: str = FIRST, second: str = SECOND) -> Data:
+    def load(cls, *models: str, ask: str = "multiple choice") -> Data:
+        folder = f"{load_config()['data']['dir']}/models_of_2025"
+        return cls.of(pd.read_parquet(f"{folder}/table.parquet"), *models, ask=ask)
+
+    @classmethod
+    def of(
+        cls,
+        table: pd.DataFrame,
+        strong: str = STRONG,
+        cheap: str = FIRST,
+        second: str = SECOND,
+        ask: str = "multiple choice",
+    ) -> Data:
+        """`ask` says when the second cheap model is asked: always, never, or on multiple choice."""
         config = load_config()
-        table = pd.read_parquet(f"{config['data']['dir']}/models_of_2025/table.parquet")
+        config["lightgbm"] |= config["recent"]["lightgbm"]
         prompts = table["prompt"].tolist()
         models = {"strong": strong, "cheap": cheap, "second_opinion": second}
         bench = Bench(table, {**config, "models": models}, question_matrix(prompts), None)
         first, other = bench.reply("cheap"), bench.reply("second_opinion")
         replied = np.hstack([bench.questions, answer_matrix(prompts, first)])
         marked = [[asked_answer(reply) for reply in replies] for replies in (first, other)]
-        return cls(bench, replied, np.hstack([replied, agreement_column(prompts, *marked)]))
+        choice = np.array([has_options(prompt) for prompt in prompts])
+        asked = {"always": choice | True, "never": choice & False, "multiple choice": choice}[ask]
+        agree = np.where(asked[:, None], agreement_column(prompts, *marked), np.nan)
+        return cls(bench, replied, np.hstack([replied, agree.astype(np.float32)]), asked)
+
+    def second_cost(self) -> np.ndarray:
+        return self.bench.cost("second_opinion") * self.asked
+
+    def check_outcomes(self) -> Outcomes:
+        """Call the cheap model, and the second one if it is asked, then keep or escalate."""
+        bench = self.bench
+        paid = bench.cost("cheap") + self.second_cost()
+        return Outcomes(
+            bench.quality("cheap"), paid, bench.quality("strong"), paid + bench.cost("strong")
+        )
 
     def part(self, scores: tuple[np.ndarray, np.ndarray], rows: np.ndarray) -> tuple:
         """What `two_stage` needs to know about these questions."""
-        roles = ("cheap", "second_opinion", "strong")
-        costs = two_stage.Costs(*(self.bench.cost(r)[rows] for r in roles))
+        paid = self.bench.cost("cheap"), self.second_cost(), self.bench.cost("strong")
+        costs = two_stage.Costs(*(cost[rows] for cost in paid))
         quality = self.bench.quality("cheap")[rows], self.bench.quality("strong")[rows]
         return scores[0][rows], scores[1][rows], *quality, costs
 
@@ -172,8 +201,8 @@ class Trained:
     price: list[TreeCostModel]
 
     @classmethod
-    def fit(cls, data: Data, train: np.ndarray) -> Trained:
-        bench, config = data.bench, data.bench.config
+    def fit(cls, data: Data, train: np.ndarray, config: dict | None = None) -> Trained:
+        bench, config = data.bench, config or data.bench.config
         cost = bench.cost("strong")[train]
         return cls(
             [

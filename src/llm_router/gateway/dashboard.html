@@ -51,8 +51,9 @@
 <body>
 <main>
   <h1>LLM cost router</h1>
-  <p>Companies overpay by sending every request to the most expensive language model. This gateway asks two cheap
-    models first, checks their answers, and pays for the strong model only when it is likely to be worth its price.</p>
+  <p>Companies overpay by sending every request to the most expensive language model. This gateway asks a
+    cheap model first and checks its answer. On multiple choice it also asks a second cheap model whether it agrees. It pays
+    for the strong model only when that is likely to be worth its price.</p>
 
   <h2>See it decide</h2>
   <p>These are recorded answers of real models to questions of public benchmarks, with the benchmark's own grades. The
@@ -94,6 +95,7 @@ const money = v => v == null ? "–" : "$" + (v < 0.01 ? v.toFixed(6) : v.toFixe
 const cents = v => (v * 100).toFixed(v < 0.0001 ? 4 : 3) + " cents";
 const wait = v => v == null ? "–" : v < 1000 ? Math.round(v) + " ms" : (v / 1000).toFixed(1) + " s";
 const share = v => v == null ? "–" : Math.round(v * 100) + "%";
+const exact = v => (v * 100).toFixed(1) + "%";
 const LABELS = { direct: "Straight to strong", kept: "Cheap answer kept", escalated: "Escalated after check",
   cached: "From cache", budget: "Budget limit", fallback: "Backup model" };
 const NAMES = { "qwen3-235b-a22b-2507": "Qwen3 235B", "deepseek-v3.1-terminus": "DeepSeek V3.1", "gpt-5": "GPT-5" };
@@ -169,13 +171,15 @@ async function replay() {
   if (replay.latest !== mine) return;
   const { cheap, second_opinion: second, strong } = r.answers, sent = r.router.action !== "kept", asked = r.router.action !== "direct";
   const cards = [make("p", { className: "text", textContent: plain(r.question) })];
-  if (asked) cards.push(answerCard(`1. Cheap model, ${NAMES[cheap.model]}`, cheap), answerCard(`2. Second opinion, ${NAMES[second.model]}`, second));
+  if (asked) cards.push(answerCard(`${cards.length}. Cheap model, ${NAMES[cheap.model]}`, cheap));
+  if (asked && r.router.asked_second) cards.push(answerCard(`${cards.length}. Second opinion, ${NAMES[second.model]}`, second));
+  const strongStep = cards.length;
   const less = 1 - r.router.cost_usd / r.router.strong_only_cost_usd;
   cards.push(make("section", { className: "card step decision" },
     make("header", {}, make("b", { textContent: sent ? "Ask GPT-5" : "Keep the cheap answer" }), make("span", {}, "Returned answer: ", mark(r.router.right))),
     make("p", { className: "text", textContent: `The router says: ${r.router.reason}.` }),
     make("p", { className: "text", textContent: `Paid ${cents(r.router.cost_usd)}. GPT-5 alone: ${cents(r.router.strong_only_cost_usd)}, so ${share(Math.abs(less))} ${less >= 0 ? "less" : "more"}.` })));
-  const last = answerCard(sent ? "3. Strong model, GPT-5" : "What GPT-5 would have said", strong);
+  const last = answerCard(sent ? `${strongStep}. Strong model, GPT-5` : "What GPT-5 would have said", strong);
   if (!sent) last.classList.add("skipped");
   cards.push(last);
   $("steps").replaceChildren(...cards);
@@ -188,7 +192,7 @@ function choose(id) {
 function chart() {
   const wide = Math.max(320, Math.min(760, $("chart").parentElement.clientWidth - 32)); // 1 unit = 1 pixel
   $("chart").setAttribute("viewBox", `0 0 ${wide} 360`);
-  const t = data.test, now = t.plans[plan()], box = { l: 48, r: wide - 16, t: 16, b: 312 }, low = 0.93, high = 1.1;
+  const t = data.test, now = t.plans[plan()], box = { l: 48, r: wide - 16, t: 16, b: 312 }, low = 0.915, high = 1.1;
   const x = v => box.l + v * (box.r - box.l), y = v => box.b - (v - low) / (high - low) * (box.b - box.t);
   $("chart").replaceChildren();
   for (const v of [0.95, 1, 1.05]) {
@@ -208,20 +212,19 @@ function chart() {
     dot.firstChild.textContent = `${share(at.kept)} of the quality at ${share(at.cost)} of the cost`;
     dot.addEventListener("click", () => { $("spend").value = i; update(); });
   }
-  for (const [cost, kept, name, anchor, dx, dy] of [[t.cheap.cost, t.cheap.kept, "Qwen3 alone", "start", 12, 20], [1, 1, "GPT-5 alone", "end", 4, -12]]) {
+  for (const [cost, kept, name, anchor, dx, dy] of [[t.cheap.cost, t.cheap.kept, "Qwen3 alone", "start", 12, 16], [1, 1, "GPT-5 alone", "end", 4, -12]]) {
     drawn("circle", { cx: x(cost), cy: y(kept), r: 5, fill: "var(--quiet)", stroke: "var(--card)", "stroke-width": 2 });
     drawn("text", { x: x(cost) + dx, y: y(kept) + dy, "text-anchor": anchor }, name);
   }
-  // On a phone the label goes to the free corner, because it would cover the line.
-  const at = wide < 560 ? { x: box.l + 4, y: box.t + 16 } : { x: Math.max(x(now.cost), box.l + 100), y: y(now.high) - 8, "text-anchor": "middle" };
-  drawn("text", { ...at, class: "strongest" }, `${share(now.kept)} at ${share(now.cost)} of the cost`);
+  // In the free corner, because next to the dot it would cover the line.
+  drawn("text", { x: box.l, y: box.t + 18, class: "strongest" }, `${exact(now.kept)} at ${share(now.cost)} of the cost`);
 }
 function update() {
   const now = data.test.plans[plan()];
   $("spendText").textContent = `About ${share(+plan())} of what GPT-5 alone would cost`;
-  $("testText").textContent = `Average of ten random test sets of about 2,250 questions: at ${share(now.cost)} of GPT-5's cost the router keeps ${share(now.kept)} of GPT-5's quality ` +
-    `(lowest ${share(now.low)}, highest ${share(now.high)}). Choosing at random for the same money keeps ${share(now.random)}. ` +
-    "Above 100% is possible because the cheap model knows some facts that GPT-5 does not. Code and expert questions stay weaker than with GPT-5.";
+  $("testText").textContent = `Each of ${data.test.questions.toLocaleString("en")} questions was tested by a router that had never seen it: at ${share(now.cost)} of GPT-5's cost the router keeps ${exact(now.kept)} of GPT-5's quality ` +
+    `(95% interval ${exact(now.low)} to ${exact(now.high)}). A rule that only guesses the kind of question keeps ${exact(now.kind)}. Choosing at random for the same money keeps ${exact(now.random)}. ` +
+    "Above 100% is possible because the cheap model knows some facts that GPT-5 does not. Code and expert questions stay weaker than with GPT-5, and with fewer short fact questions in the mix the router keeps less.";
   chart(); replay();
 }
 async function demo() {
@@ -240,7 +243,7 @@ async function demo() {
 
 async function refresh() {
   const s = await (await fetch("/v1/stats")).json();
-  const gap = s.price_gap ? ` The strong model costs ${s.price_gap.toFixed(1)} times the cheap one here` + (s.price_gap < 3 ? ", too little for a second opinion to pay off. So the router decides from the question alone." : ".") : "";
+  const gap = s.price_gap ? ` The strong model costs ${s.price_gap.toFixed(1)} times the cheap one here` + (s.price_gap < 3 ? ", too little for a check to pay off. So the usual plan decides from the question alone." : ".") : "";
   $("models").textContent = `Live models: ${s.models.cheap} is the cheap one, ${s.models.strong} the strong one.${gap}`;
   $("optional").textContent = s.needs_key ? "" : " (not needed for a few tries)";
   $("totals").textContent = s.requests ? `${s.requests} requests, ${money(s.cost)} spent, about ${share(s.saved_share)} less than with the strong model alone. Typical time ${wait(s.latency_ms.p50)}. The text of a request is never stored.`

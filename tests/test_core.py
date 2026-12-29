@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 from llm_router import two_stage
-from llm_router.answers import agreement, asked_answer, final_answer, unwrap
+from llm_router.answers import agreement, asked_answer, final_answer, has_options, unwrap
 from llm_router.bundle import Router
 from llm_router.config import ROOT
 from llm_router.data import add_split, grade_maths, task_family
@@ -109,6 +109,19 @@ def test_the_marked_final_answer_is_found(reply, answer):
     assert asked_answer(reply) == answer
 
 
+@pytest.mark.parametrize(
+    "prompt, choice",
+    [
+        (CHOICE, True),
+        ("Which one?\nA. red\nB. blue", True),
+        ("Who won in 1990?", False),
+        ("A. Turing was born where?", False),
+    ],
+)
+def test_multiple_choice_is_recognised(prompt, choice):
+    assert has_options(prompt) == choice
+
+
 def test_unwrap_reads_lists_without_running_code():
     assert unwrap("['hello', 'there']") == "hello\nthere"
     assert unwrap("[__import__('os').getcwd()]") == "[__import__('os').getcwd()]"
@@ -164,11 +177,20 @@ def test_task_family():
 
 
 def test_trained_router_loads_and_a_missing_opinion_raises_risk(trained):
-    prompt = "A shop sells pens at 3 for $4. How much do 18 pens cost?"
-    assert trained.before(prompt, "0.4").action in {"strong", "cheap", "check"}
-    same = trained.after(prompt, "18/3*4 = 24", "The cost is 24", "0.4")
-    missing = trained.after(prompt, "18/3*4 = 24", None, "0.4")
+    assert trained.before(CHOICE, "0.4").action in {"strong", "cheap", "check"}
+    same = trained.after(CHOICE, "Answer: B", "Answer: B", "0.4")
+    missing = trained.after(CHOICE, "Answer: B", None, "0.4")
     assert missing.score > same.score
+
+
+def test_free_text_needs_no_second_opinion():
+    """Two free texts can't be compared well, so the router of 2025 doesn't pay for a second one."""
+    question = "Who received the medal in 2010?"
+    new, old = (Router.load(ROOT / "models" / year) for year in ("2025", "2023"))
+    assert new.asks_second(CHOICE) and not new.asks_second(question) and old.asks_second(question)
+    decision = new.after(question, "Ada Lovelace", None, "0.4")
+    assert decision == new.after(question, "Ada Lovelace", "Alan Turing", "0.4")
+    assert "judged by the cheap answer" in decision.reason
 
 
 def test_the_new_router_compares_only_the_marked_answers():
@@ -176,18 +198,20 @@ def test_the_new_router_compares_only_the_marked_answers():
     router = Router.load(ROOT / "models" / "2025")
     first, other = "Heat flows into it.\n\nAnswer: B", "By the second law it grows.\n**Answer: $B**"
     decision = router.after(CHOICE, first, other, "0.4")
-    assert "agree 100%" in decision.reason
-    assert decision.score < router.after(CHOICE, first, other.replace("B", "C"), "0.4").score
+    assert "both cheap answers agree" in decision.reason
+    differ = router.after(CHOICE, first, other.replace("B", "C"), "0.4")
+    assert "cheap answers differ" in differ.reason and decision.score < differ.score
+    assert "missing" in router.after(CHOICE, first, None, "0.4").reason
 
 
 @pytest.mark.parametrize("year, cheapest", [("2023", "0.5"), ("2025", "0.6")])
 def test_plans_follow_the_price_gap(year, cheapest):
-    """With today's small gaps the check costs more than it saves."""
+    """With a small gap the cheapest plan decides from the question alone."""
     router = Router.load(ROOT / "models" / year)
     main = router.plans
     assert router.use_price_gap(40) is None and router.plans is main
     assert router.use_price_gap(2.4) == "2"
     assert min(router.plans, key=float) == cheapest  # the cheap model alone already costs half
     for prompt in ("What is 2 + 2?", "Prove that there are infinitely many primes. " * 20):
-        assert router.before(prompt, "0.8").action != "check"
+        assert router.before(prompt, cheapest).action != "check"
     assert router.use_price_gap(1) == "2"  # below every fitted gap: the smallest one

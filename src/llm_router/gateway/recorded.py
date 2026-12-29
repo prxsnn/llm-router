@@ -27,7 +27,7 @@ class RecordedProvider:
             for a in e["answers"].values()
         }
 
-    async def chat(self, model: str, messages: list[dict], **options) -> Reply:
+    async def chat(self, model: str, messages: list[dict], on_text=None, **options) -> Reply:
         return self.saved[messages[-1]["content"], model]
 
 
@@ -70,6 +70,7 @@ class Recorded:
             "router": {
                 "plan": plan,
                 "action": answer.action,
+                "asked_second": self.gateway.router.asks_second(example["prompt"]),
                 "reason": answer.reason,
                 "model": answer.model,
                 "right": returned["right"],
